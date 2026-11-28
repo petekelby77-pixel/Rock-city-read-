@@ -3,7 +3,7 @@ import { FlaskConical, ShieldAlert } from 'lucide-react';
 import { Badge, EmptyState } from './ui.jsx';
 import {
   fmtPct, fmtNum, fmtInt, ciInfo, bestModelId, modelById, beatsBaseline, predictionStatus,
-  filterBySport, datasetSubtitle, marketVerdict
+  filterBySport, datasetSubtitle, marketVerdict, hasThreeWay
 } from '../lib/research.js';
 
 const th = 'py-2 pr-3 font-normal whitespace-nowrap';
@@ -57,7 +57,7 @@ function ScoreTable({ sports, pick, testId }) {
               <React.Fragment key={s.sport}>
                 <tr className="bg-[#0B0F17]/60">
                   <td colSpan={6} className="py-1.5 pr-3 text-cyan-300 font-bold">
-                    {s.sport} <span className="text-slate-500 font-normal">· {fmtInt(block.games)} games · {block.from} → {block.to}</span>
+                    {s.sport} <span className="text-slate-500 font-normal">· {fmtInt(block.games)} games · {block.from} → {block.to}{s.threeWay ? ' · 3-way H/D/A' : ''}</span>
                   </td>
                 </tr>
                 {block.models.map((m) => (
@@ -143,7 +143,7 @@ export default function ResearchTab({ data }) {
 
       <Section
         title="Full-sample prequential scores"
-        note="Each game is scored with a forecast made only from earlier results (walk-forward), pooled over the tune + hold-out seasons after two warm-up seasons. Brier is the 2-way home-win Brier score; lower Brier and log loss are better. Ties are excluded. Closing-market cards use only games that had an ESPN closing line."
+        note="Each game is scored with a forecast made only from earlier results (walk-forward), pooled over the tune + hold-out seasons after two warm-up seasons. Brier is the 2-way home-win Brier score; lower Brier and log loss are better. Ties are excluded. Closing-market cards use only games that had an ESPN closing line. EPL (soccer) is scored 3-way (home / draw / away): draws are kept, accuracy is the most likely outcome, Brier is the multi-class sum and its closing line is the de-vigged 1X2 odds from football-data.co.uk, so EPL numbers are not comparable with the 2-way leagues."
         testId="research-cards"
       >
         <div className="space-y-5">
@@ -155,6 +155,7 @@ export default function ResearchTab({ data }) {
                 <div className="text-xs font-mono mb-2">
                   <span className="text-cyan-300 font-bold">{s.sport}</span>
                   <span className="text-slate-500"> · {fmtInt(s.full.games)} games · {s.full.from} → {s.full.to} · v12 variant {s.variant}</span>
+                  {s.threeWay && <span className="ml-2 px-1.5 py-0.5 rounded text-[10px] font-semibold tracking-widest bg-violet-500/10 text-violet-300 border border-violet-500/30">3-WAY · H/D/A</span>}
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-6 gap-3">
                   {s.full.models.map((m) => <ModelCard key={m.id} model={m} baseline={base} best={m.id === best} />)}
@@ -248,7 +249,7 @@ export default function ResearchTab({ data }) {
 
       <Section
         title="Most recent historical games"
-        note="The latest completed games in the walk-forward sample with real final scores. Each probability is that model's pregame P(home win), computed only from earlier results. Status = whether v12's P(home) > 50% matched the result. Market is the de-vigged ESPN closing line where one exists."
+        note="The latest completed games in the walk-forward sample with real final scores. Each probability is that model's pregame P(home win), computed only from earlier results. Status = whether v12's P(home) > 50% matched the result (EPL: whether its most likely of home / draw / away did; draw and away shares are shown beside P(home)). Market is the de-vigged closing line where one exists."
         testId="research-recent"
       >
         <div className="overflow-x-auto">
@@ -267,9 +268,9 @@ export default function ResearchTab({ data }) {
                     <td className="py-1.5 pr-3 text-cyan-400">{g.sport}</td>
                     <td className="py-1.5 pr-3">{g.away} <span className="text-slate-600">@</span> {g.home}{g.neutral ? <span className="text-slate-500"> (neutral)</span> : null}</td>
                     <td className="py-1.5 pr-3 whitespace-nowrap">{g.awayScore}–{g.homeScore}</td>
-                    <td className="py-1.5 pr-3">{fmtPct(g.pV12)}</td>
-                    <td className="py-1.5 pr-3 text-slate-400">{fmtPct(g.pV11)}</td>
-                    <td className="py-1.5 pr-3 text-amber-300">{fmtPct(g.pMarket)}</td>
+                    <td className="py-1.5 pr-3 whitespace-nowrap">{fmtPct(g.pV12)}{typeof g.pV12Draw === 'number' && <span className="text-slate-500"> · D {fmtPct(g.pV12Draw, 0)} · A {fmtPct(g.pV12Away, 0)}</span>}</td>
+                    <td className="py-1.5 pr-3 text-slate-400 whitespace-nowrap">{fmtPct(g.pV11)}{typeof g.pV11Draw === 'number' && <span className="text-slate-600"> · D {fmtPct(g.pV11Draw, 0)}</span>}</td>
+                    <td className="py-1.5 pr-3 text-amber-300 whitespace-nowrap">{fmtPct(g.pMarket)}{typeof g.pMarketDraw === 'number' && <span className="text-amber-500/70"> · D {fmtPct(g.pMarketDraw, 0)}</span>}</td>
                     <td className="py-1.5">
                       {st ? <span className={st.correct ? 'text-emerald-400' : 'text-rose-400'}>{st.correct ? '✓ called it' : '✗ missed'} · picked {st.pick}</span> : '—'}
                     </td>
@@ -282,10 +283,15 @@ export default function ResearchTab({ data }) {
       </Section>
 
       <p className="text-[11px] font-mono text-slate-500 leading-relaxed">
-        Method: real ESPN results {r.datasetFrom} → {r.datasetTo}; two warm-up seasons, two tune seasons, two never-tuned hold-out seasons per league (the latest season is partial).
+        Method: real results {r.datasetFrom} → {r.datasetTo} (ESPN scoreboards{hasThreeWay(sports) ? '; EPL from football-data.co.uk' : ''}); warm-up seasons, then tune seasons, then never-tuned hold-out seasons per league (2 / 2 / 2 for NBA, NCAAB, NFL, NCAAF and NHL; 2 / 5 / 4 for the EPL; the latest season is partial).
         v11 is a replay of the deployed model; v12 is on branch model-improve and is not the deployed default. The 1,314-game pool on the Calibration tab is a different sample
-        (the daily report's in-season hold-out). Closing-market rows exist only for games with an ESPN line. No injuries or lineups are modelled.
+        (the daily report's in-season hold-out). Closing-market rows exist only for games with a line. No injuries or lineups are modelled.
       </p>
+      {r.notes?.length > 0 && (
+        <ul className="text-[11px] font-mono text-slate-500 leading-relaxed list-disc pl-5 space-y-1" data-testid="research-notes">
+          {r.notes.map((n) => <li key={n.id}><span className="text-cyan-400">{n.sport}</span> · {n.text}</li>)}
+        </ul>
+      )}
     </div>
   );
 }

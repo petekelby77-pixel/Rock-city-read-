@@ -65,6 +65,15 @@ describe('predictionStatus', () => {
     expect(predictionStatus({ pV12: 0.7, homeWon: false })).toEqual({ correct: false, pick: 'home' });
     expect(predictionStatus({ pV12: 0.3, homeWon: false })).toEqual({ correct: true, pick: 'away' });
   });
+  it('3-way leagues pick the most likely of home / draw / away', () => {
+    const g = (pH, pD, pA, result) => ({ pV12: pH, pV12Draw: pD, pV12Away: pA, result, homeWon: result === 'H' });
+    expect(predictionStatus(g(0.5, 0.25, 0.25, 'H'))).toEqual({ correct: true, pick: 'home' });
+    expect(predictionStatus(g(0.4, 0.3, 0.3, 'D'))).toEqual({ correct: false, pick: 'home' });
+    expect(predictionStatus(g(0.3, 0.4, 0.3, 'D'))).toEqual({ correct: true, pick: 'draw' });
+    expect(predictionStatus(g(0.2, 0.3, 0.5, 'A'))).toEqual({ correct: true, pick: 'away' });
+    // a 45% home pick is a miss on a 2-way reading but is still the 3-way pick
+    expect(predictionStatus(g(0.45, 0.3, 0.25, 'A')).correct).toBe(false);
+  });
   it('is null without a prediction', () => {
     expect(predictionStatus({ pV12: null, homeWon: true })).toBeNull();
     expect(predictionStatus(null)).toBeNull();
@@ -83,6 +92,7 @@ describe('filterBySport / subtitle / verdict', () => {
       'Historical walk-forward evaluation · dataset: ESPN scoreboard results 2021-08-28 → 2026-11-26 · 51,207 games'
     );
     expect(datasetSubtitle(null)).toBe('');
+    expect(datasetSubtitle({ datasetFrom: '2016-08-13', datasetTo: '2026-11-27', datasetGames: 10, sports: [{ threeWay: true }] })).toContain('football-data.co.uk (EPL)');
   });
   it('market verdict only says "worse in every sport" when every CI is above zero', () => {
     const s = (ci) => ({ holdoutSeasons: { recorded: { v12MinusMarket: ci } } });
@@ -93,9 +103,10 @@ describe('filterBySport / subtitle / verdict', () => {
 });
 
 describe('research.json (real data file)', () => {
-  it('has the four sports with consistent game counts', () => {
+  it('has the six leagues with consistent game counts', () => {
     expect(research.available).toBe(true);
-    expect(research.sports.map((s) => s.sport)).toEqual(['NBA', 'NCAAB', 'NFL', 'NCAAF']);
+    expect(research.sports.map((s) => s.sport)).toEqual(['NBA', 'NCAAB', 'NFL', 'NCAAF', 'NHL', 'EPL']);
+    expect(research.sports.filter((s) => s.threeWay).map((s) => s.sport)).toEqual(['EPL']);
     for (const s of research.sports) {
       expect(s.final25.games).toBe(s.full.games - Math.floor(s.full.games * 0.75));
       expect(s.holdoutSeasons.games).toBeLessThanOrEqual(s.full.games);
@@ -112,6 +123,20 @@ describe('research.json (real data file)', () => {
     for (const g of research.recent) {
       expect(Number.isInteger(g.homeScore) && Number.isInteger(g.awayScore)).toBe(true);
       expect(g.homeWon).toBe(g.homeScore > g.awayScore);
+      if (g.sport === 'EPL') {
+        expect(g.result).toBe(g.homeScore > g.awayScore ? 'H' : g.homeScore === g.awayScore ? 'D' : 'A');
+        expect(g.pV12 + g.pV12Draw + g.pV12Away).toBeCloseTo(1, 2);
+      }
     }
+  });
+  it('EPL probabilities and metrics are well-formed 3-way numbers', () => {
+    const epl = research.sports.find((s) => s.sport === 'EPL');
+    const v12 = modelById(epl.full.models, 'v12');
+    expect(v12.logLoss).toBeLessThan(Math.log(3)); // better than a uniform guess
+    expect(modelById(epl.full.models, 'baseline').logLoss).toBeGreaterThan(v12.logLoss);
+    expect(epl.holdoutSeasons.recorded.blend).toBeNull();
+  });
+  it('carries the nflverse note when the result file exists', () => {
+    expect(Array.isArray(research.notes)).toBe(true);
   });
 });

@@ -43,11 +43,11 @@ A research-report view in the style of a local "QISO Research Dashboard": header
 - **Daily grading scorecard** — recorded rows from `scorecard.csv`.
 - **Most recent historical games** — real final scores with each model's pregame P(home win) and whether v12 called it.
 
-Sports: NBA, NCAAB, NFL, NCAAF. REAL data only (the MOCK dataset shows a placeholder). Missing values show as `—`; nothing is invented.
+Leagues: NBA, NCAAB, NFL, NCAAF, NHL and EPL (soccer). NHL is scored 2-way like the others; **EPL is scored 3-way (home / draw / away)** — draws are kept, accuracy is the most likely outcome, Brier is the multi-class sum, and its market line is the de-vigged 1X2 closing odds from football-data.co.uk — so EPL numbers are not comparable with the 2-way leagues. NHL and EPL come from the user's research bundle (see `research/USER_BUNDLE.md` in QISO-improve). REAL data only (the MOCK dataset shows a placeholder). Missing values show as `—`; nothing is invented.
 
 Data comes from `scripts/build_research.py` (Python 3 + numpy + pandas), which reads the per-game prediction arrays in `QISO-improve` (`research/results/*_probs.npy`, `*_v12_*.npy`, `summary.json`, `research/data/*_games.csv`, `scorecard.csv`; read-only; override the folder with `QISO_IMPROVE_DIR`) and writes `src/data/research.json`. It first checks that the arrays reproduce the recorded hold-out metrics, and skips a sport that doesn't. `npm run build` refreshes it; without Python or the source folder the committed `research.json` is used.
 
-Caveats: research only, not betting advice, no guarantee of profitability. v12 settings were tuned on the tune seasons, so full-sample v12 scores are optimistic; closing-market rows only cover games with an ESPN line; QISO is still behind the closing market on the hold-out seasons. The Calibration tab's 1,314-game pool is a different, smaller sample (the daily report's in-season hold-out).
+Caveats: research only, not betting advice, no guarantee of profitability. v12 settings were tuned on the tune seasons, so full-sample v12 scores are optimistic; closing-market rows only cover games with a line (ESPN, or football-data.co.uk for the EPL); a footnote records the NFL nflverse-history candidate that is not in the table; QISO is still behind the closing market on the hold-out seasons. The Calibration tab's 1,314-game pool is a different, smaller sample (the daily report's in-season hold-out).
 
 ## Forecast export (2026-11-25)
 

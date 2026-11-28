@@ -74,6 +74,40 @@ class ModelRows(unittest.TestCase):
         self.assertEqual(ids, ['baseline', 'v12'])
 
 
+class ThreeWay(unittest.TestCase):
+    def test_metrics3_known_values(self):
+        P = np.array([[0.5, 0.3, 0.2], [0.2, 0.3, 0.5], [0.4, 0.4, 0.2]])
+        y = [0, 2, 1]
+        m = br.metrics3(P, y)
+        self.assertEqual(m['n'], 3)
+        self.assertAlmostEqual(m['accuracy'], 2 / 3)   # third row: argmax is a tie between home/draw -> index 0 (home)
+        self.assertAlmostEqual(m['logLoss'], -np.mean(np.log([0.5, 0.5, 0.4])))
+        brier = [0.25 + 0.09 + 0.04, 0.04 + 0.09 + 0.25, 0.36 + 0.16 + 0.04]
+        self.assertAlmostEqual(m['brier'], np.mean(brier))
+
+    def test_metrics3_perfect_uniform_and_empty(self):
+        self.assertEqual(br.metrics3(np.eye(3)[[0, 1, 2]], [0, 1, 2])['accuracy'], 1.0)
+        self.assertAlmostEqual(br.metrics3(np.full((5, 3), 1 / 3), [0, 1, 2, 0, 1])['logLoss'], math.log(3))
+        self.assertEqual(br.metrics3(np.zeros((0, 3)), [])['n'], 0)
+
+    def test_model_rows3_market_subset(self):
+        y = np.array([0, 1, 2, 0])
+        models = [{'id': 'baseline', 'label': 'b', 'p': np.full((4, 3), 1 / 3)},
+                  {'id': 'v12', 'label': 'v', 'p': np.array([[.6, .2, .2], [.3, .4, .3], [.2, .2, .6], [.5, .3, .2]])}]
+        market = np.array([[.5, .3, .2], [np.nan] * 3, [.2, .3, .5], [np.nan] * 3])
+        rows = {r['id']: r for r in br.model_rows3(models, y, np.arange(4), market)}
+        self.assertEqual(rows['v12']['n'], 4)
+        self.assertEqual(rows['market']['n'], 2)
+        self.assertEqual(rows['v12_on_market']['n'], 2)
+        self.assertIsNone(rows.get('baseline_on_market'))
+
+    def test_epl_is_registered_three_way_and_has_season_split(self):
+        self.assertIn('soccer', br.THREE_WAY)
+        self.assertIn('nhl', br.SEASONS)
+        tune, hold = br.SEASONS['soccer'][1], br.SEASONS['soccer'][2]
+        self.assertFalse(set(tune) & set(hold))
+
+
 class Names(unittest.TestCase):
     def test_team_falls_back_to_id(self):
         self.assertEqual(br.team('Boston Celtics', '2'), 'Boston Celtics')

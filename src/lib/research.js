@@ -39,15 +39,24 @@ export function beatsBaseline(model, baseline) {
 /** Called the winner? Uses P(home) > 0.5 against the final score. null when there is no prediction. */
 export function predictionStatus(g) {
   if (!g || typeof g.pV12 !== 'number' || typeof g.homeWon !== 'boolean') return null;
+  if (typeof g.pV12Draw === 'number' && typeof g.pV12Away === 'number' && typeof g.result === 'string') {
+    // 3-way league (EPL): the pick is the most likely of home / draw / away
+    const opts = [['home', g.pV12, 'H'], ['draw', g.pV12Draw, 'D'], ['away', g.pV12Away, 'A']];
+    const top = opts.reduce((a, b) => (b[1] > a[1] ? b : a));
+    return { correct: top[2] === g.result, pick: top[0] };
+  }
   const predictedHome = g.pV12 > 0.5;
   return { correct: predictedHome === g.homeWon, pick: predictedHome ? 'home' : 'away' };
 }
+
+export const hasThreeWay = (sports) => (sports || []).some((s) => s.threeWay);
 
 export const filterBySport = (items, sport) => (!sport || sport === 'ALL' ? items || [] : (items || []).filter((x) => x.sport === sport));
 
 export function datasetSubtitle(r) {
   if (!r) return '';
-  return `Historical walk-forward evaluation · dataset: ESPN scoreboard results ${r.datasetFrom} → ${r.datasetTo} · ${fmtInt(r.datasetGames)} games`;
+  const src = hasThreeWay(r.sports) ? 'ESPN scoreboard results + football-data.co.uk (EPL)' : 'ESPN scoreboard results';
+  return `Historical walk-forward evaluation · dataset: ${src} ${r.datasetFrom} → ${r.datasetTo} · ${fmtInt(r.datasetGames)} games`;
 }
 
 /** Does QISO v12 trail the closing market in every sport? Judged on the recorded hold-out CI (lo > 0). */

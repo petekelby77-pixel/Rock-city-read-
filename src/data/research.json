@@ -1,21 +1,22 @@
 {
  "available": true,
- "generatedAt": "2026-11-28T17:23:51.853970+00:00",
+ "generatedAt": "2026-11-28T17:57:41.174661+00:00",
  "source": {
   "repo": "QISO-improve",
-  "commit": "bdc95af",
+  "commit": "4579274",
   "branch": "model-improve",
   "files": [
    "research/results/*_probs.npy",
    "research/results/*_v12_*.npy",
    "research/results/summary.json",
    "research/data/*_games.csv",
+   "research/results/nfl_nflverse_eval.json",
    "scorecard.csv"
   ]
  },
- "datasetGames": 51207,
- "datasetFrom": "2021-08-28",
- "datasetTo": "2026-11-26",
+ "datasetGames": 63125,
+ "datasetFrom": "2016-08-13",
+ "datasetTo": "2026-11-27",
  "finalFraction": 0.25,
  "sports": [
   {
@@ -1233,9 +1234,717 @@
      "homeWon": false
     }
    ]
+  },
+  {
+   "sport": "NHL",
+   "key": "nhl",
+   "variant": "elo@1100",
+   "datasetGames": 8008,
+   "datasetFrom": "2021-09-25",
+   "datasetTo": "2026-11-27",
+   "tieGamesExcluded": 0,
+   "seasons": {
+    "warmup": [
+     2022,
+     2023
+    ],
+    "tune": [
+     2024,
+     2025
+    ],
+    "holdout": [
+     2026,
+     2027
+    ]
+   },
+   "full": {
+    "games": 4612,
+    "from": "2023-10-10",
+    "to": "2026-11-27",
+    "models": [
+     {
+      "id": "baseline",
+      "label": "Home-win baseline",
+      "subset": "all",
+      "n": 4612,
+      "accuracy": 0.5377,
+      "brier": 0.2486,
+      "logLoss": 0.6904
+     },
+     {
+      "id": "v11",
+      "label": "QISO v11 (deployed)",
+      "subset": "all",
+      "n": 4612,
+      "accuracy": 0.5674,
+      "brier": 0.2421,
+      "logLoss": 0.677
+     },
+     {
+      "id": "v12",
+      "label": "QISO v12 (deployed) \u00b7 Elo",
+      "subset": "all",
+      "n": 4612,
+      "accuracy": 0.577,
+      "brier": 0.2399,
+      "logLoss": 0.6723
+     },
+     {
+      "id": "v12_on_market",
+      "label": "QISO v12 \u00b7 same games as market",
+      "subset": "market",
+      "n": 4610,
+      "accuracy": 0.577,
+      "brier": 0.2399,
+      "logLoss": 0.6723
+     },
+     {
+      "id": "market",
+      "label": "Closing market (de-vigged)",
+      "subset": "market",
+      "n": 4610,
+      "accuracy": 0.5928,
+      "brier": 0.236,
+      "logLoss": 0.6641
+     }
+    ]
+   },
+   "final25": {
+    "games": 1153,
+    "from": "2026-01-03",
+    "to": "2026-11-27",
+    "models": [
+     {
+      "id": "baseline",
+      "label": "Home-win baseline",
+      "subset": "all",
+      "n": 1153,
+      "accuracy": 0.5204,
+      "brier": 0.2499,
+      "logLoss": 0.6929
+     },
+     {
+      "id": "v11",
+      "label": "QISO v11 (deployed)",
+      "subset": "all",
+      "n": 1153,
+      "accuracy": 0.5629,
+      "brier": 0.2442,
+      "logLoss": 0.6815
+     },
+     {
+      "id": "v12",
+      "label": "QISO v12 (deployed) \u00b7 Elo",
+      "subset": "all",
+      "n": 1153,
+      "accuracy": 0.5507,
+      "brier": 0.2451,
+      "logLoss": 0.6832
+     },
+     {
+      "id": "market",
+      "label": "Closing market (de-vigged)",
+      "subset": "market",
+      "n": 1153,
+      "accuracy": 0.5759,
+      "brier": 0.2386,
+      "logLoss": 0.6696
+     }
+    ]
+   },
+   "holdoutSeasons": {
+    "games": 1808,
+    "from": "2025-10-07",
+    "to": "2026-11-27",
+    "models": [
+     {
+      "id": "baseline",
+      "label": "Home-win baseline",
+      "subset": "all",
+      "n": 1808,
+      "accuracy": 0.5188,
+      "brier": 0.2501,
+      "logLoss": 0.6933
+     },
+     {
+      "id": "v11",
+      "label": "QISO v11 (deployed)",
+      "subset": "all",
+      "n": 1808,
+      "accuracy": 0.5415,
+      "brier": 0.2465,
+      "logLoss": 0.6861
+     },
+     {
+      "id": "v12",
+      "label": "QISO v12 (deployed) \u00b7 Elo",
+      "subset": "all",
+      "n": 1808,
+      "accuracy": 0.5437,
+      "brier": 0.248,
+      "logLoss": 0.6895
+     },
+     {
+      "id": "market",
+      "label": "Closing market (de-vigged)",
+      "subset": "market",
+      "n": 1808,
+      "accuracy": 0.5636,
+      "brier": 0.2416,
+      "logLoss": 0.6758
+     }
+    ],
+    "recorded": {
+     "v12MinusV11": [
+      0.0034,
+      -0.0042,
+      0.011
+     ],
+     "v12MinusMarket": [
+      0.0137,
+      0.0075,
+      0.0198
+     ],
+     "marketSubsetGames": 1808,
+     "blend": {
+      "n": 1808,
+      "accuracy": 0.5619,
+      "brier": 0.2421,
+      "logLoss": 0.6769
+     }
+    }
+   },
+   "recent": [
+    {
+     "date": "2026-11-27",
+     "sport": "NHL",
+     "away": "Seattle Kraken",
+     "home": "Edmonton Oilers",
+     "awayScore": 4,
+     "homeScore": 2,
+     "neutral": false,
+     "pV12": 0.6834,
+     "pV11": 0.6104,
+     "pMarket": 0.6636,
+     "homeWon": false
+    },
+    {
+     "date": "2026-11-27",
+     "sport": "NHL",
+     "away": "Pittsburgh Penguins",
+     "home": "Buffalo Sabres",
+     "awayScore": 6,
+     "homeScore": 3,
+     "neutral": false,
+     "pV12": 0.6145,
+     "pV11": 0.6169,
+     "pMarket": 0.5427,
+     "homeWon": false
+    },
+    {
+     "date": "2026-11-27",
+     "sport": "NHL",
+     "away": "Winnipeg Jets",
+     "home": "New York Islanders",
+     "awayScore": 3,
+     "homeScore": 1,
+     "neutral": false,
+     "pV12": 0.4984,
+     "pV11": 0.5351,
+     "pMarket": 0.5174,
+     "homeWon": false
+    },
+    {
+     "date": "2026-11-27",
+     "sport": "NHL",
+     "away": "New York Rangers",
+     "home": "Chicago Blackhawks",
+     "awayScore": 1,
+     "homeScore": 2,
+     "neutral": false,
+     "pV12": 0.4145,
+     "pV11": 0.5039,
+     "pMarket": 0.3836,
+     "homeWon": true
+    },
+    {
+     "date": "2026-11-27",
+     "sport": "NHL",
+     "away": "Vegas Golden Knights",
+     "home": "San Jose Sharks",
+     "awayScore": 1,
+     "homeScore": 4,
+     "neutral": false,
+     "pV12": 0.355,
+     "pV11": 0.4481,
+     "pMarket": 0.3425,
+     "homeWon": true
+    },
+    {
+     "date": "2026-11-27",
+     "sport": "NHL",
+     "away": "Los Angeles Kings",
+     "home": "Anaheim Ducks",
+     "awayScore": 5,
+     "homeScore": 3,
+     "neutral": false,
+     "pV12": 0.4858,
+     "pV11": 0.5455,
+     "pMarket": 0.4739,
+     "homeWon": false
+    },
+    {
+     "date": "2026-11-27",
+     "sport": "NHL",
+     "away": "Colorado Avalanche",
+     "home": "Minnesota Wild",
+     "awayScore": 4,
+     "homeScore": 3,
+     "neutral": false,
+     "pV12": 0.4964,
+     "pV11": 0.5506,
+     "pMarket": 0.5174,
+     "homeWon": false
+    },
+    {
+     "date": "2026-11-27",
+     "sport": "NHL",
+     "away": "Detroit Red Wings",
+     "home": "Columbus Blue Jackets",
+     "awayScore": 2,
+     "homeScore": 0,
+     "neutral": false,
+     "pV12": 0.5571,
+     "pV11": 0.561,
+     "pMarket": 0.583,
+     "homeWon": false
+    }
+   ]
+  },
+  {
+   "sport": "EPL",
+   "key": "soccer",
+   "variant": "elo3@all",
+   "threeWay": true,
+   "datasetGames": 3910,
+   "datasetFrom": "2016-08-13",
+   "datasetTo": "2026-11-23",
+   "tieGamesExcluded": 0,
+   "seasons": {
+    "warmup": [
+     2016,
+     2017
+    ],
+    "tune": [
+     2018,
+     2019,
+     2020,
+     2021,
+     2022
+    ],
+    "holdout": [
+     2023,
+     2024,
+     2025,
+     2026
+    ]
+   },
+   "full": {
+    "games": 3150,
+    "from": "2018-08-10",
+    "to": "2026-11-23",
+    "models": [
+     {
+      "id": "baseline",
+      "label": "Base rate (H/D/A frequency)",
+      "subset": "all",
+      "n": 3150,
+      "accuracy": 0.4394,
+      "brier": 0.646,
+      "logLoss": 1.0673
+     },
+     {
+      "id": "v11",
+      "label": "QISO v11 (deployed score model)",
+      "subset": "all",
+      "n": 3150,
+      "accuracy": 0.5232,
+      "brier": 0.6018,
+      "logLoss": 1.0106
+     },
+     {
+      "id": "v12",
+      "label": "QISO v12 \u00b7 Elo + 3-way head",
+      "subset": "all",
+      "n": 3150,
+      "accuracy": 0.5327,
+      "brier": 0.5824,
+      "logLoss": 0.98
+     },
+     {
+      "id": "market",
+      "label": "Closing market (de-vigged)",
+      "subset": "market",
+      "n": 3150,
+      "accuracy": 0.5476,
+      "brier": 0.5671,
+      "logLoss": 0.9572
+     }
+    ]
+   },
+   "final25": {
+    "games": 788,
+    "from": "2024-10-26",
+    "to": "2026-11-23",
+    "models": [
+     {
+      "id": "baseline",
+      "label": "Base rate (H/D/A frequency)",
+      "subset": "all",
+      "n": 788,
+      "accuracy": 0.4226,
+      "brier": 0.6549,
+      "logLoss": 1.0815
+     },
+     {
+      "id": "v11",
+      "label": "QISO v11 (deployed score model)",
+      "subset": "all",
+      "n": 788,
+      "accuracy": 0.4898,
+      "brier": 0.6342,
+      "logLoss": 1.0551
+     },
+     {
+      "id": "v12",
+      "label": "QISO v12 \u00b7 Elo + 3-way head",
+      "subset": "all",
+      "n": 788,
+      "accuracy": 0.486,
+      "brier": 0.6194,
+      "logLoss": 1.0293
+     },
+     {
+      "id": "market",
+      "label": "Closing market (de-vigged)",
+      "subset": "market",
+      "n": 788,
+      "accuracy": 0.5127,
+      "brier": 0.6,
+      "logLoss": 1.0014
+     }
+    ]
+   },
+   "holdoutSeasons": {
+    "games": 1250,
+    "from": "2023-08-11",
+    "to": "2026-11-23",
+    "models": [
+     {
+      "id": "baseline",
+      "label": "Base rate (H/D/A frequency)",
+      "subset": "all",
+      "n": 1250,
+      "accuracy": 0.432,
+      "brier": 0.6501,
+      "logLoss": 1.074
+     },
+     {
+      "id": "v11",
+      "label": "QISO v11 (deployed score model)",
+      "subset": "all",
+      "n": 1250,
+      "accuracy": 0.5152,
+      "brier": 0.6141,
+      "logLoss": 1.0277
+     },
+     {
+      "id": "v12",
+      "label": "QISO v12 \u00b7 Elo + 3-way head",
+      "subset": "all",
+      "n": 1250,
+      "accuracy": 0.5176,
+      "brier": 0.5923,
+      "logLoss": 0.9913
+     },
+     {
+      "id": "market",
+      "label": "Closing market (de-vigged)",
+      "subset": "market",
+      "n": 1250,
+      "accuracy": 0.54,
+      "brier": 0.574,
+      "logLoss": 0.9656
+     }
+    ],
+    "recorded": {
+     "v12MinusV11": [
+      -0.0364,
+      -0.052,
+      -0.0206
+     ],
+     "v12MinusMarket": [
+      0.0257,
+      0.0155,
+      0.0357
+     ],
+     "marketSubsetGames": 1250,
+     "blend": null
+    }
+   },
+   "recent": [
+    {
+     "date": "2026-11-23",
+     "sport": "EPL",
+     "away": "Everton",
+     "home": "Brentford",
+     "awayScore": 0,
+     "homeScore": 4,
+     "neutral": false,
+     "pV12": 0.4795,
+     "pV12Draw": 0.2577,
+     "pV12Away": 0.2629,
+     "pV11": 0.3696,
+     "pV11Draw": 0.2935,
+     "pMarket": 0.4488,
+     "pMarketDraw": 0.2748,
+     "result": "H",
+     "homeWon": true
+    },
+    {
+     "date": "2026-11-22",
+     "sport": "EPL",
+     "away": "Man United",
+     "home": "Liverpool",
+     "awayScore": 0,
+     "homeScore": 4,
+     "neutral": false,
+     "pV12": 0.5503,
+     "pV12Draw": 0.2388,
+     "pV12Away": 0.2109,
+     "pV11": 0.337,
+     "pV11Draw": 0.3478,
+     "pMarket": 0.5359,
+     "pMarketDraw": 0.2289,
+     "result": "H",
+     "homeWon": true
+    },
+    {
+     "date": "2026-11-22",
+     "sport": "EPL",
+     "away": "Brighton",
+     "home": "Hull",
+     "awayScore": 0,
+     "homeScore": 2,
+     "neutral": false,
+     "pV12": 0.1586,
+     "pV12Draw": 0.1992,
+     "pV12Away": 0.6422,
+     "pV11": 0.3043,
+     "pV11Draw": 0.2717,
+     "pMarket": 0.1498,
+     "pMarketDraw": 0.2115,
+     "result": "H",
+     "homeWon": true
+    },
+    {
+     "date": "2026-11-21",
+     "sport": "EPL",
+     "away": "Ipswich",
+     "home": "Tottenham",
+     "awayScore": 0,
+     "homeScore": 2,
+     "neutral": false,
+     "pV12": 0.5932,
+     "pV12Draw": 0.2252,
+     "pV12Away": 0.1817,
+     "pV11": 0.337,
+     "pV11Draw": 0.3261,
+     "pMarket": 0.6411,
+     "pMarketDraw": 0.2018,
+     "result": "H",
+     "homeWon": true
+    },
+    {
+     "date": "2026-11-21",
+     "sport": "EPL",
+     "away": "Arsenal",
+     "home": "Newcastle",
+     "awayScore": 2,
+     "homeScore": 2,
+     "neutral": false,
+     "pV12": 0.1707,
+     "pV12Draw": 0.2066,
+     "pV12Away": 0.6227,
+     "pV11": 0.2283,
+     "pV11Draw": 0.2065,
+     "pMarket": 0.1576,
+     "pMarketDraw": 0.216,
+     "result": "D",
+     "homeWon": false
+    },
+    {
+     "date": "2026-11-21",
+     "sport": "EPL",
+     "away": "Fulham",
+     "home": "Man City",
+     "awayScore": 1,
+     "homeScore": 1,
+     "neutral": false,
+     "pV12": 0.7067,
+     "pV12Draw": 0.1812,
+     "pV12Away": 0.1122,
+     "pV11": 0.5217,
+     "pV11Draw": 0.2826,
+     "pMarket": 0.6943,
+     "pMarketDraw": 0.1781,
+     "result": "D",
+     "homeWon": false
+    },
+    {
+     "date": "2026-11-21",
+     "sport": "EPL",
+     "away": "Crystal Palace",
+     "home": "Coventry",
+     "awayScore": 2,
+     "homeScore": 3,
+     "neutral": false,
+     "pV12": 0.4126,
+     "pV12Draw": 0.271,
+     "pV12Away": 0.3165,
+     "pV11": 0.3696,
+     "pV11Draw": 0.337,
+     "pMarket": 0.382,
+     "pMarketDraw": 0.2711,
+     "result": "H",
+     "homeWon": true
+    },
+    {
+     "date": "2026-11-21",
+     "sport": "EPL",
+     "away": "Leeds",
+     "home": "Chelsea",
+     "awayScore": 4,
+     "homeScore": 1,
+     "neutral": false,
+     "pV12": 0.4859,
+     "pV12Draw": 0.2562,
+     "pV12Away": 0.2579,
+     "pV11": 0.3587,
+     "pV11Draw": 0.3478,
+     "pMarket": 0.4837,
+     "pMarketDraw": 0.262,
+     "result": "A",
+     "homeWon": false
+    }
+   ]
   }
  ],
  "recent": [
+  {
+   "date": "2026-11-27",
+   "sport": "NHL",
+   "away": "Seattle Kraken",
+   "home": "Edmonton Oilers",
+   "awayScore": 4,
+   "homeScore": 2,
+   "neutral": false,
+   "pV12": 0.6834,
+   "pV11": 0.6104,
+   "pMarket": 0.6636,
+   "homeWon": false
+  },
+  {
+   "date": "2026-11-27",
+   "sport": "NHL",
+   "away": "Pittsburgh Penguins",
+   "home": "Buffalo Sabres",
+   "awayScore": 6,
+   "homeScore": 3,
+   "neutral": false,
+   "pV12": 0.6145,
+   "pV11": 0.6169,
+   "pMarket": 0.5427,
+   "homeWon": false
+  },
+  {
+   "date": "2026-11-27",
+   "sport": "NHL",
+   "away": "Winnipeg Jets",
+   "home": "New York Islanders",
+   "awayScore": 3,
+   "homeScore": 1,
+   "neutral": false,
+   "pV12": 0.4984,
+   "pV11": 0.5351,
+   "pMarket": 0.5174,
+   "homeWon": false
+  },
+  {
+   "date": "2026-11-27",
+   "sport": "NHL",
+   "away": "New York Rangers",
+   "home": "Chicago Blackhawks",
+   "awayScore": 1,
+   "homeScore": 2,
+   "neutral": false,
+   "pV12": 0.4145,
+   "pV11": 0.5039,
+   "pMarket": 0.3836,
+   "homeWon": true
+  },
+  {
+   "date": "2026-11-27",
+   "sport": "NHL",
+   "away": "Vegas Golden Knights",
+   "home": "San Jose Sharks",
+   "awayScore": 1,
+   "homeScore": 4,
+   "neutral": false,
+   "pV12": 0.355,
+   "pV11": 0.4481,
+   "pMarket": 0.3425,
+   "homeWon": true
+  },
+  {
+   "date": "2026-11-27",
+   "sport": "NHL",
+   "away": "Los Angeles Kings",
+   "home": "Anaheim Ducks",
+   "awayScore": 5,
+   "homeScore": 3,
+   "neutral": false,
+   "pV12": 0.4858,
+   "pV11": 0.5455,
+   "pMarket": 0.4739,
+   "homeWon": false
+  },
+  {
+   "date": "2026-11-27",
+   "sport": "NHL",
+   "away": "Colorado Avalanche",
+   "home": "Minnesota Wild",
+   "awayScore": 4,
+   "homeScore": 3,
+   "neutral": false,
+   "pV12": 0.4964,
+   "pV11": 0.5506,
+   "pMarket": 0.5174,
+   "homeWon": false
+  },
+  {
+   "date": "2026-11-27",
+   "sport": "NHL",
+   "away": "Detroit Red Wings",
+   "home": "Columbus Blue Jackets",
+   "awayScore": 2,
+   "homeScore": 0,
+   "neutral": false,
+   "pV12": 0.5571,
+   "pV11": 0.561,
+   "pMarket": 0.583,
+   "homeWon": false
+  },
   {
    "date": "2026-11-26",
    "sport": "NFL",
@@ -1562,6 +2271,24 @@
    "homeWon": true
   },
   {
+   "date": "2026-11-23",
+   "sport": "EPL",
+   "away": "Everton",
+   "home": "Brentford",
+   "awayScore": 0,
+   "homeScore": 4,
+   "neutral": false,
+   "pV12": 0.4795,
+   "pV12Draw": 0.2577,
+   "pV12Away": 0.2629,
+   "pV11": 0.3696,
+   "pV11Draw": 0.2935,
+   "pMarket": 0.4488,
+   "pMarketDraw": 0.2748,
+   "result": "H",
+   "homeWon": true
+  },
+  {
    "date": "2026-11-22",
    "sport": "NFL",
    "away": "Minnesota Vikings",
@@ -1598,6 +2325,42 @@
    "pV12": 0.3458,
    "pV11": 0.2209,
    "pMarket": 0.309,
+   "homeWon": true
+  },
+  {
+   "date": "2026-11-22",
+   "sport": "EPL",
+   "away": "Man United",
+   "home": "Liverpool",
+   "awayScore": 0,
+   "homeScore": 4,
+   "neutral": false,
+   "pV12": 0.5503,
+   "pV12Draw": 0.2388,
+   "pV12Away": 0.2109,
+   "pV11": 0.337,
+   "pV11Draw": 0.3478,
+   "pMarket": 0.5359,
+   "pMarketDraw": 0.2289,
+   "result": "H",
+   "homeWon": true
+  },
+  {
+   "date": "2026-11-22",
+   "sport": "EPL",
+   "away": "Brighton",
+   "home": "Hull",
+   "awayScore": 0,
+   "homeScore": 2,
+   "neutral": false,
+   "pV12": 0.1586,
+   "pV12Draw": 0.1992,
+   "pV12Away": 0.6422,
+   "pV11": 0.3043,
+   "pV11Draw": 0.2717,
+   "pMarket": 0.1498,
+   "pMarketDraw": 0.2115,
+   "result": "H",
    "homeWon": true
   },
   {
@@ -1650,6 +2413,96 @@
    "pV12": 0.9162,
    "pV11": 0.7422,
    "pMarket": 0.9083,
+   "homeWon": false
+  },
+  {
+   "date": "2026-11-21",
+   "sport": "EPL",
+   "away": "Ipswich",
+   "home": "Tottenham",
+   "awayScore": 0,
+   "homeScore": 2,
+   "neutral": false,
+   "pV12": 0.5932,
+   "pV12Draw": 0.2252,
+   "pV12Away": 0.1817,
+   "pV11": 0.337,
+   "pV11Draw": 0.3261,
+   "pMarket": 0.6411,
+   "pMarketDraw": 0.2018,
+   "result": "H",
+   "homeWon": true
+  },
+  {
+   "date": "2026-11-21",
+   "sport": "EPL",
+   "away": "Arsenal",
+   "home": "Newcastle",
+   "awayScore": 2,
+   "homeScore": 2,
+   "neutral": false,
+   "pV12": 0.1707,
+   "pV12Draw": 0.2066,
+   "pV12Away": 0.6227,
+   "pV11": 0.2283,
+   "pV11Draw": 0.2065,
+   "pMarket": 0.1576,
+   "pMarketDraw": 0.216,
+   "result": "D",
+   "homeWon": false
+  },
+  {
+   "date": "2026-11-21",
+   "sport": "EPL",
+   "away": "Fulham",
+   "home": "Man City",
+   "awayScore": 1,
+   "homeScore": 1,
+   "neutral": false,
+   "pV12": 0.7067,
+   "pV12Draw": 0.1812,
+   "pV12Away": 0.1122,
+   "pV11": 0.5217,
+   "pV11Draw": 0.2826,
+   "pMarket": 0.6943,
+   "pMarketDraw": 0.1781,
+   "result": "D",
+   "homeWon": false
+  },
+  {
+   "date": "2026-11-21",
+   "sport": "EPL",
+   "away": "Crystal Palace",
+   "home": "Coventry",
+   "awayScore": 2,
+   "homeScore": 3,
+   "neutral": false,
+   "pV12": 0.4126,
+   "pV12Draw": 0.271,
+   "pV12Away": 0.3165,
+   "pV11": 0.3696,
+   "pV11Draw": 0.337,
+   "pMarket": 0.382,
+   "pMarketDraw": 0.2711,
+   "result": "H",
+   "homeWon": true
+  },
+  {
+   "date": "2026-11-21",
+   "sport": "EPL",
+   "away": "Leeds",
+   "home": "Chelsea",
+   "awayScore": 4,
+   "homeScore": 1,
+   "neutral": false,
+   "pV12": 0.4859,
+   "pV12Draw": 0.2562,
+   "pV12Away": 0.2579,
+   "pV11": 0.3587,
+   "pV11Draw": 0.3478,
+   "pMarket": 0.4837,
+   "pMarketDraw": 0.262,
+   "result": "A",
    "homeWon": false
   }
  ],
@@ -1770,6 +2623,13 @@
    "marketLogLoss": 1.1449,
    "modelLogLossOnMarket": 0.9486,
    "marketSource": "espn_close_ml_devig"
+  }
+ ],
+ "notes": [
+  {
+   "sport": "NFL",
+   "id": "nfl-nflverse",
+   "text": "NFL row = the recorded v12 run. A later candidate using the 1999-2021 nflverse history (1,825-day window, regression 0.2) scored hold-out log loss 0.6381 \u2192 0.6358 (paired 95% interval -0.0058 to +0.0011, includes zero); it is on branch model-improve and is not shown in the table."
   }
  ],
  "warnings": []
