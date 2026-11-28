@@ -1,0 +1,10 @@
+node_modules/
+dist/
+web/
+shots/
+qiso-terminal.html
+screenshot.png
+*.log
+.env
+.env.*
+.DS_Store
