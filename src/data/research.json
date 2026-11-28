@@ -1,0 +1,1776 @@
+{
+ "available": true,
+ "generatedAt": "2026-11-28T17:23:51.853970+00:00",
+ "source": {
+  "repo": "QISO-improve",
+  "commit": "bdc95af",
+  "branch": "model-improve",
+  "files": [
+   "research/results/*_probs.npy",
+   "research/results/*_v12_*.npy",
+   "research/results/summary.json",
+   "research/data/*_games.csv",
+   "scorecard.csv"
+  ]
+ },
+ "datasetGames": 51207,
+ "datasetFrom": "2021-08-28",
+ "datasetTo": "2026-11-26",
+ "finalFraction": 0.25,
+ "sports": [
+  {
+   "sport": "NBA",
+   "key": "nba",
+   "variant": "elo@1100",
+   "datasetGames": 7293,
+   "datasetFrom": "2021-10-03",
+   "datasetTo": "2026-11-25",
+   "tieGamesExcluded": 0,
+   "seasons": {
+    "warmup": [
+     2022,
+     2023
+    ],
+    "tune": [
+     2024,
+     2025
+    ],
+    "holdout": [
+     2026,
+     2027
+    ]
+   },
+   "full": {
+    "games": 4232,
+    "from": "2023-10-24",
+    "to": "2026-11-25",
+    "models": [
+     {
+      "id": "baseline",
+      "label": "Home-win baseline",
+      "subset": "all",
+      "n": 4232,
+      "accuracy": 0.5473,
+      "brier": 0.2479,
+      "logLoss": 0.689
+     },
+     {
+      "id": "v11",
+      "label": "QISO v11 (deployed)",
+      "subset": "all",
+      "n": 4232,
+      "accuracy": 0.663,
+      "brier": 0.212,
+      "logLoss": 0.6117
+     },
+     {
+      "id": "v12",
+      "label": "QISO v12 (deployed) \u00b7 Elo",
+      "subset": "all",
+      "n": 4232,
+      "accuracy": 0.6652,
+      "brier": 0.2094,
+      "logLoss": 0.6056
+     },
+     {
+      "id": "market",
+      "label": "Closing market (de-vigged)",
+      "subset": "market",
+      "n": 4232,
+      "accuracy": 0.689,
+      "brier": 0.1988,
+      "logLoss": 0.5804
+     }
+    ]
+   },
+   "final25": {
+    "games": 1058,
+    "from": "2026-01-05",
+    "to": "2026-11-25",
+    "models": [
+     {
+      "id": "baseline",
+      "label": "Home-win baseline",
+      "subset": "all",
+      "n": 1058,
+      "accuracy": 0.5491,
+      "brier": 0.2477,
+      "logLoss": 0.6884
+     },
+     {
+      "id": "v11",
+      "label": "QISO v11 (deployed)",
+      "subset": "all",
+      "n": 1058,
+      "accuracy": 0.6909,
+      "brier": 0.205,
+      "logLoss": 0.5968
+     },
+     {
+      "id": "v12",
+      "label": "QISO v12 (deployed) \u00b7 Elo",
+      "subset": "all",
+      "n": 1058,
+      "accuracy": 0.6909,
+      "brier": 0.1997,
+      "logLoss": 0.5846
+     },
+     {
+      "id": "market",
+      "label": "Closing market (de-vigged)",
+      "subset": "market",
+      "n": 1058,
+      "accuracy": 0.707,
+      "brier": 0.188,
+      "logLoss": 0.5548
+     }
+    ]
+   },
+   "holdoutSeasons": {
+    "games": 1592,
+    "from": "2025-10-21",
+    "to": "2026-11-25",
+    "models": [
+     {
+      "id": "baseline",
+      "label": "Home-win baseline",
+      "subset": "all",
+      "n": 1592,
+      "accuracy": 0.549,
+      "brier": 0.2477,
+      "logLoss": 0.6885
+     },
+     {
+      "id": "v11",
+      "label": "QISO v11 (deployed)",
+      "subset": "all",
+      "n": 1592,
+      "accuracy": 0.6759,
+      "brier": 0.2117,
+      "logLoss": 0.6117
+     },
+     {
+      "id": "v12",
+      "label": "QISO v12 (deployed) \u00b7 Elo",
+      "subset": "all",
+      "n": 1592,
+      "accuracy": 0.6759,
+      "brier": 0.2077,
+      "logLoss": 0.6026
+     },
+     {
+      "id": "market",
+      "label": "Closing market (de-vigged)",
+      "subset": "market",
+      "n": 1592,
+      "accuracy": 0.6884,
+      "brier": 0.1959,
+      "logLoss": 0.5725
+     }
+    ],
+    "recorded": {
+     "v12MinusV11": [
+      -0.0091,
+      -0.0157,
+      -0.0029
+     ],
+     "v12MinusMarket": [
+      0.0301,
+      0.0192,
+      0.0407
+     ],
+     "marketSubsetGames": 1592,
+     "blend": {
+      "n": 1592,
+      "accuracy": 0.6878,
+      "brier": 0.1961,
+      "logLoss": 0.5726
+     }
+    }
+   },
+   "recent": [
+    {
+     "date": "2026-11-25",
+     "sport": "NBA",
+     "away": "San Antonio Spurs",
+     "home": "Portland Trail Blazers",
+     "awayScore": 111,
+     "homeScore": 116,
+     "neutral": false,
+     "pV12": 0.4276,
+     "pV11": 0.4466,
+     "pMarket": 0.4066,
+     "homeWon": true
+    },
+    {
+     "date": "2026-11-25",
+     "sport": "NBA",
+     "away": "Sacramento Kings",
+     "home": "Golden State Warriors",
+     "awayScore": 110,
+     "homeScore": 129,
+     "neutral": false,
+     "pV12": 0.8097,
+     "pV11": 0.7285,
+     "pMarket": 0.7339,
+     "homeWon": true
+    },
+    {
+     "date": "2026-11-25",
+     "sport": "NBA",
+     "away": "Phoenix Suns",
+     "home": "Houston Rockets",
+     "awayScore": 104,
+     "homeScore": 116,
+     "neutral": false,
+     "pV12": 0.6709,
+     "pV11": 0.6291,
+     "pMarket": 0.7598,
+     "homeWon": true
+    },
+    {
+     "date": "2026-11-25",
+     "sport": "NBA",
+     "away": "Brooklyn Nets",
+     "home": "Milwaukee Bucks",
+     "awayScore": 104,
+     "homeScore": 97,
+     "neutral": false,
+     "pV12": 0.5176,
+     "pV11": 0.6499,
+     "pMarket": 0.5176,
+     "homeWon": false
+    },
+    {
+     "date": "2026-11-25",
+     "sport": "NBA",
+     "away": "LA Clippers",
+     "home": "Memphis Grizzlies",
+     "awayScore": 97,
+     "homeScore": 115,
+     "neutral": false,
+     "pV12": 0.6693,
+     "pV11": 0.6395,
+     "pMarket": 0.7,
+     "homeWon": true
+    },
+    {
+     "date": "2026-11-25",
+     "sport": "NBA",
+     "away": "Minnesota Timberwolves",
+     "home": "Oklahoma City Thunder",
+     "awayScore": 113,
+     "homeScore": 106,
+     "neutral": false,
+     "pV12": 0.5073,
+     "pV11": 0.5312,
+     "pMarket": 0.5514,
+     "homeWon": false
+    },
+    {
+     "date": "2026-11-25",
+     "sport": "NBA",
+     "away": "Cleveland Cavaliers",
+     "home": "New York Knicks",
+     "awayScore": 102,
+     "homeScore": 121,
+     "neutral": false,
+     "pV12": 0.7077,
+     "pV11": 0.6365,
+     "pMarket": 0.6174,
+     "homeWon": true
+    },
+    {
+     "date": "2026-11-25",
+     "sport": "NBA",
+     "away": "Chicago Bulls",
+     "home": "Charlotte Hornets",
+     "awayScore": 107,
+     "homeScore": 105,
+     "neutral": false,
+     "pV12": 0.5358,
+     "pV11": 0.5757,
+     "pMarket": 0.6174,
+     "homeWon": false
+    }
+   ]
+  },
+  {
+   "sport": "NCAAB",
+   "key": "cbb",
+   "variant": "layer_pts@1100",
+   "datasetGames": 32472,
+   "datasetFrom": "2021-11-09",
+   "datasetTo": "2026-11-26",
+   "tieGamesExcluded": 0,
+   "seasons": {
+    "warmup": [
+     2022,
+     2023
+    ],
+    "tune": [
+     2024,
+     2025
+    ],
+    "holdout": [
+     2026,
+     2027
+    ]
+   },
+   "full": {
+    "games": 20284,
+    "from": "2023-11-06",
+    "to": "2026-11-26",
+    "models": [
+     {
+      "id": "baseline",
+      "label": "Home-win baseline",
+      "subset": "all",
+      "n": 20284,
+      "accuracy": 0.6759,
+      "brier": 0.2192,
+      "logLoss": 0.6303
+     },
+     {
+      "id": "v11",
+      "label": "QISO v11 (deployed)",
+      "subset": "all",
+      "n": 20284,
+      "accuracy": 0.7183,
+      "brier": 0.1818,
+      "logLoss": 0.5351
+     },
+     {
+      "id": "v12_elo",
+      "label": "QISO v12 Elo core",
+      "subset": "all",
+      "n": 20284,
+      "accuracy": 0.7348,
+      "brier": 0.1735,
+      "logLoss": 0.5168
+     },
+     {
+      "id": "v12",
+      "label": "QISO v12 (deployed) \u00b7 Elo + logistic layer",
+      "subset": "all",
+      "n": 20284,
+      "accuracy": 0.7393,
+      "brier": 0.1697,
+      "logLoss": 0.5042
+     },
+     {
+      "id": "v12_on_market",
+      "label": "QISO v12 \u00b7 same games as market",
+      "subset": "market",
+      "n": 18000,
+      "accuracy": 0.7076,
+      "brier": 0.1894,
+      "logLoss": 0.5577
+     },
+     {
+      "id": "market",
+      "label": "Closing market (de-vigged)",
+      "subset": "market",
+      "n": 18000,
+      "accuracy": 0.7271,
+      "brier": 0.1763,
+      "logLoss": 0.5229
+     }
+    ]
+   },
+   "final25": {
+    "games": 5071,
+    "from": "2025-12-30",
+    "to": "2026-11-26",
+    "models": [
+     {
+      "id": "baseline",
+      "label": "Home-win baseline",
+      "subset": "all",
+      "n": 5071,
+      "accuracy": 0.6464,
+      "brier": 0.2301,
+      "logLoss": 0.653
+     },
+     {
+      "id": "v11",
+      "label": "QISO v11 (deployed)",
+      "subset": "all",
+      "n": 5071,
+      "accuracy": 0.6941,
+      "brier": 0.195,
+      "logLoss": 0.5679
+     },
+     {
+      "id": "v12_elo",
+      "label": "QISO v12 Elo core",
+      "subset": "all",
+      "n": 5071,
+      "accuracy": 0.7083,
+      "brier": 0.1861,
+      "logLoss": 0.5465
+     },
+     {
+      "id": "v12",
+      "label": "QISO v12 (deployed) \u00b7 Elo + logistic layer",
+      "subset": "all",
+      "n": 5071,
+      "accuracy": 0.7113,
+      "brier": 0.1838,
+      "logLoss": 0.5374
+     },
+     {
+      "id": "v12_on_market",
+      "label": "QISO v12 \u00b7 same games as market",
+      "subset": "market",
+      "n": 4644,
+      "accuracy": 0.6858,
+      "brier": 0.1994,
+      "logLoss": 0.5804
+     },
+     {
+      "id": "market",
+      "label": "Closing market (de-vigged)",
+      "subset": "market",
+      "n": 4644,
+      "accuracy": 0.6994,
+      "brier": 0.1861,
+      "logLoss": 0.5449
+     }
+    ]
+   },
+   "holdoutSeasons": {
+    "games": 7749,
+    "from": "2025-11-03",
+    "to": "2026-11-26",
+    "models": [
+     {
+      "id": "baseline",
+      "label": "Home-win baseline",
+      "subset": "all",
+      "n": 7749,
+      "accuracy": 0.6868,
+      "brier": 0.2153,
+      "logLoss": 0.622
+     },
+     {
+      "id": "v11",
+      "label": "QISO v11 (deployed)",
+      "subset": "all",
+      "n": 7749,
+      "accuracy": 0.7263,
+      "brier": 0.1771,
+      "logLoss": 0.5227
+     },
+     {
+      "id": "v12_elo",
+      "label": "QISO v12 Elo core",
+      "subset": "all",
+      "n": 7749,
+      "accuracy": 0.7395,
+      "brier": 0.1691,
+      "logLoss": 0.5046
+     },
+     {
+      "id": "v12",
+      "label": "QISO v12 (deployed) \u00b7 Elo + logistic layer",
+      "subset": "all",
+      "n": 7749,
+      "accuracy": 0.7418,
+      "brier": 0.1659,
+      "logLoss": 0.4916
+     },
+     {
+      "id": "v12_on_market",
+      "label": "QISO v12 \u00b7 same games as market",
+      "subset": "market",
+      "n": 6623,
+      "accuracy": 0.7,
+      "brier": 0.1916,
+      "logLoss": 0.5618
+     },
+     {
+      "id": "market",
+      "label": "Closing market (de-vigged)",
+      "subset": "market",
+      "n": 6623,
+      "accuracy": 0.7252,
+      "brier": 0.1735,
+      "logLoss": 0.514
+     }
+    ],
+    "recorded": {
+     "v12MinusV11": [
+      -0.031,
+      -0.0371,
+      -0.0252
+     ],
+     "v12MinusMarket": [
+      0.0479,
+      0.0414,
+      0.0546
+     ],
+     "marketSubsetGames": 6623,
+     "blend": {
+      "n": 6623,
+      "accuracy": 0.7257,
+      "brier": 0.1737,
+      "logLoss": 0.5135
+     }
+    }
+   },
+   "recent": [
+    {
+     "date": "2026-11-26",
+     "sport": "NCAAB",
+     "away": "Texas Tech Red Raiders",
+     "home": "Oregon Ducks",
+     "awayScore": 62,
+     "homeScore": 59,
+     "neutral": true,
+     "pV12": 0.2178,
+     "pV11": 0.2654,
+     "pMarket": 0.1881,
+     "homeWon": false
+    },
+    {
+     "date": "2026-11-26",
+     "sport": "NCAAB",
+     "away": "Baylor Bears",
+     "home": "Gonzaga Bulldogs",
+     "awayScore": 64,
+     "homeScore": 72,
+     "neutral": true,
+     "pV12": 0.7686,
+     "pV11": 0.6569,
+     "pMarket": 0.5635,
+     "homeWon": true
+    },
+    {
+     "date": "2026-11-26",
+     "sport": "NCAAB",
+     "away": "Pacific Tigers",
+     "home": "Omaha Mavericks",
+     "awayScore": 71,
+     "homeScore": 62,
+     "neutral": true,
+     "pV12": 0.3783,
+     "pV11": 0.2941,
+     "pMarket": 0.2559,
+     "homeWon": false
+    },
+    {
+     "date": "2026-11-26",
+     "sport": "NCAAB",
+     "away": "Alabama Crimson Tide",
+     "home": "Kansas State Wildcats",
+     "awayScore": 104,
+     "homeScore": 91,
+     "neutral": true,
+     "pV12": 0.1108,
+     "pV11": 0.1462,
+     "pMarket": 0.113,
+     "homeWon": false
+    },
+    {
+     "date": "2026-11-26",
+     "sport": "NCAAB",
+     "away": "Louisville Cardinals",
+     "home": "St. John's Red Storm",
+     "awayScore": 93,
+     "homeScore": 90,
+     "neutral": true,
+     "pV12": 0.7694,
+     "pV11": 0.7547,
+     "pMarket": 0.5325,
+     "homeWon": false
+    },
+    {
+     "date": "2026-11-26",
+     "sport": "NCAAB",
+     "away": "UC Davis Aggies",
+     "home": "Jacksonville State Gamecocks",
+     "awayScore": 68,
+     "homeScore": 63,
+     "neutral": true,
+     "pV12": 0.6388,
+     "pV11": 0.3856,
+     "pMarket": 0.6038,
+     "homeWon": false
+    },
+    {
+     "date": "2026-11-26",
+     "sport": "NCAAB",
+     "away": "LSU Tigers",
+     "home": "SMU Mustangs",
+     "awayScore": 95,
+     "homeScore": 86,
+     "neutral": true,
+     "pV12": 0.4222,
+     "pV11": 0.4848,
+     "pMarket": 0.2779,
+     "homeWon": false
+    },
+    {
+     "date": "2026-11-26",
+     "sport": "NCAAB",
+     "away": "DePaul Blue Demons",
+     "home": "Pittsburgh Panthers",
+     "awayScore": 64,
+     "homeScore": 71,
+     "neutral": true,
+     "pV12": 0.4537,
+     "pV11": 0.4983,
+     "pMarket": 0.4739,
+     "homeWon": true
+    }
+   ]
+  },
+  {
+   "sport": "NFL",
+   "key": "nfl",
+   "variant": "elo@1100",
+   "datasetGames": 1591,
+   "datasetFrom": "2021-09-09",
+   "datasetTo": "2026-11-26",
+   "tieGamesExcluded": 5,
+   "seasons": {
+    "warmup": [
+     2021,
+     2022
+    ],
+    "tune": [
+     2023,
+     2024
+    ],
+    "holdout": [
+     2025,
+     2026
+    ]
+   },
+   "full": {
+    "games": 1020,
+    "from": "2023-09-07",
+    "to": "2026-11-26",
+    "models": [
+     {
+      "id": "baseline",
+      "label": "Home-win baseline",
+      "subset": "all",
+      "n": 1020,
+      "accuracy": 0.5431,
+      "brier": 0.2484,
+      "logLoss": 0.6899
+     },
+     {
+      "id": "v11",
+      "label": "QISO v11 (deployed)",
+      "subset": "all",
+      "n": 1020,
+      "accuracy": 0.6314,
+      "brier": 0.2258,
+      "logLoss": 0.6459
+     },
+     {
+      "id": "v12",
+      "label": "QISO v12 (deployed) \u00b7 Elo",
+      "subset": "all",
+      "n": 1020,
+      "accuracy": 0.6431,
+      "brier": 0.2221,
+      "logLoss": 0.635
+     },
+     {
+      "id": "market",
+      "label": "Closing market (de-vigged)",
+      "subset": "market",
+      "n": 1020,
+      "accuracy": 0.6824,
+      "brier": 0.2106,
+      "logLoss": 0.609
+     }
+    ]
+   },
+   "final25": {
+    "games": 255,
+    "from": "2025-12-07",
+    "to": "2026-11-26",
+    "models": [
+     {
+      "id": "baseline",
+      "label": "Home-win baseline",
+      "subset": "all",
+      "n": 255,
+      "accuracy": 0.5098,
+      "brier": 0.2515,
+      "logLoss": 0.6962
+     },
+     {
+      "id": "v11",
+      "label": "QISO v11 (deployed)",
+      "subset": "all",
+      "n": 255,
+      "accuracy": 0.6353,
+      "brier": 0.2183,
+      "logLoss": 0.6247
+     },
+     {
+      "id": "v12",
+      "label": "QISO v12 (deployed) \u00b7 Elo",
+      "subset": "all",
+      "n": 255,
+      "accuracy": 0.651,
+      "brier": 0.2225,
+      "logLoss": 0.6333
+     },
+     {
+      "id": "market",
+      "label": "Closing market (de-vigged)",
+      "subset": "market",
+      "n": 255,
+      "accuracy": 0.6588,
+      "brier": 0.2133,
+      "logLoss": 0.6128
+     }
+    ]
+   },
+   "holdoutSeasons": {
+    "games": 450,
+    "from": "2025-09-04",
+    "to": "2026-11-26",
+    "models": [
+     {
+      "id": "baseline",
+      "label": "Home-win baseline",
+      "subset": "all",
+      "n": 450,
+      "accuracy": 0.5267,
+      "brier": 0.2499,
+      "logLoss": 0.693
+     },
+     {
+      "id": "v11",
+      "label": "QISO v11 (deployed)",
+      "subset": "all",
+      "n": 450,
+      "accuracy": 0.6267,
+      "brier": 0.2236,
+      "logLoss": 0.6432
+     },
+     {
+      "id": "v12",
+      "label": "QISO v12 (deployed) \u00b7 Elo",
+      "subset": "all",
+      "n": 450,
+      "accuracy": 0.6378,
+      "brier": 0.2235,
+      "logLoss": 0.6375
+     },
+     {
+      "id": "market",
+      "label": "Closing market (de-vigged)",
+      "subset": "market",
+      "n": 450,
+      "accuracy": 0.6711,
+      "brier": 0.2119,
+      "logLoss": 0.6108
+     }
+    ],
+    "recorded": {
+     "v12MinusV11": [
+      -0.0057,
+      -0.0309,
+      0.0197
+     ],
+     "v12MinusMarket": [
+      0.0267,
+      0.0055,
+      0.0494
+     ],
+     "marketSubsetGames": 450,
+     "blend": {
+      "n": 450,
+      "accuracy": 0.6733,
+      "brier": 0.2129,
+      "logLoss": 0.6133
+     }
+    }
+   },
+   "recent": [
+    {
+     "date": "2026-11-26",
+     "sport": "NFL",
+     "away": "Kansas City Chiefs",
+     "home": "Buffalo Bills",
+     "awayScore": 10,
+     "homeScore": 13,
+     "neutral": false,
+     "pV12": 0.6991,
+     "pV11": 0.7976,
+     "pMarket": 0.595,
+     "homeWon": true
+    },
+    {
+     "date": "2026-11-26",
+     "sport": "NFL",
+     "away": "Philadelphia Eagles",
+     "home": "Dallas Cowboys",
+     "awayScore": 39,
+     "homeScore": 38,
+     "neutral": false,
+     "pV12": 0.466,
+     "pV11": 0.6296,
+     "pMarket": 0.8042,
+     "homeWon": false
+    },
+    {
+     "date": "2026-11-26",
+     "sport": "NFL",
+     "away": "Chicago Bears",
+     "home": "Detroit Lions",
+     "awayScore": 39,
+     "homeScore": 35,
+     "neutral": false,
+     "pV12": 0.5845,
+     "pV11": 0.5465,
+     "pMarket": 0.4613,
+     "homeWon": false
+    },
+    {
+     "date": "2026-11-25",
+     "sport": "NFL",
+     "away": "Green Bay Packers",
+     "home": "Los Angeles Rams",
+     "awayScore": 13,
+     "homeScore": 26,
+     "neutral": false,
+     "pV12": 0.6221,
+     "pV11": 0.6667,
+     "pMarket": 0.5635,
+     "homeWon": true
+    },
+    {
+     "date": "2026-11-23",
+     "sport": "NFL",
+     "away": "Cincinnati Bengals",
+     "home": "Washington Commanders",
+     "awayScore": 20,
+     "homeScore": 22,
+     "neutral": false,
+     "pV12": 0.4622,
+     "pV11": 0.375,
+     "pMarket": 0.2852,
+     "homeWon": true
+    },
+    {
+     "date": "2026-11-22",
+     "sport": "NFL",
+     "away": "Minnesota Vikings",
+     "home": "San Francisco 49ers",
+     "awayScore": 10,
+     "homeScore": 35,
+     "neutral": true,
+     "pV12": 0.5774,
+     "pV11": 0.375,
+     "pMarket": 0.6386,
+     "homeWon": true
+    },
+    {
+     "date": "2026-11-22",
+     "sport": "NFL",
+     "away": "Las Vegas Raiders",
+     "home": "Denver Broncos",
+     "awayScore": 24,
+     "homeScore": 38,
+     "neutral": false,
+     "pV12": 0.8741,
+     "pV11": 0.9425,
+     "pMarket": 0.8346,
+     "homeWon": true
+    },
+    {
+     "date": "2026-11-22",
+     "sport": "NFL",
+     "away": "Jacksonville Jaguars",
+     "home": "New York Giants",
+     "awayScore": 18,
+     "homeScore": 23,
+     "neutral": false,
+     "pV12": 0.3458,
+     "pV11": 0.2209,
+     "pMarket": 0.309,
+     "homeWon": true
+    }
+   ]
+  },
+  {
+   "sport": "NCAAF",
+   "key": "cfb",
+   "variant": "layer_pts@1100",
+   "datasetGames": 9851,
+   "datasetFrom": "2021-08-28",
+   "datasetTo": "2026-11-26",
+   "tieGamesExcluded": 0,
+   "seasons": {
+    "warmup": [
+     2021,
+     2022
+    ],
+    "tune": [
+     2023,
+     2024
+    ],
+    "holdout": [
+     2025,
+     2026
+    ]
+   },
+   "full": {
+    "games": 6567,
+    "from": "2023-08-26",
+    "to": "2026-11-26",
+    "models": [
+     {
+      "id": "baseline",
+      "label": "Home-win baseline",
+      "subset": "all",
+      "n": 6567,
+      "accuracy": 0.6182,
+      "brier": 0.2362,
+      "logLoss": 0.6653
+     },
+     {
+      "id": "v11",
+      "label": "QISO v11 (deployed)",
+      "subset": "all",
+      "n": 6567,
+      "accuracy": 0.6961,
+      "brier": 0.1964,
+      "logLoss": 0.5764
+     },
+     {
+      "id": "v12_elo",
+      "label": "QISO v12 Elo core",
+      "subset": "all",
+      "n": 6567,
+      "accuracy": 0.7111,
+      "brier": 0.187,
+      "logLoss": 0.552
+     },
+     {
+      "id": "v12",
+      "label": "QISO v12 (deployed) \u00b7 Elo + logistic layer",
+      "subset": "all",
+      "n": 6567,
+      "accuracy": 0.7192,
+      "brier": 0.181,
+      "logLoss": 0.536
+     },
+     {
+      "id": "v12_on_market",
+      "label": "QISO v12 \u00b7 same games as market",
+      "subset": "market",
+      "n": 4784,
+      "accuracy": 0.7026,
+      "brier": 0.1913,
+      "logLoss": 0.5634
+     },
+     {
+      "id": "market",
+      "label": "Closing market (de-vigged)",
+      "subset": "market",
+      "n": 4784,
+      "accuracy": 0.7333,
+      "brier": 0.1737,
+      "logLoss": 0.517
+     }
+    ]
+   },
+   "final25": {
+    "games": 1642,
+    "from": "2025-11-29",
+    "to": "2026-11-26",
+    "models": [
+     {
+      "id": "baseline",
+      "label": "Home-win baseline",
+      "subset": "all",
+      "n": 1642,
+      "accuracy": 0.6224,
+      "brier": 0.2352,
+      "logLoss": 0.6633
+     },
+     {
+      "id": "v11",
+      "label": "QISO v11 (deployed)",
+      "subset": "all",
+      "n": 1642,
+      "accuracy": 0.6784,
+      "brier": 0.2078,
+      "logLoss": 0.6066
+     },
+     {
+      "id": "v12_elo",
+      "label": "QISO v12 Elo core",
+      "subset": "all",
+      "n": 1642,
+      "accuracy": 0.6973,
+      "brier": 0.1952,
+      "logLoss": 0.573
+     },
+     {
+      "id": "v12",
+      "label": "QISO v12 (deployed) \u00b7 Elo + logistic layer",
+      "subset": "all",
+      "n": 1642,
+      "accuracy": 0.7034,
+      "brier": 0.1889,
+      "logLoss": 0.5564
+     },
+     {
+      "id": "v12_on_market",
+      "label": "QISO v12 \u00b7 same games as market",
+      "subset": "market",
+      "n": 1448,
+      "accuracy": 0.6809,
+      "brier": 0.2023,
+      "logLoss": 0.5916
+     },
+     {
+      "id": "market",
+      "label": "Closing market (de-vigged)",
+      "subset": "market",
+      "n": 1448,
+      "accuracy": 0.7217,
+      "brier": 0.1811,
+      "logLoss": 0.5363
+     }
+    ]
+   },
+   "holdoutSeasons": {
+    "games": 3242,
+    "from": "2025-08-23",
+    "to": "2026-11-26",
+    "models": [
+     {
+      "id": "baseline",
+      "label": "Home-win baseline",
+      "subset": "all",
+      "n": 3242,
+      "accuracy": 0.6231,
+      "brier": 0.235,
+      "logLoss": 0.663
+     },
+     {
+      "id": "v11",
+      "label": "QISO v11 (deployed)",
+      "subset": "all",
+      "n": 3242,
+      "accuracy": 0.6977,
+      "brier": 0.1952,
+      "logLoss": 0.5731
+     },
+     {
+      "id": "v12_elo",
+      "label": "QISO v12 Elo core",
+      "subset": "all",
+      "n": 3242,
+      "accuracy": 0.7128,
+      "brier": 0.1866,
+      "logLoss": 0.5511
+     },
+     {
+      "id": "v12",
+      "label": "QISO v12 (deployed) \u00b7 Elo + logistic layer",
+      "subset": "all",
+      "n": 3242,
+      "accuracy": 0.7233,
+      "brier": 0.1792,
+      "logLoss": 0.5319
+     },
+     {
+      "id": "v12_on_market",
+      "label": "QISO v12 \u00b7 same games as market",
+      "subset": "market",
+      "n": 2231,
+      "accuracy": 0.6952,
+      "brier": 0.196,
+      "logLoss": 0.5759
+     },
+     {
+      "id": "market",
+      "label": "Closing market (de-vigged)",
+      "subset": "market",
+      "n": 2231,
+      "accuracy": 0.7297,
+      "brier": 0.1775,
+      "logLoss": 0.527
+     }
+    ],
+    "recorded": {
+     "v12MinusV11": [
+      -0.0412,
+      -0.0519,
+      -0.0308
+     ],
+     "v12MinusMarket": [
+      0.0489,
+      0.0367,
+      0.0617
+     ],
+     "marketSubsetGames": 2231,
+     "blend": {
+      "n": 2231,
+      "accuracy": 0.7338,
+      "brier": 0.1777,
+      "logLoss": 0.5274
+     }
+    }
+   },
+   "recent": [
+    {
+     "date": "2026-11-26",
+     "sport": "NCAAF",
+     "away": "TCU Horned Frogs",
+     "home": "Texas Tech Red Raiders",
+     "awayScore": 27,
+     "homeScore": 48,
+     "neutral": false,
+     "pV12": 0.7723,
+     "pV11": 0.8082,
+     "pMarket": 0.8223,
+     "homeWon": true
+    },
+    {
+     "date": "2026-11-26",
+     "sport": "NCAAF",
+     "away": "Tuskegee Golden Tigers",
+     "home": "Alabama State Hornets",
+     "awayScore": 0,
+     "homeScore": 45,
+     "neutral": false,
+     "pV12": 0.6748,
+     "pV11": 0.8438,
+     "pMarket": null,
+     "homeWon": true
+    },
+    {
+     "date": "2026-11-24",
+     "sport": "NCAAF",
+     "away": "Miami (OH) RedHawks",
+     "home": "Western Michigan Broncos",
+     "awayScore": 28,
+     "homeScore": 24,
+     "neutral": false,
+     "pV12": 0.6927,
+     "pV11": 0.6623,
+     "pMarket": 0.6369,
+     "homeWon": false
+    },
+    {
+     "date": "2026-11-24",
+     "sport": "NCAAF",
+     "away": "Kent State Golden Flashes",
+     "home": "Eastern Michigan Eagles",
+     "awayScore": 12,
+     "homeScore": 17,
+     "neutral": false,
+     "pV12": 0.6779,
+     "pV11": 0.6302,
+     "pMarket": 0.6908,
+     "homeWon": true
+    },
+    {
+     "date": "2026-11-21",
+     "sport": "NCAAF",
+     "away": "Hawai'i Rainbow Warriors",
+     "home": "Nevada Wolf Pack",
+     "awayScore": 8,
+     "homeScore": 16,
+     "neutral": false,
+     "pV12": 0.6916,
+     "pV11": 0.4792,
+     "pMarket": 0.6908,
+     "homeWon": true
+    },
+    {
+     "date": "2026-11-21",
+     "sport": "NCAAF",
+     "away": "Utah State Aggies",
+     "home": "Oregon State Beavers",
+     "awayScore": 24,
+     "homeScore": 31,
+     "neutral": false,
+     "pV12": 0.6912,
+     "pV11": 0.6094,
+     "pMarket": 0.6908,
+     "homeWon": true
+    },
+    {
+     "date": "2026-11-21",
+     "sport": "NCAAF",
+     "away": "Oklahoma State Cowboys",
+     "home": "Arizona State Sun Devils",
+     "awayScore": 30,
+     "homeScore": 27,
+     "neutral": false,
+     "pV12": 0.5383,
+     "pV11": 0.5165,
+     "pMarket": 0.3962,
+     "homeWon": false
+    },
+    {
+     "date": "2026-11-21",
+     "sport": "NCAAF",
+     "away": "San Diego State Aztecs",
+     "home": "Boise State Broncos",
+     "awayScore": 22,
+     "homeScore": 20,
+     "neutral": false,
+     "pV12": 0.9162,
+     "pV11": 0.7422,
+     "pMarket": 0.9083,
+     "homeWon": false
+    }
+   ]
+  }
+ ],
+ "recent": [
+  {
+   "date": "2026-11-26",
+   "sport": "NFL",
+   "away": "Kansas City Chiefs",
+   "home": "Buffalo Bills",
+   "awayScore": 10,
+   "homeScore": 13,
+   "neutral": false,
+   "pV12": 0.6991,
+   "pV11": 0.7976,
+   "pMarket": 0.595,
+   "homeWon": true
+  },
+  {
+   "date": "2026-11-26",
+   "sport": "NFL",
+   "away": "Philadelphia Eagles",
+   "home": "Dallas Cowboys",
+   "awayScore": 39,
+   "homeScore": 38,
+   "neutral": false,
+   "pV12": 0.466,
+   "pV11": 0.6296,
+   "pMarket": 0.8042,
+   "homeWon": false
+  },
+  {
+   "date": "2026-11-26",
+   "sport": "NFL",
+   "away": "Chicago Bears",
+   "home": "Detroit Lions",
+   "awayScore": 39,
+   "homeScore": 35,
+   "neutral": false,
+   "pV12": 0.5845,
+   "pV11": 0.5465,
+   "pMarket": 0.4613,
+   "homeWon": false
+  },
+  {
+   "date": "2026-11-26",
+   "sport": "NCAAF",
+   "away": "TCU Horned Frogs",
+   "home": "Texas Tech Red Raiders",
+   "awayScore": 27,
+   "homeScore": 48,
+   "neutral": false,
+   "pV12": 0.7723,
+   "pV11": 0.8082,
+   "pMarket": 0.8223,
+   "homeWon": true
+  },
+  {
+   "date": "2026-11-26",
+   "sport": "NCAAF",
+   "away": "Tuskegee Golden Tigers",
+   "home": "Alabama State Hornets",
+   "awayScore": 0,
+   "homeScore": 45,
+   "neutral": false,
+   "pV12": 0.6748,
+   "pV11": 0.8438,
+   "pMarket": null,
+   "homeWon": true
+  },
+  {
+   "date": "2026-11-26",
+   "sport": "NCAAB",
+   "away": "Texas Tech Red Raiders",
+   "home": "Oregon Ducks",
+   "awayScore": 62,
+   "homeScore": 59,
+   "neutral": true,
+   "pV12": 0.2178,
+   "pV11": 0.2654,
+   "pMarket": 0.1881,
+   "homeWon": false
+  },
+  {
+   "date": "2026-11-26",
+   "sport": "NCAAB",
+   "away": "Baylor Bears",
+   "home": "Gonzaga Bulldogs",
+   "awayScore": 64,
+   "homeScore": 72,
+   "neutral": true,
+   "pV12": 0.7686,
+   "pV11": 0.6569,
+   "pMarket": 0.5635,
+   "homeWon": true
+  },
+  {
+   "date": "2026-11-26",
+   "sport": "NCAAB",
+   "away": "Pacific Tigers",
+   "home": "Omaha Mavericks",
+   "awayScore": 71,
+   "homeScore": 62,
+   "neutral": true,
+   "pV12": 0.3783,
+   "pV11": 0.2941,
+   "pMarket": 0.2559,
+   "homeWon": false
+  },
+  {
+   "date": "2026-11-26",
+   "sport": "NCAAB",
+   "away": "Alabama Crimson Tide",
+   "home": "Kansas State Wildcats",
+   "awayScore": 104,
+   "homeScore": 91,
+   "neutral": true,
+   "pV12": 0.1108,
+   "pV11": 0.1462,
+   "pMarket": 0.113,
+   "homeWon": false
+  },
+  {
+   "date": "2026-11-26",
+   "sport": "NCAAB",
+   "away": "Louisville Cardinals",
+   "home": "St. John's Red Storm",
+   "awayScore": 93,
+   "homeScore": 90,
+   "neutral": true,
+   "pV12": 0.7694,
+   "pV11": 0.7547,
+   "pMarket": 0.5325,
+   "homeWon": false
+  },
+  {
+   "date": "2026-11-26",
+   "sport": "NCAAB",
+   "away": "UC Davis Aggies",
+   "home": "Jacksonville State Gamecocks",
+   "awayScore": 68,
+   "homeScore": 63,
+   "neutral": true,
+   "pV12": 0.6388,
+   "pV11": 0.3856,
+   "pMarket": 0.6038,
+   "homeWon": false
+  },
+  {
+   "date": "2026-11-26",
+   "sport": "NCAAB",
+   "away": "LSU Tigers",
+   "home": "SMU Mustangs",
+   "awayScore": 95,
+   "homeScore": 86,
+   "neutral": true,
+   "pV12": 0.4222,
+   "pV11": 0.4848,
+   "pMarket": 0.2779,
+   "homeWon": false
+  },
+  {
+   "date": "2026-11-26",
+   "sport": "NCAAB",
+   "away": "DePaul Blue Demons",
+   "home": "Pittsburgh Panthers",
+   "awayScore": 64,
+   "homeScore": 71,
+   "neutral": true,
+   "pV12": 0.4537,
+   "pV11": 0.4983,
+   "pMarket": 0.4739,
+   "homeWon": true
+  },
+  {
+   "date": "2026-11-25",
+   "sport": "NFL",
+   "away": "Green Bay Packers",
+   "home": "Los Angeles Rams",
+   "awayScore": 13,
+   "homeScore": 26,
+   "neutral": false,
+   "pV12": 0.6221,
+   "pV11": 0.6667,
+   "pMarket": 0.5635,
+   "homeWon": true
+  },
+  {
+   "date": "2026-11-25",
+   "sport": "NBA",
+   "away": "San Antonio Spurs",
+   "home": "Portland Trail Blazers",
+   "awayScore": 111,
+   "homeScore": 116,
+   "neutral": false,
+   "pV12": 0.4276,
+   "pV11": 0.4466,
+   "pMarket": 0.4066,
+   "homeWon": true
+  },
+  {
+   "date": "2026-11-25",
+   "sport": "NBA",
+   "away": "Sacramento Kings",
+   "home": "Golden State Warriors",
+   "awayScore": 110,
+   "homeScore": 129,
+   "neutral": false,
+   "pV12": 0.8097,
+   "pV11": 0.7285,
+   "pMarket": 0.7339,
+   "homeWon": true
+  },
+  {
+   "date": "2026-11-25",
+   "sport": "NBA",
+   "away": "Phoenix Suns",
+   "home": "Houston Rockets",
+   "awayScore": 104,
+   "homeScore": 116,
+   "neutral": false,
+   "pV12": 0.6709,
+   "pV11": 0.6291,
+   "pMarket": 0.7598,
+   "homeWon": true
+  },
+  {
+   "date": "2026-11-25",
+   "sport": "NBA",
+   "away": "Brooklyn Nets",
+   "home": "Milwaukee Bucks",
+   "awayScore": 104,
+   "homeScore": 97,
+   "neutral": false,
+   "pV12": 0.5176,
+   "pV11": 0.6499,
+   "pMarket": 0.5176,
+   "homeWon": false
+  },
+  {
+   "date": "2026-11-25",
+   "sport": "NBA",
+   "away": "LA Clippers",
+   "home": "Memphis Grizzlies",
+   "awayScore": 97,
+   "homeScore": 115,
+   "neutral": false,
+   "pV12": 0.6693,
+   "pV11": 0.6395,
+   "pMarket": 0.7,
+   "homeWon": true
+  },
+  {
+   "date": "2026-11-25",
+   "sport": "NBA",
+   "away": "Minnesota Timberwolves",
+   "home": "Oklahoma City Thunder",
+   "awayScore": 113,
+   "homeScore": 106,
+   "neutral": false,
+   "pV12": 0.5073,
+   "pV11": 0.5312,
+   "pMarket": 0.5514,
+   "homeWon": false
+  },
+  {
+   "date": "2026-11-25",
+   "sport": "NBA",
+   "away": "Cleveland Cavaliers",
+   "home": "New York Knicks",
+   "awayScore": 102,
+   "homeScore": 121,
+   "neutral": false,
+   "pV12": 0.7077,
+   "pV11": 0.6365,
+   "pMarket": 0.6174,
+   "homeWon": true
+  },
+  {
+   "date": "2026-11-25",
+   "sport": "NBA",
+   "away": "Chicago Bulls",
+   "home": "Charlotte Hornets",
+   "awayScore": 107,
+   "homeScore": 105,
+   "neutral": false,
+   "pV12": 0.5358,
+   "pV11": 0.5757,
+   "pMarket": 0.6174,
+   "homeWon": false
+  },
+  {
+   "date": "2026-11-24",
+   "sport": "NCAAF",
+   "away": "Miami (OH) RedHawks",
+   "home": "Western Michigan Broncos",
+   "awayScore": 28,
+   "homeScore": 24,
+   "neutral": false,
+   "pV12": 0.6927,
+   "pV11": 0.6623,
+   "pMarket": 0.6369,
+   "homeWon": false
+  },
+  {
+   "date": "2026-11-24",
+   "sport": "NCAAF",
+   "away": "Kent State Golden Flashes",
+   "home": "Eastern Michigan Eagles",
+   "awayScore": 12,
+   "homeScore": 17,
+   "neutral": false,
+   "pV12": 0.6779,
+   "pV11": 0.6302,
+   "pMarket": 0.6908,
+   "homeWon": true
+  },
+  {
+   "date": "2026-11-23",
+   "sport": "NFL",
+   "away": "Cincinnati Bengals",
+   "home": "Washington Commanders",
+   "awayScore": 20,
+   "homeScore": 22,
+   "neutral": false,
+   "pV12": 0.4622,
+   "pV11": 0.375,
+   "pMarket": 0.2852,
+   "homeWon": true
+  },
+  {
+   "date": "2026-11-22",
+   "sport": "NFL",
+   "away": "Minnesota Vikings",
+   "home": "San Francisco 49ers",
+   "awayScore": 10,
+   "homeScore": 35,
+   "neutral": true,
+   "pV12": 0.5774,
+   "pV11": 0.375,
+   "pMarket": 0.6386,
+   "homeWon": true
+  },
+  {
+   "date": "2026-11-22",
+   "sport": "NFL",
+   "away": "Las Vegas Raiders",
+   "home": "Denver Broncos",
+   "awayScore": 24,
+   "homeScore": 38,
+   "neutral": false,
+   "pV12": 0.8741,
+   "pV11": 0.9425,
+   "pMarket": 0.8346,
+   "homeWon": true
+  },
+  {
+   "date": "2026-11-22",
+   "sport": "NFL",
+   "away": "Jacksonville Jaguars",
+   "home": "New York Giants",
+   "awayScore": 18,
+   "homeScore": 23,
+   "neutral": false,
+   "pV12": 0.3458,
+   "pV11": 0.2209,
+   "pMarket": 0.309,
+   "homeWon": true
+  },
+  {
+   "date": "2026-11-21",
+   "sport": "NCAAF",
+   "away": "Hawai'i Rainbow Warriors",
+   "home": "Nevada Wolf Pack",
+   "awayScore": 8,
+   "homeScore": 16,
+   "neutral": false,
+   "pV12": 0.6916,
+   "pV11": 0.4792,
+   "pMarket": 0.6908,
+   "homeWon": true
+  },
+  {
+   "date": "2026-11-21",
+   "sport": "NCAAF",
+   "away": "Utah State Aggies",
+   "home": "Oregon State Beavers",
+   "awayScore": 24,
+   "homeScore": 31,
+   "neutral": false,
+   "pV12": 0.6912,
+   "pV11": 0.6094,
+   "pMarket": 0.6908,
+   "homeWon": true
+  },
+  {
+   "date": "2026-11-21",
+   "sport": "NCAAF",
+   "away": "Oklahoma State Cowboys",
+   "home": "Arizona State Sun Devils",
+   "awayScore": 30,
+   "homeScore": 27,
+   "neutral": false,
+   "pV12": 0.5383,
+   "pV11": 0.5165,
+   "pMarket": 0.3962,
+   "homeWon": false
+  },
+  {
+   "date": "2026-11-21",
+   "sport": "NCAAF",
+   "away": "San Diego State Aztecs",
+   "home": "Boise State Broncos",
+   "awayScore": 22,
+   "homeScore": 20,
+   "neutral": false,
+   "pV12": 0.9162,
+   "pV11": 0.7422,
+   "pMarket": 0.9083,
+   "homeWon": false
+  }
+ ],
+ "scorecard": [
+  {
+   "date": "2026-11-27",
+   "league": "NBA",
+   "model": "kalshi_pregame",
+   "games": 11,
+   "accuracy": 0.5455,
+   "logLoss": 0.6205,
+   "brier": 0.2166,
+   "marketGames": 11,
+   "marketLogLoss": 0.6198,
+   "modelLogLossOnMarket": 0.6205,
+   "marketSource": "espn_close_ml_devig"
+  },
+  {
+   "date": "2026-11-27",
+   "league": "NBA",
+   "model": "qiso_v11",
+   "games": 11,
+   "accuracy": 0.5455,
+   "logLoss": 0.5836,
+   "brier": 0.2019,
+   "marketGames": 11,
+   "marketLogLoss": 0.6198,
+   "modelLogLossOnMarket": 0.5836,
+   "marketSource": "espn_close_ml_devig"
+  },
+  {
+   "date": "2026-11-27",
+   "league": "NBA",
+   "model": "qiso_v12",
+   "games": 11,
+   "accuracy": 0.5455,
+   "logLoss": 0.63,
+   "brier": 0.2244,
+   "marketGames": 11,
+   "marketLogLoss": 0.6198,
+   "modelLogLossOnMarket": 0.63,
+   "marketSource": "espn_close_ml_devig"
+  },
+  {
+   "date": "2026-11-27",
+   "league": "NCAAB",
+   "model": "qiso_v11",
+   "games": 55,
+   "accuracy": 0.7273,
+   "logLoss": 0.6173,
+   "brier": 0.2108,
+   "marketGames": 46,
+   "marketLogLoss": 0.5381,
+   "modelLogLossOnMarket": 0.7352,
+   "marketSource": "espn_close_ml_devig"
+  },
+  {
+   "date": "2026-11-27",
+   "league": "NCAAB",
+   "model": "qiso_v12",
+   "games": 55,
+   "accuracy": 0.6727,
+   "logLoss": 0.5677,
+   "brier": 0.2015,
+   "marketGames": 46,
+   "marketLogLoss": 0.5381,
+   "modelLogLossOnMarket": 0.6711,
+   "marketSource": "espn_close_ml_devig"
+  },
+  {
+   "date": "2026-11-27",
+   "league": "NCAAF",
+   "model": "qiso_v11",
+   "games": 13,
+   "accuracy": 0.7692,
+   "logLoss": 0.5315,
+   "brier": 0.173,
+   "marketGames": 13,
+   "marketLogLoss": 0.494,
+   "modelLogLossOnMarket": 0.5315,
+   "marketSource": "espn_close_ml_devig"
+  },
+  {
+   "date": "2026-11-27",
+   "league": "NCAAF",
+   "model": "qiso_v12",
+   "games": 13,
+   "accuracy": 0.9231,
+   "logLoss": 0.4774,
+   "brier": 0.1402,
+   "marketGames": 13,
+   "marketLogLoss": 0.494,
+   "modelLogLossOnMarket": 0.4774,
+   "marketSource": "espn_close_ml_devig"
+  },
+  {
+   "date": "2026-11-27",
+   "league": "NFL",
+   "model": "qiso_v11",
+   "games": 1,
+   "accuracy": 0.0,
+   "logLoss": 1.0319,
+   "brier": 0.4143,
+   "marketGames": 1,
+   "marketLogLoss": 1.1449,
+   "modelLogLossOnMarket": 1.0319,
+   "marketSource": "espn_close_ml_devig"
+  },
+  {
+   "date": "2026-11-27",
+   "league": "NFL",
+   "model": "qiso_v12",
+   "games": 1,
+   "accuracy": 0.0,
+   "logLoss": 0.9486,
+   "brier": 0.3754,
+   "marketGames": 1,
+   "marketLogLoss": 1.1449,
+   "modelLogLossOnMarket": 0.9486,
+   "marketSource": "espn_close_ml_devig"
+  }
+ ],
+ "warnings": []
+}

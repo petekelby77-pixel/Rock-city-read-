@@ -2,6 +2,7 @@
 // into one common shape consumed by the UI.
 import real from './real.json';
 import forecastFile from './forecasts-2026-11-25.json';
+import researchFile from './research.json';
 import {
   MOCK_MATCHUPS, MOCK_CALIBRATION_BINS, MOCK_ROI_HISTORY, MOCK_ARCHITECTURE_NODES
 } from './mock.js';
@@ -21,6 +22,7 @@ const mockDataset = {
   matchups: MOCK_MATCHUPS.map((m) => ({ ...m, dec: americanToDecimal(m.americanOdds), traded: null })),
   modelOnly: [],
   forecastExport: null,
+  research: null,
   perSport: [],
   v12Holdout: null,
   parlay: null,
@@ -176,6 +178,7 @@ const buildReal = () => {
     })),
     modelOnly,
     forecastExport,
+    research: researchFile && researchFile.available ? researchFile : null,
     perSport: real.perSport,
     v12Holdout: real.v12Holdout,
     parlay: real.parlay,

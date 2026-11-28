@@ -1,10 +1,11 @@
 import React, { useState, useCallback, useEffect } from 'react';
-import { Activity, TrendingUp, Calculator, Target, Cpu, Ticket } from 'lucide-react';
+import { Activity, TrendingUp, Calculator, Target, Cpu, Ticket, FlaskConical } from 'lucide-react';
 import SlateTab from './components/SlateTab.jsx';
 import CalculatorTab from './components/CalculatorTab.jsx';
 import CalibrationTab from './components/CalibrationTab.jsx';
 import ArchitectureTab from './components/ArchitectureTab.jsx';
 import ParlayTab from './components/ParlayTab.jsx';
+import ResearchTab from './components/ResearchTab.jsx';
 import MatchupModal from './components/MatchupModal.jsx';
 import { DATASETS, DEFAULT_SOURCE, REAL_AVAILABLE, REAL_META } from './data/datasets.js';
 import { americanToDecimal, decimalToAmerican } from './lib/odds.js';
@@ -13,6 +14,7 @@ const TABS = [
   { id: 'slate', label: 'Live Slate & Edge Finder', icon: TrendingUp },
   { id: 'calculator', label: 'QISO EV & Kelly Calculator', icon: Calculator },
   { id: 'calibration', label: 'Model Calibration & Performance', icon: Target },
+  { id: 'research', label: 'Research', icon: FlaskConical },
   { id: 'parlay', label: 'Parlay Card', icon: Ticket },
   { id: 'architecture', label: 'QISO Architecture Pipeline', icon: Cpu }
 ];
@@ -170,6 +172,7 @@ export default function App() {
         )}
         {activeTab === 'calculator' && <CalculatorTab calc={calc} />}
         {activeTab === 'calibration' && <CalibrationTab data={data} />}
+        {activeTab === 'research' && <ResearchTab data={data} />}
         {activeTab === 'parlay' && <ParlayTab data={data} />}
         {activeTab === 'architecture' && <ArchitectureTab data={data} />}
       </main>

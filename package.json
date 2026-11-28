@@ -3,12 +3,14 @@
   "version": "1.0.0",
   "scripts": {
     "test": "vitest run",
-    "data": "node scripts/build-data.mjs",
+    "data": "node scripts/build-data.mjs && node scripts/refresh-research.mjs",
     "dev": "vite",
-    "prebuild": "node scripts/build-data.mjs",
+    "prebuild": "node scripts/build-data.mjs && node scripts/refresh-research.mjs",
     "build": "vite build && cp dist/index.html qiso-terminal.html && mkdir -p web && cp dist/index.html web/index.html && cp dist/index.html web/qiso-terminal.html",
     "preview": "vite preview --port 8010 --host 0.0.0.0",
-    "smoke": "node scripts/smoke.mjs"
+    "smoke": "node scripts/smoke.mjs",
+    "test:py": "python3 -m unittest discover -s scripts",
+    "research": "node scripts/refresh-research.mjs"
   },
   "type": "module",
   "private": true,

@@ -68,6 +68,26 @@ await must((await page.locator('[data-testid="forecast-export-table"]').count())
 await must((await text()).includes('2026-11-25'), 'export as-of date shown');
 await must((await page.locator('[data-testid="forecast-export-table"]').innerText()).includes('SOCCER'), 'export table lists soccer');
 
+// Research tab (real)
+await page.getByRole('button', { name: 'Research', exact: true }).click();
+await page.waitForSelector('[data-testid="research-tab"]');
+const resText = await page.locator('[data-testid="research-tab"]').innerText();
+await must(resText.includes('QISO · OFFLINE RESEARCH APPLICATION') && resText.includes('COMPLETED GAMES · NOT LIVE'), 'research header + pill');
+await must(resText.includes('Sports prediction research'), 'research title');
+await must(/Historical walk-forward evaluation · dataset: .* · [\d,]+ games/.test(await page.locator('[data-testid="research-subtitle"]').innerText()), 'research subtitle');
+await must((await page.locator('[data-testid="research-disclaimer"]').innerText()).includes('Research only'), 'research disclaimer');
+await must(resText.includes('Full-sample prequential scores') && resText.includes('Final 25% chronological holdout') && resText.includes('Most recent historical games'), 'research sections');
+await must((await page.locator('[data-testid="research-final25-table"] tbody tr').count()) >= 16, 'final-25% table has sport groups + model rows');
+await must((await page.locator('[data-testid="research-holdout-table"] tbody tr').count()) === 4, 'hold-out table has 4 sports');
+await must((await page.locator('[data-testid="research-recent-table"] tbody tr').count()) === 32, 'recent games table shows 32 rows');
+await must((await page.locator('[data-testid="research-scorecard-table"] tbody tr').count()) === 9, 'scorecard table shows 9 rows');
+await must(!resText.includes('NaN') && !resText.includes('undefined'), 'research has no NaN/undefined');
+await shot({ path: `${shotDir}/research.png`, fullPage: true });
+await page.getByRole('button', { name: 'NFL', exact: true }).click();
+await must((await page.locator('[data-testid="research-recent-table"] tbody tr').count()) === 8, 'sport filter narrows recent games to 8');
+await must((await page.locator('[data-testid="research-holdout-table"] tbody tr').count()) === 1, 'sport filter narrows hold-out table');
+await page.getByRole('button', { name: 'ALL', exact: true }).click();
+
 // Mock source
 await page.getByRole('button', { name: 'mock', exact: true }).click();
 await page.getByRole('button', { name: 'Live Slate & Edge Finder' }).click();
@@ -75,6 +95,8 @@ await must((await page.locator('[data-testid="source-banner"]').innerText()).inc
 await must((await page.getByText('Boston Celtics ML').count()) > 0, 'mock card rendered');
 await page.getByRole('button', { name: 'NHL', exact: true }).click();
 await must((await page.getByText('Edmonton Oilers ML').count()) > 0, 'mock NHL filter');
+await page.getByRole('button', { name: 'Research', exact: true }).click();
+await must((await page.locator('[data-testid="research-placeholder"]').count()) === 1, 'mock research placeholder');
 await page.getByRole('button', { name: 'Model Calibration & Performance' }).click();
 await must((await text()).includes('4,280'), 'mock KPIs');
 await must(!(await text()).includes('NaN'), 'mock has no NaN');
