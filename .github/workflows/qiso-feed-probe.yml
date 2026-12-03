@@ -1,0 +1,33 @@
+name: QISO feed connectivity probe
+on:
+  push:
+    branches: ['repair/validation-gate-2026-12-03']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify ESPN scoreboard responses
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, datetime
+          from zoneinfo import ZoneInfo
+          day = datetime.datetime.now(ZoneInfo('America/Los_Angeles')).strftime('%Y%m%d')
+          failures = []
+          for league in ['football/nfl','basketball/nba','hockey/nhl','basketball/mens-college-basketball','football/college-football','soccer/eng.1']:
+              url = 'https://site.api.espn.com/apis/site/v2/sports/' + league + '/scoreboard?dates=' + day
+              try:
+                  req = urllib.request.Request(url, headers={'User-Agent':'QISO research connectivity test'})
+                  with urllib.request.urlopen(req, timeout=15) as response:
+                      payload = json.load(response)
+                      assert response.status == 200 and isinstance(payload.get('events'), list)
+                      print(league, 'HTTP 200', 'events:', len(payload['events']), 'date:', day, flush=True)
+              except Exception as exc:
+                  failures.append(league)
+                  print(league, 'FAILED', str(exc), flush=True)
+          if failures:
+              raise SystemExit('Failed feeds: ' + ', '.join(failures))
+          PY
