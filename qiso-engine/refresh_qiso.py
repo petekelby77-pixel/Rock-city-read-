@@ -3,6 +3,8 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, timedelta
 from pathlib import Path
+import os
+import tempfile
 
 import pandas as pd
 
@@ -18,23 +20,54 @@ def refresh(sport, first, as_of, output, days):
     needed = [day for day in dates if str(day) not in covered or day >= as_of - timedelta(days=7)]
     prior = pd.read_csv(target, dtype={'event_id': str, 'home_team': str, 'away_team': str}) if covered else None
     if prior is not None:
+        if prior.event_id.isna().any() or prior.event_id.duplicated().any():
+            raise ValueError('Invalid cached event identity')
         # Fixtures are reloaded in every run to remove postponed or canceled games.
         prior = prior.dropna(subset=['home_score', 'away_score'])
     with ThreadPoolExecutor(max_workers=4) as pool:
         for offset in range(0, len(needed), 14):
             batch = needed[offset:offset + 14]
             downloads = list(pool.map(lambda day: fetch_scoreboards(sport, day, day), batch))
+            fresh = pd.concat(downloads, ignore_index=True)
+            if not fresh.source.eq('espn').all() or not fresh.sport.eq(sport).all():
+                raise ValueError('Unexpected source or sport')
+            if fresh.event_id.isna().any():
+                raise ValueError('Missing event IDs')
+            if fresh.home_team.eq(fresh.away_team).any():
+                raise ValueError('Invalid team identity')
+            scores = fresh[['home_score','away_score']]
+            if scores.isna().any(axis=1).ne(scores.isna().all(axis=1)).any():
+                raise ValueError('Partial score')
+            if not scores.stack().between(0,250).all():
+                raise ValueError('Invalid score range')
+            # Identical overlaps can arise from provider date boundaries.
+            fields = ['event_id','home_team','away_team','home_score','away_score','start_utc']
+            fresh = fresh.drop_duplicates(fields)
+            if fresh.event_id.duplicated().any():
+                raise ValueError('Conflicting event IDs in batch')
             if prior is not None:
-                prior = prior.loc[~prior.date.isin(str(day) for day in batch)]
-            prior = pd.concat([prior, *downloads], ignore_index=True).drop_duplicates('event_id', keep='last')
+                overlap = prior.merge(fresh, on='event_id', suffixes=('_old','_new'))
+                finals = overlap.loc[overlap.home_score_old.notna() & overlap.away_score_old.notna()]
+                for field in ('home_team','away_team','home_score','away_score'):
+                    if finals[field+'_old'].ne(finals[field+'_new']).any():
+                        raise ValueError('Conflict or downgrade of cached final: '+field)
+                # Never erase a known final merely because a response omits it.
+                final_ids = prior.loc[prior.home_score.notna() & prior.away_score.notna(),'event_id']
+                fresh = fresh.loc[~fresh.event_id.isin(final_ids)]
+                prior = prior.loc[~prior.event_id.isin(fresh.event_id)]
+            prior = pd.concat([prior, fresh], ignore_index=True)
             prior = prior.sort_values(['date', 'event_id'])
-            temporary = target.with_suffix('.tmp')
-            prior.to_csv(temporary, index=False)
-            temporary.replace(target)
             covered.update(str(day) for day in batch)
-            coverage_temp = coverage.with_suffix('.coverage.tmp')
-            coverage_temp.write_text('\n'.join(sorted(covered)) + '\n')
-            coverage_temp.replace(coverage)
+    if prior is None or prior.empty:
+        raise ValueError('No usable league data')
+    # Stage the complete refresh before replacing the cache.
+    with tempfile.TemporaryDirectory(dir=output) as stage:
+        staged = Path(stage) / target.name
+        staged_coverage = Path(stage) / coverage.name
+        prior.to_csv(staged, index=False)
+        staged_coverage.write_text('\n'.join(sorted(covered)) + '\n')
+        os.replace(staged, target)
+        os.replace(staged_coverage, coverage)
 
 
 def main():
