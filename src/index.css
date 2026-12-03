@@ -74,7 +74,7 @@ html,body { background:var(--rcr-bg); }
 .rcr-chart{display:block;width:100%;height:auto;max-height:330px;margin:8px 0}
 .rcr-gauge{position:relative;margin:16px auto 5px;width:150px;height:78px;overflow:hidden;border-radius:150px 150px 0 0;background:conic-gradient(from -90deg at 50% 100%,#e74e42 0deg,#e7ba49 65deg,#2cd767 145deg,#2cd767 180deg,transparent 180deg)}
 .rcr-gauge:before{content:"";position:absolute;inset:12px 12px 0;background:#101112;border-radius:150px 150px 0 0}
-.rcr-gauge:after{content:"";position:absolute;bottom:0;left:calc(50% - 2px);width:4px;height:67px;border-radius:4px;background:#fff2bd;transform-origin:50% 100%;transform:rotate(calc(-90deg + var(--share)*1.8deg / 1%));}
+.rcr-gauge:after{content:"";position:absolute;bottom:0;left:calc(50% - 2px);width:4px;height:67px;border-radius:4px;background:#fff2bd;transform-origin:50% 100%;transform:rotate(var(--needle));}
 .rcr-gauge strong{position:absolute;z-index:1;bottom:0;left:0;width:100%;text-align:center;font-size:24px;text-shadow:0 2px 5px #000}
 .rcr-center{text-align:center}
 .rcr-signal{display:flex;gap:6px;align-items:center;color:#dbd4c7;font-size:11px;margin-top:10px;overflow-wrap:anywhere}
@@ -93,3 +93,5 @@ html,body { background:var(--rcr-bg); }
 .rcr-donut small{display:block;font-size:10px;font-weight:400;color:#bcb8ae}
 @media(max-width:1100px){.rcr-graphics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:550px){.rcr-graphics{grid-template-columns:minmax(0,1fr)}.rcr-hero{grid-column:auto}.rcr-visual{padding:12px}}
+
+.rcr-gauge-empty:after{display:none}.rcr-gauge-empty,.rcr-donut-empty{background:#45413a}
