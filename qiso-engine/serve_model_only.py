@@ -33,7 +33,10 @@ class Handler(BaseHTTPRequestHandler):
                 status='Current snapshot' if fresh else 'STALE — forecasts withheld; refresh required'
                 body=('<!doctype html><html><meta name="viewport" content="width=device-width,initial-scale=1"><meta charset="utf-8"><title>Rock City Read — Model only</title><style>body{background:#121212;color:#eee;font:16px system-ui;margin:24px}h1{color:#e2cc9c}table{border-collapse:collapse;white-space:nowrap}td,th{padding:10px;border-bottom:1px solid #555;text-align:left}div{overflow:auto}</style><h1>Rock City Read — Model only</h1><p>'+esc(status)+' · Generated '+esc(generated.isoformat())+'</p><p>Research only. Market prices, edge and settlement tracking unavailable. Score/form/Elo/rest model; injuries and advanced inputs not verified. No automatic refresh yet.</p><p>Upcoming forecasts: '+str(len(rows))+'</p><div><table><thead><tr><th>Sport</th><th>Start UTC</th><th>Away</th><th>Home</th><th>Projected score (away–home)</th><th>Away win</th><th>Draw</th><th>Home win</th></tr></thead><tbody>'+table+'</tbody></table></div></html>').encode()
                 self.send_response(200); self.send_header('Content-Type','text/html; charset=utf-8')
-            self.send_header('Cache-Control','no-store'); self.end_headers()
+            self.send_header('Cache-Control','no-store');
+            if self.path in ('/api/forecasts','/health'):
+                self.send_header('Access-Control-Allow-Origin','https://rock-city-read-gold-preview.onrender.com')
+            self.end_headers()
             if self.command != 'HEAD': self.wfile.write(body)
         except (OSError, ValueError, KeyError, IndexError):
             self.send_error(503,'Forecast snapshot unavailable')
