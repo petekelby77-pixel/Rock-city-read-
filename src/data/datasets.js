@@ -139,7 +139,8 @@ const buildReal = () => {
   const cal = real.calibration;
   const p = real.paper || {};
   const beats = cal && cal.logLoss < cal.baselineLogLoss;
-  const asOfLabel = real.asOf ? ` as of ${real.asOf}` : '';
+  const dataDate = real.asOf || forecastFile?.as_of || real.forecastExport?.asOf;
+  const asOfLabel = dataDate ? ` as of ${dataDate}` : '';
   const merged = mergeExportForecasts({
     modelOnly: (real.modelOnly || []).map((m) => ({ ...m, source: m.source || 'daily' })),
     matchups: real.matchups || [],
@@ -167,11 +168,14 @@ const buildReal = () => {
   return {
     id: 'real',
     label: `REAL · QISO ${String(real.model || 'v11').replace('qiso_', '')}${asOfLabel}`,
-    banner:
-      `REAL QISO data${asOfLabel}: ${real.matchups.length} NBA games with live Kalshi quotes and paper-ledger decisions, ` +
-      `${modelOnly.length} model-only forecasts (including the ${forecastExport.asOf || '2026-11-25'} export of ${forecastExport.forecastCount} games across NFL, NBA, NHL, CBB, CFB and soccer), hold-out calibration, and the 16-leg parlay card. ` +
-      'QISO v11 inputs are scores/Elo/form/rest only (no injuries or lineups). Paper trading only; nothing here places a bet.',
-    header: { engine: `QISO ${String(real.model || 'v11').replace('qiso_', '').toUpperCase()} · ${real.asOf || 'n/a'}`, cal: cal ? (beats ? 'BEATS BASELINE' : 'BELOW BASELINE') : 'NO DATA' },
+    banner: [
+      `REAL QISO data${asOfLabel}. ${modelOnly.length} model-only forecasts.`,
+      real.matchups.length
+        ? `${real.matchups.length} games with recorded Kalshi quotes as of the snapshot.`
+        : 'Live market quotes unavailable.',
+      'Paper tracking only.'
+    ].join(' '),
+    header: { engine: `QISO ${String(real.model || 'v11').replace('qiso_', '').toUpperCase()} · ${dataDate || 'n/a'}`, cal: cal ? (beats ? 'BEATS BASELINE' : 'BELOW BASELINE') : 'NO DATA' },
     matchups: real.matchups.map((m) => ({
       ...m,
       dec: m.effectivePrice ? 1 / m.effectivePrice : americanToDecimal(m.americanOdds)
@@ -210,7 +214,7 @@ const buildReal = () => {
   };
 };
 
-export const REAL_AVAILABLE = !!(real && real.available && real.matchups?.length);
+export const REAL_AVAILABLE = !!(real.matchups?.length || real.modelOnly?.length);
 export const DATASETS = { mock: mockDataset, ...(REAL_AVAILABLE ? { real: buildReal() } : {}) };
 export const DEFAULT_SOURCE = REAL_AVAILABLE ? 'real' : 'mock';
 export const REAL_META = { generatedAt: real.generatedAt, warnings: real.warnings || [], sources: real.sources || {} };
