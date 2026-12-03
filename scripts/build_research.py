@@ -23,8 +23,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-import numpy as np
-import pandas as pd
+
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / 'src' / 'data' / 'research.json'
@@ -335,6 +334,9 @@ def main():
     if not summary_path.exists():
         print(f'research.json: source {ROOT} not found; leaving {OUT.name} unchanged')
         return 0
+    global np, pd
+    import numpy as np
+    import pandas as pd
     warnings = []
     summary = json.loads(summary_path.read_text())
     sports = []
