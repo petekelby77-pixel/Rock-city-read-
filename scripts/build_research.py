@@ -25,6 +25,12 @@ from pathlib import Path
 
 
 
+try:
+    import numpy as np
+    import pandas as pd
+except ModuleNotFoundError:
+    np = pd = None
+
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / 'src' / 'data' / 'research.json'
 ROOT = Path(os.environ.get('QISO_IMPROVE_DIR', '/workspace/QISO-improve'))
@@ -334,9 +340,9 @@ def main():
     if not summary_path.exists():
         print(f'research.json: source {ROOT} not found; leaving {OUT.name} unchanged')
         return 0
-    global np, pd
-    import numpy as np
-    import pandas as pd
+    if np is None or pd is None:
+        print('research.json: missing numpy or pandas; install requirements-research.txt; leaving committed copy unchanged', file=sys.stderr)
+        return 1
     warnings = []
     summary = json.loads(summary_path.read_text())
     sports = []
