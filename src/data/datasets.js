@@ -166,9 +166,10 @@ const buildReal = () => {
   }
   return {
     id: 'real',
+    savedSnapshot: real.refreshStatus === 'saved_snapshot',
     label: `REAL · QISO ${String(real.model || 'v11').replace('qiso_', '')}${asOfLabel}`,
     banner:
-      `REAL QISO data${asOfLabel}: ${real.matchups.length} NBA games with live Kalshi quotes and paper-ledger decisions, ` +
+      `REAL QISO data${asOfLabel}: ${real.matchups.length} games with captured Kalshi quotes and paper-ledger decisions, ` +
       `${modelOnly.length} model-only forecasts (including the ${forecastExport.asOf || '2026-11-25'} export of ${forecastExport.forecastCount} games across NFL, NBA, NHL, CBB, CFB and soccer), hold-out calibration, and the 16-leg parlay card. ` +
       'QISO v11 inputs are scores/Elo/form/rest only (no injuries or lineups). Paper trading only; nothing here places a bet.',
     header: { engine: `QISO ${String(real.model || 'v11').replace('qiso_', '').toUpperCase()} · ${real.asOf || 'n/a'}`, cal: cal ? (beats ? 'BEATS BASELINE' : 'BELOW BASELINE') : 'NO DATA' },

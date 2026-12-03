@@ -11,7 +11,7 @@ import { DATASETS, DEFAULT_SOURCE, REAL_AVAILABLE, REAL_META } from './data/data
 import { americanToDecimal, decimalToAmerican } from './lib/odds.js';
 
 const TABS = [
-  { id: 'slate', label: 'Live Slate & Edge Finder', icon: TrendingUp },
+  { id: 'slate', label: 'Slate & Edge Finder', icon: TrendingUp },
   { id: 'calculator', label: 'QISO EV & Kelly Calculator', icon: Calculator },
   { id: 'calibration', label: 'Model Calibration & Performance', icon: Target },
   { id: 'research', label: 'Research', icon: FlaskConical },
@@ -156,11 +156,12 @@ export default function App() {
       <div className={`border-b text-xs font-mono ${isReal ? 'bg-emerald-500/5 border-emerald-500/20 text-emerald-200' : 'bg-amber-500/10 border-amber-500/30 text-amber-200'}`} data-testid="source-banner">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-start gap-2">
           <span className={`shrink-0 px-1.5 py-0.5 rounded font-bold ${isReal ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}`}>
-            {isReal ? 'REAL DATA' : 'MOCK DATA'}
+            {isReal ? (data.savedSnapshot ? 'SAVED DATA' : 'REAL DATA') : 'MOCK DATA'}
           </span>
           <span className="leading-relaxed">
+            {isReal && data.savedSnapshot ? 'Refresh unavailable. Showing a saved snapshot, not live prices. ' : ''}
             {data.banner}
-            {isReal && REAL_META.generatedAt ? ` Built ${new Date(REAL_META.generatedAt).toLocaleString()}.` : ''}
+            {isReal && REAL_META.generatedAt ? ` ${data.savedSnapshot ? 'Snapshot generated' : 'Built'} ${new Date(REAL_META.generatedAt).toLocaleString()}.` : ''}
           </span>
         </div>
       </div>

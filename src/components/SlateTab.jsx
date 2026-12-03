@@ -54,7 +54,7 @@ export default function SlateTab({ data, selectedSport, setSelectedSport, onInsp
             <span className="text-xs font-mono uppercase tracking-wider text-cyan-400">Predictive Analytics + Market Intelligence</span>
             <span className="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">EVIDENCE OVER EMOTION</span>
           </div>
-          <h2 className="text-lg font-semibold text-white mt-1">QISO Real-Time Probability &amp; No-Vig Market Discrepancies</h2>
+          <h2 className="text-lg font-semibold text-white mt-1">QISO Probabilities &amp; No-Vig Market Discrepancies</h2>
         </div>
         <div className="flex items-center gap-1.5 flex-wrap">
           <Filter className="w-4 h-4 text-slate-500 mr-1 hidden sm:inline" />

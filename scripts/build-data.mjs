@@ -1,5 +1,5 @@
 // Build-time data extraction: reads the real QISO artifacts on this box and writes
-// src/data/real.json. If anything is missing the app falls back to its mock data.
+// src/data/real.json. Retains a qualifying saved snapshot when a refresh has no quotes.
 //
 //   node scripts/build-data.mjs
 //   env overrides: QISO_DAILY_DIR, QISO_LEDGER, QISO_PARLAY_CSV, QISO_V12_RESULTS, QISO_FORECASTS
@@ -227,7 +227,27 @@ const out = {
   counts: { forecasts: report?.data.forecasts.length ?? 0, forecastExport: forecastExport?.forecastCount ?? 0, ledgerEvents: events.length }
 };
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
-fs.writeFileSync(OUT, JSON.stringify(out, null, 1));
+// Render may not have the local report or ledger directories. Do not let an
+// empty refresh erase a valid snapshot or relabel its original timestamps.
+let saved = null;
+if (!out.matchups.length && fs.existsSync(OUT)) {
+  try {
+    const previous = JSON.parse(fs.readFileSync(OUT, 'utf8'));
+    if (previous?.available === true && Array.isArray(previous.matchups) &&
+        previous.matchups.length > 0 && /^\d{4}-\d{2}-\d{2}$/.test(previous.asOf ?? '') &&
+        Number.isFinite(Date.parse(previous.generatedAt))) {
+      saved = {
+        ...previous,
+        refreshStatus: 'saved_snapshot',
+        refreshReason: 'The build did not produce market quotes.'
+      };
+    }
+  } catch {
+    // An unreadable snapshot is not a fallback. Continue with the new output.
+  }
+}
+fs.writeFileSync(OUT, JSON.stringify(saved ?? out, null, 1));
+if (saved) console.log(`real.json: retained saved snapshot dated ${saved.asOf} (${saved.matchups.length} quoted games)`);
 console.log(`real.json: ${matchups.length} quoted games, ${modelOnly.length} model-only forecasts` +
   (forecastExport?.added ? ` (${forecastExport.added} from ${forecastExport.asOf} export)` : '') +
   `, ${calibration?.bins.length ?? 0} calibration bins, ${parlay?.legs.length ?? 0} parlay legs, ${paper.settledTrades} settled paper trades` +

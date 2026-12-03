@@ -20,7 +20,11 @@ await page.waitForSelector('[data-testid="source-banner"]');
 const text = async () => page.locator('body').innerText();
 
 // Slate (real)
-await must((await page.locator('[data-testid="source-banner"]').innerText()).includes('REAL DATA'), 'banner says REAL DATA');
+const realBanner = await page.locator('[data-testid="source-banner"]').innerText();
+await must(/REAL DATA|SAVED DATA/.test(realBanner), 'banner identifies real or saved data');
+if (realBanner.includes('SAVED DATA')) {
+  await must(realBanner.includes('not live prices'), 'saved data is not presented as live');
+}
 await must((await page.getByText('Milwaukee Bucks ML').count()) > 0, 'real NBA card rendered');
 await must((await page.locator('[data-testid="model-only-table"] tbody tr').count()) === 20, 'model-only table shows 20 rows');
 await must((await page.getByRole('button', { name: 'NHL', exact: true }).count()) > 0, 'real slate has NHL filter');
