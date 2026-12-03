@@ -43,3 +43,16 @@ jobs:
             browser-failure-*.png
             /tmp/rcr-preview.log
           retention-days: 5
+  live-connection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify public forecast API and CORS
+        run: |
+          curl --fail --retry 2 --retry-delay 5 --max-time 90 -sS -D /tmp/qiso-headers -H 'Origin: https://rock-city-read-gold-preview.onrender.com' https://rock-city-read-model-only.onrender.com/api/forecasts -o /tmp/qiso-live.json
+          grep -i '^access-control-allow-origin: https://rock-city-read-gold-preview.onrender.com' /tmp/qiso-headers
+          node --input-type=module -e 'import fs from "node:fs"; import assert from "node:assert/strict"; const p=JSON.parse(fs.readFileSync("/tmp/qiso-live.json","utf8")); const age=Date.now()-Date.parse(p.generated_at_utc); assert.ok(Number.isFinite(age)&&age>=0&&age<=86400000,"fresh snapshot"); assert.ok(Array.isArray(p.forecasts)); const ids=new Set(); for(const f of p.forecasts){assert.ok(f.pregame_verified&&Date.parse(f.start_utc)>Date.now());assert.ok(f.event_id&&!ids.has(f.sport+":"+f.event_id));ids.add(f.sport+":"+f.event_id);assert.ok([f.p_home,f.p_away,f.p_draw].every(v=>typeof v==="number"&&v>=0&&v<=1));assert.ok(Math.abs(f.p_home+f.p_away+f.p_draw-1)<.001);} console.log("LIVE API verified:",p.generated_at_utc,p.forecasts.length,"upcoming forecasts");'
