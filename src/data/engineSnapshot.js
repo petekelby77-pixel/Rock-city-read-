@@ -16,10 +16,14 @@ export function normalizeSnapshot(payload,now=Date.now()){
 }
 export function useEngineSnapshot(enabled){
  const [state,setState]=useState({status:'loading',snapshot:null});
+ const [revision,setRevision]=useState(0);
+ const [clock,setClock]=useState(Date.now());
+ useEffect(()=>{if(!enabled)return;const id=setInterval(()=>setClock(Date.now()),60000);return()=>clearInterval(id);},[enabled]);
  useEffect(()=>{if(!enabled)return;let cancelled=false,controller=new AbortController();setState({status:'loading',snapshot:null});
  const timer=setTimeout(()=>controller.abort(),45000);
  fetch(endpoint,{signal:controller.signal,cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Engine HTTP '+r.status);return r.json()}).then(p=>normalizeSnapshot(p)).then(snapshot=>{if(!cancelled)setState({status:'connected',snapshot})}).catch(()=>{if(!cancelled)setState({status:'unavailable',snapshot:null})}).finally(()=>clearTimeout(timer));
  return()=>{cancelled=true;clearTimeout(timer);controller.abort()};
- },[enabled]);
- return state;
+ },[enabled,revision]);
+ const stale=state.snapshot&&clock-Date.parse(state.snapshot.generatedAt)>86400000;
+ return {...state,...(stale?{status:'unavailable',snapshot:null}:state.snapshot?{snapshot:{...state.snapshot,rows:state.snapshot.rows.filter(f=>Date.parse(f.startUtc)>clock)}}:{}),refresh:()=>{setClock(Date.now());setRevision(v=>v+1);}};
 }
