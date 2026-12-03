@@ -24,7 +24,9 @@ jobs:
           set -eu
           day=$(TZ=America/Los_Angeles date +%F)
           for sport in nfl nba nhl cbb cfb soccer; do
-            python refresh_qiso.py --sport "$sport" --as-of "$day" --history-days 120 --days 7 --output data/espn_cache
+            history_days=120
+            if [ "$sport" = soccer ]; then history_days=430; fi
+            python refresh_qiso.py --sport "$sport" --as-of "$day" --history-days "$history_days" --days 7 --output data/espn_cache
           done
       - name: Generate original score-model forecasts
         working-directory: qiso-engine
