@@ -141,6 +141,11 @@ const buildReal = () => {
   const beats = cal && cal.logLoss < cal.baselineLogLoss;
   const dataDate = real.asOf || forecastFile?.as_of || real.forecastExport?.asOf;
   const asOfLabel = dataDate ? ` as of ${dataDate}` : '';
+  const snapshotDay = Date.parse(`${dataDate || ''}T00:00:00Z`);
+  const todayPT = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  const todayDay = Date.parse(`${todayPT}T00:00:00Z`);
+  const ageDays = Math.floor((todayDay - snapshotDay) / 86400000);
+  const freshness = !Number.isFinite(ageDays) || ageDays < 0 ? 'DATA FRESHNESS UNKNOWN' : ageDays > 0 ? `STALE SNAPSHOT (${ageDays} calendar days old)` : 'DATED SNAPSHOT (live refresh not verified)';
   const merged = mergeExportForecasts({
     modelOnly: (real.modelOnly || []).map((m) => ({ ...m, source: m.source || 'daily' })),
     matchups: real.matchups || [],
@@ -169,9 +174,9 @@ const buildReal = () => {
     id: 'real',
     label: `REAL · QISO ${String(real.model || 'v11').replace('qiso_', '')}${asOfLabel}`,
     banner: [
-      `REAL QISO data${asOfLabel}. ${modelOnly.length} model-only forecasts.`,
+      `${freshness}. REAL QISO data${asOfLabel}. ${modelOnly.length} stored model-only forecasts.`,
       real.matchups.length
-        ? `${real.matchups.length} games with recorded Kalshi quotes as of the snapshot.`
+        ? `${real.matchups.length} games with historical Kalshi quotes; live prices not verified.`
         : 'Live market quotes unavailable.',
       'Paper tracking only.'
     ].join(' '),
