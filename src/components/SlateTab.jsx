@@ -203,7 +203,7 @@ export default function SlateTab({ data, selectedSport, setSelectedSport, onInsp
           <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
             <div>
               <h3 className="text-sm font-semibold text-white">Model-Only Forecasts (no Kalshi quote matched)</h3>
-              <p className="text-xs text-slate-400">QISO win probabilities and projections without a market price, so no EV is computed. Inputs are unverified (no injuries/lineups). Includes the 2026-11-25 forecast export (NFL, NBA, NHL, CBB, CFB, soccer) after de-duplicating games already on the quoted slate.</p>
+              <p className="text-xs text-slate-400">QISO win probabilities and projections without a market price, so no EV is computed. Inputs are unverified (no injuries/lineups). {data.modelOnly.some(f=>f.source==='engine') ? 'Upcoming fixtures from the timestamped engine snapshot.' : 'Stored historical forecast export; not a current slate.'}</p>
             </div>
             <span className="text-xs font-mono text-slate-500">{modelOnly.length} games</span>
           </div>
