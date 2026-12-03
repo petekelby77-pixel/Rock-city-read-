@@ -1,5 +1,5 @@
 import React, { useState, useCallback, useEffect } from 'react';
-import { Activity, TrendingUp, Calculator, Target, Cpu, Ticket, FlaskConical } from 'lucide-react';
+import { TrendingUp, Calculator, Target, Cpu, Ticket, FlaskConical } from 'lucide-react';
 import SlateTab from './components/SlateTab.jsx';
 import CalculatorTab from './components/CalculatorTab.jsx';
 import CalibrationTab from './components/CalibrationTab.jsx';
@@ -83,7 +83,7 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-cyan-500 to-emerald-500 p-[1px] shadow-lg shadow-cyan-500/10">
+              <div className="rcr-logo-frame w-9 h-9 rounded-lg p-[1px]">
                 <div className="w-full h-full bg-[#0B0F17] rounded-[7px] flex items-center justify-center">
                   <span className="rcr-mark" aria-hidden="true"><span>♛</span><i>R</i></span>
                 </div>
@@ -119,7 +119,7 @@ export default function App() {
               </div>
               <div className="flex items-center gap-2.5 px-3 py-1.5 rounded-lg bg-[#121826] border border-[#1E293B] text-xs font-mono" data-testid="engine-status">
                 <span className="relative flex h-2 w-2">
-                  {isReal && <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>}
+                  
                   <span className={`relative inline-flex rounded-full h-2 w-2 ${isReal ? 'bg-emerald-500' : 'bg-amber-500'}`}></span>
                 </span>
                 <span className={`${isReal ? 'text-emerald-400' : 'text-amber-400'} font-semibold`}>{data.header.engine}</span>
@@ -195,7 +195,7 @@ export default function App() {
       <MatchupModal matchup={selectedMatchup} onClose={closeModal} onSend={handleSendToSimulator} />
 
       <footer className="rcr-footer border-t border-[#1E293B] bg-[#0B0F17] py-4 px-4 sm:px-6 lg:px-8 mt-10">
-        <div className="rcr-sport-strip"><span className="rcr-gold">{isReal ? "SNAPSHOT" : "DEMO"}</span>{["NFL","NBA","NHL","CBB","CFB","SOCCER"].map(sport => <span key={sport}>{sport}</span>)}<button type="button" onClick={() => setActiveTab("calculator")} className="rcr-simulator">QISO Simulator →</button></div>
+        <div className="rcr-sport-strip"><span className="rcr-gold">{isReal ? "SNAPSHOT" : "DEMO"}</span>{["NFL","NBA","NHL","CBB","CFB","SOCCER"].map(sport => { const available = [...data.matchups, ...data.modelOnly].some(m => m.sport === sport); return <button key={sport} type="button" disabled={!available} aria-pressed={activeTab === "slate" && selectedSport === sport} onClick={() => { setSelectedSport(sport); setActiveTab("slate"); window.scrollTo({top:0, behavior:"smooth"}); }} className="rcr-sport-button">{sport}</button>; })}<button type="button" onClick={() => { setActiveTab("calculator"); window.scrollTo({top:0, behavior:"smooth"}); }} className="rcr-simulator">QISO Simulator →</button></div>
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 font-mono">
           <div>ROCK CITY READ — POWERED BY QISO • QUANTITATIVE SPORTS INTELLIGENCE</div>
           <div>EVIDENCE OVER EMOTION • PAPER RESEARCH ONLY, NOT BETTING ADVICE</div>
