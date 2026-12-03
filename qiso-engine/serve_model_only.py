@@ -11,7 +11,7 @@ class Handler(BaseHTTPRequestHandler):
         self.do_GET()
     def do_GET(self):
         self.path = urlsplit(self.path).path.rstrip('/') or '/'
-        if self.path not in ('/', '/health'):
+        if self.path not in ('/', '/health', '/api/forecasts', '/interactive'):
             self.send_error(404); return
         try:
             report=json.loads(sorted(ROOT.glob('*.json'))[-1].read_text())
@@ -22,6 +22,12 @@ class Handler(BaseHTTPRequestHandler):
             if self.path=='/health':
                 body=json.dumps({'fresh':fresh,'upcoming':len(rows)}).encode()
                 self.send_response(200 if fresh else 503); self.send_header('Content-Type','application/json')
+            elif self.path=='/api/forecasts':
+                body=json.dumps({'generated_at_utc':generated.isoformat(),'forecasts':rows},allow_nan=False).encode()
+                self.send_response(200 if fresh else 503); self.send_header('Content-Type','application/json')
+            elif self.path=='/interactive':
+                body=Path(__file__).with_name('dashboard.html').read_bytes()
+                self.send_response(200); self.send_header('Content-Type','text/html; charset=utf-8')
             else:
                 table=''.join('<tr>'+''.join('<td>'+esc(v)+'</td>' for v in (f['sport'].upper(), f['start_utc'],f.get('away_name',f['away_team']),f.get('home_name',f['home_team']),f"{f['away_score']:.1f} – {f['home_score']:.1f}",f"{f['p_away']:.1%}",f"{f['p_draw']:.1%}",f"{f['p_home']:.1%}"))+'</tr>' for f in rows)
                 status='Current snapshot' if fresh else 'STALE — forecasts withheld; refresh required'
