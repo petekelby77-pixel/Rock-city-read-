@@ -1,0 +1,45 @@
+name: Dashboard browser regression
+on:
+  push:
+    branches: [design/black-gold-dashboard]
+    paths:
+      - 'src/**'
+      - 'scripts/**'
+      - 'package*.json'
+      - '.github/workflows/dashboard-browser.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dashboard-browser-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright-core install --with-deps chromium firefox webkit
+      - name: Serve build and run browser checks
+        run: |
+          npm run preview > /tmp/rcr-preview.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8010/ > /dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8010/ > /dev/null
+          node scripts/browser-regression.mjs
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: dashboard-browser-failures
+          path: |
+            browser-failure-*.png
+            /tmp/rcr-preview.log
+          retention-days: 5
