@@ -10,10 +10,12 @@ import { mergeExportForecasts, mapSportMetrics } from '../src/data/forecastExpor
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(here, '..', 'src', 'data', 'real.json');
-const DAILY = process.env.QISO_DAILY_DIR || '/workspace/qiso-daily';
-const LEDGER = process.env.QISO_LEDGER || '/workspace/QISO-/ledger/paper_ledger.jsonl';
-const PARLAY = process.env.QISO_PARLAY_CSV || '/workspace/qiso-parlay-2026-11-28-29-teased-revised.csv';
-const V12 = process.env.QISO_V12_RESULTS || '/workspace/QISO-improve/RESULTS.md';
+const ROOT = path.resolve(here, '..');
+const sourcePath = (env, local, legacy) => process.env[env] || (fs.existsSync(path.join(ROOT, local)) ? path.join(ROOT, local) : legacy);
+const DAILY = sourcePath('QISO_DAILY_DIR', 'qiso-inputs/daily', '/workspace/qiso-daily');
+const LEDGER = sourcePath('QISO_LEDGER', 'qiso-inputs/ledger/paper_ledger.jsonl', '/workspace/QISO-/ledger/paper_ledger.jsonl');
+const PARLAY = sourcePath('QISO_PARLAY_CSV', 'qiso-inputs/parlay.csv', '/workspace/qiso-parlay-2026-11-28-29-teased-revised.csv');
+const V12 = sourcePath('QISO_V12_RESULTS', 'qiso-inputs/research/RESULTS.md', '/workspace/QISO-improve/RESULTS.md');
 const FORECASTS = process.env.QISO_FORECASTS || path.join(here, '..', 'src', 'data', 'forecasts-2026-11-25.json');
 
 
