@@ -2,6 +2,7 @@ import React, { useState, useCallback, useEffect } from 'react';
 import { TrendingUp, Calculator, Target, Cpu, Ticket, FlaskConical } from 'lucide-react';
 import IntelligenceGraphics, { CrownMark } from './components/IntelligenceGraphics.jsx';
 import CommandCenter from './components/CommandCenter.jsx';
+import { useEngineSnapshot } from './data/engineSnapshot.js';
 import SlateTab from './components/SlateTab.jsx';
 import CalculatorTab from './components/CalculatorTab.jsx';
 import CalibrationTab from './components/CalibrationTab.jsx';
@@ -43,7 +44,10 @@ export default function App() {
   const [kellyFraction, setKellyFraction] = useState(0.25);
   const [simMatchupLabel, setSimMatchupLabel] = useState('Custom inputs (defaults)');
 
-  const data = DATASETS[source];
+  const engine = useEngineSnapshot(source === 'real');
+  const base = DATASETS[source];
+  const snap = source === 'real' && engine.status === 'connected' ? engine.snapshot : null;
+  const data = snap ? {...base, modelOnly:snap.rows, banner:'ENGINE SNAPSHOT · Generated '+snap.generatedAt+' · Upcoming model-only forecasts; market prices and advanced inputs unverified. Historical research remains separate.', header:{engine:'QISO · ENGINE SNAPSHOT',cal:'HISTORICAL METRICS ONLY'}} : source === 'real' ? {...base,banner:(engine.status==='loading'?'Connecting to QISO engine. ':'Engine unavailable. ')+base.banner} : base;
 
   useEffect(() => {
     window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#${source}`);
@@ -174,13 +178,13 @@ export default function App() {
           <div className="rcr-sidebar-brand" aria-hidden="true"><CrownMark id="sidebar-crown"/></div>
         </aside>
       <main className="rcr-main flex-1 w-full px-4 sm:px-6 lg:px-8 py-6">
-        <CommandCenter data={data} meta={REAL_META} onTab={setActiveTab} onSport={sport=>{setSelectedSport(sport);setActiveTab('slate');}} onInspect={setSelectedMatchup}/>
+        <CommandCenter data={data} meta={{...REAL_META,engineStatus:engine.status,engineGeneratedAt:snap?.generatedAt}} onTab={setActiveTab} onSport={sport=>{setSelectedSport(sport);setActiveTab('slate');}} onInspect={setSelectedMatchup}/>
         {activeTab === 'slate' && (
           <section className="rcr-overview" aria-label="Dataset overview">
             <div className="rcr-kpi"><span>QUOTED MATCHUPS</span><strong>{data.matchups.length}</strong><small>Market quotes in selected dataset</small></div>
             <div className="rcr-kpi"><span>MODEL-ONLY FORECASTS</span><strong>{data.modelOnly.length}</strong><small>No matched market price</small></div>
             <div className="rcr-kpi"><span>SPORTS COVERED</span><strong>{new Set([...data.matchups, ...data.modelOnly].map(m => m.sport)).size}</strong><small>In selected dataset</small></div>
-            <div className="rcr-kpi"><span>DATA SOURCE</span><strong className={isReal ? 'text-emerald-400' : 'text-amber-400'}>{isReal ? 'REAL' : 'MOCK'}</strong><small>{isReal ? 'Stored snapshot' : 'Illustrative demo'}</small></div>
+            <div className="rcr-kpi"><span>DATA SOURCE</span><strong className={isReal ? 'text-emerald-400' : 'text-amber-400'}>{isReal ? 'REAL' : 'MOCK'}</strong><small>{isReal ? (snap ? 'Engine snapshot' : 'Stored snapshot') : 'Illustrative demo'}</small></div>
           </section>
         )}
         {activeTab === 'slate' && <IntelligenceGraphics data={data} onInspect={setSelectedMatchup} />}
