@@ -1,5 +1,6 @@
 import React, { useState, useCallback, useEffect } from 'react';
 import { TrendingUp, Calculator, Target, Cpu, Ticket, FlaskConical } from 'lucide-react';
+import IntelligenceGraphics, { CrownMark } from './components/IntelligenceGraphics.jsx';
 import SlateTab from './components/SlateTab.jsx';
 import CalculatorTab from './components/CalculatorTab.jsx';
 import CalibrationTab from './components/CalibrationTab.jsx';
@@ -85,7 +86,7 @@ export default function App() {
             <div className="flex items-center gap-2.5">
               <div className="rcr-logo-frame w-9 h-9 rounded-lg p-[1px]">
                 <div className="w-full h-full bg-[#0B0F17] rounded-[7px] flex items-center justify-center">
-                  <span className="rcr-mark" aria-hidden="true"><span>♛</span><i>R</i></span>
+                  <CrownMark id="header-crown"/>
                 </div>
               </div>
               <div>
@@ -169,7 +170,7 @@ export default function App() {
               );
             })}
           </nav>
-          <div className="rcr-sidebar-brand" aria-hidden="true">♛<span>R</span></div>
+          <div className="rcr-sidebar-brand" aria-hidden="true"><CrownMark id="sidebar-crown"/></div>
         </aside>
       <main className="rcr-main flex-1 w-full px-4 sm:px-6 lg:px-8 py-6">
         {activeTab === 'slate' && (
@@ -180,6 +181,7 @@ export default function App() {
             <div className="rcr-kpi"><span>DATA SOURCE</span><strong className={isReal ? 'text-emerald-400' : 'text-amber-400'}>{isReal ? 'REAL' : 'MOCK'}</strong><small>{isReal ? 'Stored snapshot' : 'Illustrative demo'}</small></div>
           </section>
         )}
+        {activeTab === 'slate' && <IntelligenceGraphics data={data} />}
         {activeTab === 'slate' && (
           <SlateTab data={data} selectedSport={selectedSport} setSelectedSport={setSelectedSport}
                     onInspect={setSelectedMatchup} onSend={handleSendToSimulator} />
