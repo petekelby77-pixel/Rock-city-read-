@@ -25,7 +25,10 @@ const metricsFor = (m) => {
 export default function SlateTab({ data, selectedSport, setSelectedSport, onInspect, onSend }) {
   const [sortBy, setSortBy] = useState('time');
   const [onlyPositive, setOnlyPositive] = useState(false);
-  const [showAll, setShowAll] = useState(false);
+  const [limit, setLimit] = useState(20);
+  const [query,setQuery]=useState('');
+  const [modelSort,setModelSort]=useState('time');
+  const matches = m => `${m.away} ${m.home} ${m.pickSide||''}`.toLowerCase().includes(query.trim().toLowerCase());
 
   const sports = useMemo(
     () => ['ALL', ...Array.from(new Set([...data.matchups.map((m) => m.sport), ...data.modelOnly.map((m) => m.sport)])).sort()],
@@ -33,18 +36,18 @@ export default function SlateTab({ data, selectedSport, setSelectedSport, onInsp
   );
 
   const cards = useMemo(() => {
-    let list = data.matchups.filter((m) => selectedSport === 'ALL' || m.sport === selectedSport).map((m) => ({ m, x: metricsFor(m) }));
+    let list = data.matchups.filter((m) => (selectedSport === 'ALL' || m.sport === selectedSport) && matches(m)).map((m) => ({ m, x: metricsFor(m) }));
     if (onlyPositive) list = list.filter(({ x }) => x.evPct > 0);
     if (sortBy === 'ev') list.sort((a, b) => b.x.evPct - a.x.evPct);
     if (sortBy === 'edge') list.sort((a, b) => b.x.rawEdge - a.x.rawEdge);
     return list;
-  }, [data, selectedSport, sortBy, onlyPositive]);
+  }, [data, selectedSport, sortBy, onlyPositive, query]);
 
   const modelOnly = useMemo(
-    () => data.modelOnly.filter((m) => selectedSport === 'ALL' || m.sport === selectedSport),
-    [data, selectedSport]
+    () => data.modelOnly.filter(m => (selectedSport === 'ALL' || m.sport === selectedSport) && matches(m)).sort((a,b)=>modelSort==='prob'?Math.max(b.pAway,b.pHome,b.pDraw||0)-Math.max(a.pAway,a.pHome,a.pDraw||0):Date.parse(a.startUtc)-Date.parse(b.startUtc)),
+    [data, selectedSport, query, modelSort]
   );
-  const shownModelOnly = showAll ? modelOnly : modelOnly.slice(0, 20);
+  const shownModelOnly = modelOnly.slice(0,limit);
 
   return (
     <div className="space-y-6">
@@ -54,14 +57,15 @@ export default function SlateTab({ data, selectedSport, setSelectedSport, onInsp
             <span className="text-xs font-mono uppercase tracking-wider text-cyan-400">Predictive Analytics + Market Intelligence</span>
             <span className="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono">EVIDENCE OVER EMOTION</span>
           </div>
-          <h2 className="text-lg font-semibold text-white mt-1">QISO Real-Time Probability &amp; No-Vig Market Discrepancies</h2>
+          <h2 className="text-lg font-semibold text-white mt-1">QISO Forecasts &amp; Market Comparisons</h2>
         </div>
         <div className="flex items-center gap-1.5 flex-wrap">
           <Filter className="w-4 h-4 text-slate-500 mr-1 hidden sm:inline" />
           {sports.map((sport) => (
             <button
               key={sport}
-              onClick={() => setSelectedSport(sport)}
+              onClick={() => {setSelectedSport(sport);setLimit(20);}}
+              aria-pressed={selectedSport===sport}
               className={`px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition-all cursor-pointer ${
                 selectedSport === sport
                   ? 'bg-cyan-500 text-slate-950 shadow-md shadow-cyan-500/20'
@@ -74,6 +78,7 @@ export default function SlateTab({ data, selectedSport, setSelectedSport, onInsp
         </div>
       </div>
 
+      <div className="rcr-forecast-filter"><label>Find a team<input type="search" value={query} onChange={e=>{setQuery(e.target.value);setLimit(20);}} placeholder="Search Raiders, Lakers..." /></label><label>Model forecast order<select value={modelSort} onChange={e=>{setModelSort(e.target.value);setLimit(20);}}><option value="time">Start time</option><option value="prob">Highest model probability</option></select></label><button type="button" onClick={()=>{setQuery("");setSelectedSport("ALL");setLimit(20);setOnlyPositive(false);setModelSort("time");setSortBy("time");}}>Reset filters</button></div>
       <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-slate-400">
         <label className="flex items-center gap-2">
           <span>SORT</span>
@@ -207,7 +212,8 @@ export default function SlateTab({ data, selectedSport, setSelectedSport, onInsp
             </div>
             <span className="text-xs font-mono text-slate-500">{modelOnly.length} games</span>
           </div>
-          <div className="overflow-x-auto">
+          <div className="rcr-mobile-forecasts">{shownModelOnly.map(f=><article key={f.id}><div className="rcr-forecast-meta">{f.sport} · {f.time}</div><div className="rcr-forecast-team"><span>{f.away}</span><strong>{Number.isFinite(f.pAway)?(f.pAway*100).toFixed(1)+"%":"—"}</strong><b>{f.awayScore??"—"}</b></div><div className="rcr-forecast-team"><span>{f.home}</span><strong>{Number.isFinite(f.pHome)?(f.pHome*100).toFixed(1)+"%":"—"}</strong><b>{f.homeScore??"—"}</b></div><div className="rcr-forecast-meta">Projected scores · Total {f.total??"—"}{f.pDraw>0?" · Draw "+(f.pDraw*100).toFixed(1)+"%":""} · No matched price</div></article>)}</div>
+          <div className="overflow-x-auto rcr-desktop-forecasts">
             <table className="w-full text-xs font-mono" data-testid="model-only-table">
               <thead>
                 <tr className="text-left text-slate-500 border-b border-[#1E293B]">
@@ -248,10 +254,10 @@ export default function SlateTab({ data, selectedSport, setSelectedSport, onInsp
               </tbody>
             </table>
           </div>
-          {modelOnly.length > 20 && (
-            <button onClick={() => setShowAll((v) => !v)}
+          {modelOnly.length > limit && (
+            <button onClick={() => setLimit(v => v+20)}
                     className="mt-3 px-3 py-1.5 rounded-lg text-xs font-mono bg-[#0B0F17] border border-[#1E293B] text-slate-300 hover:border-cyan-500/50 cursor-pointer">
-              {showAll ? 'Show fewer' : `Show all ${modelOnly.length}`}
+              {`Load 20 more (${shownModelOnly.length} of ${modelOnly.length})`}
             </button>
           )}
         </div>
