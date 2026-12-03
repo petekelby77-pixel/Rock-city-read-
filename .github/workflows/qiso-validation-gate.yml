@@ -1,0 +1,23 @@
+name: QISO validation gate
+on:
+  push:
+    branches: ['repair/validation-gate-2026-12-03']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: Validate actual source freshness and ledger coverage
+        run: node scripts/validate-production-data.mjs
