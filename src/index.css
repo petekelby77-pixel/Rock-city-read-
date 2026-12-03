@@ -95,3 +95,25 @@ html,body { background:var(--rcr-bg); }
 @media(max-width:550px){.rcr-graphics{grid-template-columns:minmax(0,1fr)}.rcr-hero{grid-column:auto}.rcr-visual{padding:12px}}
 
 .rcr-gauge-empty:after{display:none}.rcr-gauge-empty,.rcr-donut-empty{background:#45413a}
+
+/* Reference composition: bright metallic trim, dense terminal panels, full-width masthead. */
+.rcr-shell{background:#030506;background-image:linear-gradient(135deg,#b17820 0%,#fff1ad 1%,#4b2f11 2%,transparent 4%),linear-gradient(225deg,#b17820 0%,#fff1ad 1%,#4b2f11 2%,transparent 4%);background-repeat:no-repeat}
+.rcr-header{background:transparent;box-shadow:0 2px 8px #e7ba5366;border-bottom:2px solid #dcb76d}
+.rcr-header .rcr-logo-frame{width:76px;height:62px;background:transparent;box-shadow:none;margin-right:12px}
+.rcr-header .rcr-logo-frame>div{background:transparent}
+.rcr-header h1{font-size:clamp(21px,2.6vw,38px);line-height:1.05;letter-spacing:.02em}
+.rcr-sidebar,.rcr-visual,.rcr-kpi,.rcr-sport-strip{border:1px solid #e0bc79;box-shadow:inset 0 1px 3px #fff1b37a,inset 0 -2px 7px #ab731a70,0 0 8px #ae792a55;background:linear-gradient(155deg,#282c2e 0%,#0c1012 22%,#050708 80%,#31220c 100%)}
+.rcr-sidebar-brand{background:linear-gradient(135deg,transparent 40%,#4e3416 49%,#eab85f 50%,#fff1be 51%,#583810 53%,transparent 64%);padding:30px 0}
+.rcr-nav button[aria-current="page"]{background:linear-gradient(180deg,#ffefaf,#b47c25 19%,#3b2409 53%,#c78c2c 83%,#ffe49a);color:white;text-shadow:0 1px 3px black;box-shadow:0 0 12px #ffc34d}
+.rcr-nav button[aria-current="page"] svg{color:white}
+.rcr-nav button:not([aria-current="page"]){border-bottom:1px solid #534632;border-radius:0}
+.rcr-visual h2{font-size:clamp(12px,1.25vw,20px);letter-spacing:0}
+.rcr-visual h2 svg{width:26px;height:26px;filter:drop-shadow(0 0 5px #a97b27)}
+.rcr-visual:after{left:0;right:0;height:2px;box-shadow:0 0 12px 2px #eeb749}
+.rcr-kpi strong{color:#fff;font-size:clamp(22px,2.4vw,34px)}
+.rcr-prob-track{height:10px;background:linear-gradient(#4a1616,#fa3838,#8b0b10);box-shadow:inset 0 1px 3px #ffffff50}
+.rcr-prob-track i{background:linear-gradient(#86ff7b,#0cdb22 42%,#007a13);box-shadow:0 0 6px #10eb40}
+.rcr-donut{width:148px;height:148px;box-shadow:0 0 12px #d4aa3040}
+.rcr-chart{background:repeating-linear-gradient(90deg,transparent 0px,transparent 34px,#a3b7ba10 35px),linear-gradient(#030809,#060a0a);border-radius:6px}
+@media(min-width:1101px){.rcr-workspace{grid-template-columns:215px minmax(0,1fr);gap:12px;padding:10px;max-width:1800px}.rcr-graphics{grid-template-columns:1.2fr 1fr .95fr;grid-template-areas:"hero hero intel" "predictions analytics coverage";gap:9px}.rcr-hero{grid-area:hero;grid-column:auto}.rcr-intel{grid-area:intel}.rcr-predictions{grid-area:predictions}.rcr-analytics{grid-area:analytics}.rcr-coverage{grid-area:coverage}.rcr-overview{gap:9px;margin-bottom:9px}.rcr-kpi{padding:10px 14px}.rcr-visual{padding:12px}.rcr-sidebar{min-height:570px;display:flex;flex-direction:column}.rcr-sidebar-brand{margin-top:auto}.rcr-header>div{max-width:1800px}}
+@media(max-width:550px){.rcr-header .rcr-logo-frame{width:48px;height:44px;margin-right:0}.rcr-header h1{font-size:21px}}
