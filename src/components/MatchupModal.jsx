@@ -5,13 +5,15 @@ import { LineMovementChart } from './charts.jsx';
 
 export default function MatchupModal({ matchup, onClose, onSend }) {
   // Close on Escape and lock background scroll while open.
+  const isOpen = Boolean(matchup);
   useEffect(() => {
+    if (!isOpen) return;
     const onKey = (e) => { if (e.key === 'Escape') onClose(); };
     window.addEventListener('keydown', onKey);
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = prev; };
-  }, [onClose]);
+  }, [isOpen, onClose]);
 
   if (!matchup) return null;
   const m = matchup;
@@ -19,7 +21,7 @@ export default function MatchupModal({ matchup, onClose, onSend }) {
 
   return (
     <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" onClick={onClose} role="dialog" aria-modal="true">
-      <div className="bg-[#121826] border border-[#1E293B] rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl" onClick={(e) => e.stopPropagation()}>
+      <div className="rcr-modal-scroll bg-[#121826] border border-[#1E293B] rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#1E293B]">
           <div>
             <div className="flex items-center gap-2">
