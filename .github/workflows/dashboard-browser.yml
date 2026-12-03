@@ -15,8 +15,8 @@ concurrency:
   cancel-in-progress: true
 jobs:
   browser:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -25,7 +25,21 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
-      - run: npx playwright-core install --with-deps chromium firefox webkit
+      - name: Resolve locked Playwright version
+        id: pw
+        run: echo "version=$(node -p "require('playwright-core/package.json').version")" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-24.04-${{ runner.arch }}-${{ steps.pw.outputs.version }}
+      - name: Install browser binaries
+        run: npx playwright-core install chromium firefox webkit
+      - name: Verify browser launch or install missing system dependencies
+        run: |
+          if ! node --input-type=module -e 'import {chromium,firefox,webkit} from "playwright-core"; for (const e of [chromium,firefox,webkit]) { const b=await e.launch({headless:true}); await b.close(); }'; then
+            npx playwright-core install-deps chromium firefox webkit
+            node --input-type=module -e 'import {chromium,firefox,webkit} from "playwright-core"; for (const e of [chromium,firefox,webkit]) { const b=await e.launch({headless:true}); await b.close(); }'
+          fi
       - name: Serve build and run browser checks
         run: |
           npm run preview > /tmp/rcr-preview.log 2>&1 &
