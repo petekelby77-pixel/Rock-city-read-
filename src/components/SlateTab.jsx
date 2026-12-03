@@ -27,6 +27,10 @@ export default function SlateTab({ data, selectedSport, setSelectedSport, onInsp
   const [onlyPositive, setOnlyPositive] = useState(false);
   const [limit, setLimit] = useState(20);
   const [query,setQuery]=useState('');
+  const [detailId,setDetailId]=useState(null);
+  const [watchOnly,setWatchOnly]=useState(false);
+  const [watch,setWatch]=useState(()=>{try{const v=JSON.parse(localStorage.getItem('rcr-watch-v1')||'[]');return Array.isArray(v)?v.filter(x=>typeof x==='string'):[];}catch{return [];}});
+  const toggleWatch=id=>setWatch(old=>{const next=old.includes(id)?old.filter(x=>x!==id):[...old,id];try{localStorage.setItem('rcr-watch-v1',JSON.stringify(next));}catch{}return next;});
   const [modelSort,setModelSort]=useState('time');
   const matches = m => `${m.away} ${m.home} ${m.pickSide||''}`.toLowerCase().includes(query.trim().toLowerCase());
 
@@ -44,8 +48,8 @@ export default function SlateTab({ data, selectedSport, setSelectedSport, onInsp
   }, [data, selectedSport, sortBy, onlyPositive, query]);
 
   const modelOnly = useMemo(
-    () => data.modelOnly.filter(m => (selectedSport === 'ALL' || m.sport === selectedSport) && matches(m)).sort((a,b)=>modelSort==='prob'?Math.max(b.pAway,b.pHome,b.pDraw||0)-Math.max(a.pAway,a.pHome,a.pDraw||0):Date.parse(a.startUtc)-Date.parse(b.startUtc)),
-    [data, selectedSport, query, modelSort]
+    () => data.modelOnly.filter(m => (selectedSport === 'ALL' || m.sport === selectedSport) && matches(m) && (!watchOnly||watch.includes(m.id))).sort((a,b)=>modelSort==='prob'?Math.max(b.pAway,b.pHome,b.pDraw||0)-Math.max(a.pAway,a.pHome,a.pDraw||0):Date.parse(a.startUtc)-Date.parse(b.startUtc)),
+    [data, selectedSport, query, modelSort, watchOnly, watch]
   );
   const shownModelOnly = modelOnly.slice(0,limit);
 
@@ -78,7 +82,7 @@ export default function SlateTab({ data, selectedSport, setSelectedSport, onInsp
         </div>
       </div>
 
-      <div className="rcr-forecast-filter"><label>Find a team<input type="search" value={query} onChange={e=>{setQuery(e.target.value);setLimit(20);}} placeholder="Search Raiders, Lakers..." /></label><label>Model forecast order<select value={modelSort} onChange={e=>{setModelSort(e.target.value);setLimit(20);}}><option value="time">Start time</option><option value="prob">Highest model probability</option></select></label><button type="button" onClick={()=>{setQuery("");setSelectedSport("ALL");setLimit(20);setOnlyPositive(false);setModelSort("time");setSortBy("time");}}>Reset filters</button></div>
+      <div className="rcr-forecast-filter"><label>Find a team<input type="search" value={query} onChange={e=>{setQuery(e.target.value);setLimit(20);}} placeholder="Search Raiders, Lakers..." /></label><label>Model forecast order<select value={modelSort} onChange={e=>{setModelSort(e.target.value);setLimit(20);}}><option value="time">Start time</option><option value="prob">Highest model probability</option></select></label><button type="button" onClick={()=>{setQuery("");setSelectedSport("ALL");setLimit(20);setOnlyPositive(false);setModelSort("time");setSortBy("time");setWatchOnly(false);}}>Reset filters</button></div>
       <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-slate-400">
         <label className="flex items-center gap-2">
           <span>SORT</span>
@@ -203,7 +207,7 @@ export default function SlateTab({ data, selectedSport, setSelectedSport, onInsp
         </div>
       )}
 
-      {modelOnly.length > 0 && (
+      {(modelOnly.length > 0 || watchOnly) && (
         <div className="bg-[#121826] border border-[#1E293B] rounded-xl p-4">
           <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
             <div>
@@ -212,7 +216,9 @@ export default function SlateTab({ data, selectedSport, setSelectedSport, onInsp
             </div>
             <span className="text-xs font-mono text-slate-500">{modelOnly.length} games</span>
           </div>
-          <div className="rcr-mobile-forecasts">{shownModelOnly.map(f=><article key={f.id}><div className="rcr-forecast-meta">{f.sport} · {f.time}</div><div className="rcr-forecast-team"><span>{f.away}</span><strong>{Number.isFinite(f.pAway)?(f.pAway*100).toFixed(1)+"%":"—"}</strong><b>{f.awayScore??"—"}</b></div><div className="rcr-forecast-team"><span>{f.home}</span><strong>{Number.isFinite(f.pHome)?(f.pHome*100).toFixed(1)+"%":"—"}</strong><b>{f.homeScore??"—"}</b></div><div className="rcr-forecast-meta">Projected scores · Total {f.total??"—"}{f.pDraw>0?" · Draw "+(f.pDraw*100).toFixed(1)+"%":""} · No matched price</div></article>)}</div>
+          <div className="rcr-watch-controls"><button type="button" aria-pressed={watchOnly} onClick={()=>{setWatchOnly(v=>!v);setLimit(20);}}>{watchOnly?"Show all forecasts":"Show watchlist"} · {watch.length} saved</button><span>Saved on this device · research only</span></div>
+          {!modelOnly.length&&<p>No saved games match the selected filters.</p>}
+          <div className="rcr-mobile-forecasts">{shownModelOnly.map(f=><article key={f.id}><div className="rcr-forecast-meta">{f.sport} · {f.time}</div><div className="rcr-forecast-team"><span>{f.away}</span><strong>{Number.isFinite(f.pAway)?(f.pAway*100).toFixed(1)+"%":"—"}</strong><b>{f.awayScore??"—"}</b></div><div className="rcr-forecast-team"><span>{f.home}</span><strong>{Number.isFinite(f.pHome)?(f.pHome*100).toFixed(1)+"%":"—"}</strong><b>{f.homeScore??"—"}</b></div><div className="rcr-forecast-meta">Projected scores · Total {f.total??"—"}{f.pDraw>0?" · Draw "+(f.pDraw*100).toFixed(1)+"%":""} · No matched price</div><div className="rcr-watch-controls"><button type="button" aria-expanded={detailId===f.id} onClick={()=>setDetailId(detailId===f.id?null:f.id)}> {detailId===f.id?"Hide details":"View details"}</button><button type="button" aria-pressed={watch.includes(f.id)} onClick={()=>toggleWatch(f.id)}>{watch.includes(f.id)?"★ Saved":"☆ Save game"}</button></div>{detailId===f.id&&<ForecastDetails f={f}/>}</article>)}</div>
           <div className="overflow-x-auto rcr-desktop-forecasts">
             <table className="w-full text-xs font-mono" data-testid="model-only-table">
               <thead>
@@ -241,7 +247,7 @@ export default function SlateTab({ data, selectedSport, setSelectedSport, onInsp
                   <tr key={f.id} className="border-b border-[#1E293B]/60 text-slate-300" title={tip}>
                     <td className="py-1.5 pr-3 whitespace-nowrap text-slate-400">{f.time}</td>
                     <td className="py-1.5 pr-3 text-cyan-400">{f.sport}{f.source === 'export' ? <span className="ml-1 text-[10px] text-slate-500">EXP</span> : null}</td>
-                    <td className="py-1.5 pr-3">{f.away} <span className="text-slate-600">@</span> {f.home}</td>
+                    <td className="py-1.5 pr-3"><button className="rcr-detail-link" aria-expanded={detailId===f.id} onClick={()=>setDetailId(detailId===f.id?null:f.id)}>{f.away} @ {f.home}</button><button className="rcr-detail-link" aria-label={watch.includes(f.id)?"Remove saved game":"Save game"} aria-pressed={watch.includes(f.id)} onClick={()=>toggleWatch(f.id)}>{watch.includes(f.id)?"★":"☆"}</button>{detailId===f.id&&<ForecastDetails f={f}/>}</td>
                     <td className={`py-1.5 pr-3 text-right ${favAway ? 'text-emerald-400 font-bold' : ''}`}>{(f.pAway * 100).toFixed(1)}%</td>
                     <td className={`py-1.5 pr-3 text-right ${favHome ? 'text-emerald-400 font-bold' : ''}`}>{(f.pHome * 100).toFixed(1)}%</td>
                     <td className={`py-1.5 pr-3 text-right ${(f.pDraw || 0) > 0 && (f.pDraw || 0) >= f.pHome && (f.pDraw || 0) >= f.pAway ? 'text-emerald-400 font-bold' : 'text-slate-400'}`}>{((f.pDraw ?? 0) * 100).toFixed(1)}%</td>
@@ -265,3 +271,5 @@ export default function SlateTab({ data, selectedSport, setSelectedSport, onInsp
     </div>
   );
 }
+
+function ForecastDetails({f}){const pct=v=>Number.isFinite(v)?(v*100).toFixed(1)+'%':'Unavailable';return <div className="rcr-forecast-detail"><p>Model probabilities, not confidence guarantees.</p>{[[f.away,f.pAway],[f.home,f.pHome],['Draw',f.pDraw]].filter(([k,v])=>k!=='Draw'||v>0).map(([k,v])=><div key={k}><div className="rcr-detail-label"><span>{k}</span><strong>{pct(v)}</strong></div><div className="rcr-detail-track"><i style={{width:Number.isFinite(v)?Math.max(0,Math.min(100,v*100))+'%':'0%'}}/></div></div>)}<p>Projected total: {f.total??'Unavailable'} · Home spread: {f.spread??'Unavailable'}</p><p>{f.source==='engine'?'Timestamped engine snapshot':'Historical forecast export'} · {f.note||'Advanced inputs not verified.'}</p><p>No matched market price. Expected value unavailable.</p></div>}
