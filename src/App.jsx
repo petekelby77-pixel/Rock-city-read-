@@ -147,6 +147,7 @@ export default function App() {
           <span className="leading-relaxed">
             {data.banner}
             {isReal && REAL_META.generatedAt ? ` Built ${new Date(REAL_META.generatedAt).toLocaleString()}.` : ''}
+            {isReal && <div className="mt-2"><button className="rcr-refresh" disabled={engine.status==='loading'} onClick={engine.refresh}>{engine.status==='loading'?'Connecting…':'Refresh forecast connection'}</button> <span role="status">{engine.status==='connected'?'Engine connected · '+snap.rows.length+' upcoming forecasts':engine.status==='unavailable'?'Engine unavailable or stale · archived fallback':'Checking engine'}</span></div>}
           </span>
         </div>
       </div>
@@ -203,7 +204,7 @@ export default function App() {
       <MatchupModal matchup={selectedMatchup} onClose={closeModal} onSend={handleSendToSimulator} />
 
       <footer className="rcr-footer border-t border-[#1E293B] bg-[#0B0F17] py-4 px-4 sm:px-6 lg:px-8 mt-10">
-        <div className="rcr-sport-strip"><span className="rcr-gold">{isReal ? "SNAPSHOT" : "DEMO"}</span>{["NFL","NBA","NHL","CBB","CFB","SOCCER"].map(sport => { const available = [...data.matchups, ...data.modelOnly].some(m => m.sport === sport); return <button key={sport} type="button" disabled={!available} aria-pressed={activeTab === "slate" && selectedSport === sport} onClick={() => { setSelectedSport(sport); setActiveTab("slate"); window.scrollTo({top:0, behavior:"smooth"}); }} className="rcr-sport-button">{sport}</button>; })}<button type="button" onClick={() => { setActiveTab("calculator"); window.scrollTo({top:0, behavior:"smooth"}); }} className="rcr-simulator">QISO Simulator →</button></div>
+        <div className="rcr-sport-strip"><span className="rcr-gold">{isReal ? "SNAPSHOT" : "DEMO"}</span>{["NFL","NBA","NHL","CBB","CFB","SOCCER"].map(sport => { const available = [...data.matchups, ...data.modelOnly].some(m => m.sport === sport); return <button key={sport} aria-label={'Filter '+sport+' from footer'} type="button" disabled={!available} aria-pressed={activeTab === "slate" && selectedSport === sport} onClick={() => { setSelectedSport(sport); setActiveTab("slate"); window.scrollTo({top:0, behavior:"smooth"}); }} className="rcr-sport-button">{sport}</button>; })}<button type="button" onClick={() => { setActiveTab("calculator"); window.scrollTo({top:0, behavior:"smooth"}); }} className="rcr-simulator">QISO Simulator →</button></div>
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 font-mono">
           <div>ROCK CITY READ — POWERED BY QISO • QUANTITATIVE SPORTS INTELLIGENCE</div>
           <div>EVIDENCE OVER EMOTION • PAPER RESEARCH ONLY, NOT BETTING ADVICE</div>
