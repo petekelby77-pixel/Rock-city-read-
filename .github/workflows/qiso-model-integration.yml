@@ -1,0 +1,46 @@
+name: QISO model integration
+on:
+  push:
+    branches: ['repair/validation-gate-2026-12-03']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install 'pandas>=2.2,<3' 'numpy>=1.26,<3' 'scikit-learn>=1.4,<2'
+      - name: Refresh history and fixtures
+        working-directory: qiso-engine
+        run: |
+          set -eu
+          day=$(TZ=America/Los_Angeles date +%F)
+          for sport in nfl nba nhl cbb cfb soccer; do
+            python refresh_qiso.py --sport "$sport" --as-of "$day" --history-days 120 --days 7 --output data/espn_cache
+          done
+      - name: Generate original score-model forecasts
+        working-directory: qiso-engine
+        run: python run_model_only.py --history data/espn_cache --output ../qiso-inputs/daily/reports/current_run
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: Check dashboard includes fresh model output
+        run: |
+          node --input-type=module -e "import fs from 'node:fs'; const d=JSON.parse(fs.readFileSync('src/data/real.json')); if(!d.sources?.dailyReport || !d.counts?.forecasts || !d.modelOnly?.some(x=>x.verified)) throw Error('Missing fresh model forecasts'); console.log('Dashboard fresh forecasts:', d.counts.forecasts, 'Calibration games:', d.calibration?.testGames);"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qiso-model-integration
+          path: |
+            qiso-inputs/daily/reports/current_run/
+            src/data/real.json
+            dist/
+          retention-days: 3
