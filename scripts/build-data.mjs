@@ -11,15 +11,20 @@ import { mergeExportForecasts, mapSportMetrics } from '../src/data/forecastExpor
 const here = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(here, '..', 'src', 'data', 'real.json');
 const ROOT = path.resolve(here, '..');
-const sourcePath = (env, local, legacy) => process.env[env] || (fs.existsSync(path.join(ROOT, local)) ? path.join(ROOT, local) : legacy);
-const DAILY = sourcePath('QISO_DAILY_DIR', 'qiso-inputs/daily', '/workspace/qiso-daily');
-const LEDGER = sourcePath('QISO_LEDGER', 'qiso-inputs/ledger/paper_ledger.jsonl', '/workspace/QISO-/ledger/paper_ledger.jsonl');
-const PARLAY = sourcePath('QISO_PARLAY_CSV', 'qiso-inputs/parlay.csv', '/workspace/qiso-parlay-2026-11-28-29-teased-revised.csv');
-const V12 = sourcePath('QISO_V12_RESULTS', 'qiso-inputs/research/RESULTS.md', '/workspace/QISO-improve/RESULTS.md');
+const sourcePath = (env, local) => process.env[env] || path.join(ROOT, local);
+const DAILY = sourcePath('QISO_DAILY_DIR', 'qiso-inputs/daily');
+const LEDGER = sourcePath('QISO_LEDGER', 'qiso-inputs/ledger/paper_ledger.jsonl');
+const PARLAY = sourcePath('QISO_PARLAY_CSV', 'qiso-inputs/parlay.csv');
+const V12 = sourcePath('QISO_V12_RESULTS', 'qiso-inputs/research/RESULTS.md');
 const FORECASTS = process.env.QISO_FORECASTS || path.join(here, '..', 'src', 'data', 'forecasts-2026-11-25.json');
 
 
 const warnings = [];
+const missing = [];
+const optionalSource = (label, location, fn, fallback) => {
+ if (!fs.existsSync(location)) { missing.push(label); return fallback; }
+ return safe(label, fn, fallback);
+};
 const safe = (label, fn, fallback) => {
   try { return fn(); } catch (e) { warnings.push(`${label}: ${e.message}`); return fallback; }
 };
@@ -55,15 +60,16 @@ function parseCsv(text) {
 }
 
 // ---- latest daily report ---------------------------------------------------------
-const report = safe('daily report', () => {
+const report = optionalSource('daily report', path.join(DAILY, 'reports', 'current_run'), () => {
   const dir = path.join(DAILY, 'reports', 'current_run');
   const files = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort();
   const file = files[files.length - 1];
+  if (!file) throw Error('No JSON report in configured directory');
   return { file: path.join(dir, file), ...{ data: JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8')) } };
 }, null);
 
 // ---- paper ledger ----------------------------------------------------------------
-const events = safe('ledger', () =>
+const events = optionalSource('ledger', LEDGER, () =>
   fs.readFileSync(LEDGER, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)), []);
 const quotes = events.filter((e) => e.type === 'forecast_quote');
 const closes = Object.fromEntries(events.filter((e) => e.type === 'close_quote').map((e) => [e.event_ticker, e]));
@@ -193,7 +199,7 @@ modelOnly = merged.modelOnly;
 const forecastExport = merged.forecastExport;
 
 // ---- v12 holdout table (parsed from RESULTS.md) ----------------------------------
-const v12 = safe('v12 results', () => {
+const v12 = optionalSource('v12 results', V12, () => {
   const md = fs.readFileSync(V12, 'utf8');
   const sec = md.split('## Holdout results')[1].split('\n\n').find((b) => b.includes('| League |'));
   const cell = (c) => { const m = c.match(/([\d.]+) \/ ([\d.]+)% \/ ([\d.]+)/); return m ? { logLoss: +m[1], accuracy: +m[2] / 100, brier: +m[3] } : null; };
@@ -203,7 +209,7 @@ const v12 = safe('v12 results', () => {
 }, null);
 
 // ---- parlay card -----------------------------------------------------------------
-const parlay = safe('parlay csv', () => {
+const parlay = optionalSource('parlay csv', PARLAY, () => {
   const rows = parseCsv(fs.readFileSync(PARLAY, 'utf8'));
   const num = (x) => { const n = parseFloat(String(x).replace(/[^0-9.\-]/g, '')); return isFinite(n) ? n : null; };
   return {
@@ -225,7 +231,7 @@ const out = {
   generatedAt: new Date().toISOString(),
   asOf, model: 'qiso_v11',
   sources: { dailyReport: report?.file || null, ledger: events.length ? LEDGER : null, parlay: parlay ? PARLAY : null, v12: v12 ? V12 : null, forecasts: forecastFile ? FORECASTS : null },
-  warnings, matchups, modelOnly, forecastExport, calibration, perSport, v12Holdout: v12, paper, parlay,
+  warnings: [...warnings, ...missing.map(name => `${name}: source not supplied; evidence unavailable`)], missingSources: missing, matchups, modelOnly, forecastExport, calibration, perSport, v12Holdout: v12, paper, parlay,
   counts: { forecasts: report?.data.forecasts.length ?? 0, forecastExport: forecastExport?.forecastCount ?? 0, ledgerEvents: events.length }
 };
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
@@ -233,4 +239,4 @@ fs.writeFileSync(OUT, JSON.stringify(out, null, 1));
 console.log(`real.json: ${matchups.length} quoted games, ${modelOnly.length} model-only forecasts` +
   (forecastExport?.added ? ` (${forecastExport.added} from ${forecastExport.asOf} export)` : '') +
   `, ${calibration?.bins.length ?? 0} calibration bins, ${parlay?.legs.length ?? 0} parlay legs, ${paper.settledTrades} settled paper trades` +
-  (warnings.length ? `\nWARNINGS: ${warnings.join('; ')}` : ''));
+  (warnings.length ? `\nWARNINGS: ${warnings.join('; ')}` : '') + (missing.length ? `\nUNAVAILABLE EVIDENCE: ${missing.join('; ')}` : ''));

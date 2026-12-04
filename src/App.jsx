@@ -1,11 +1,15 @@
 import React, { useState, useCallback, useEffect } from 'react';
-import { Activity, TrendingUp, Calculator, Target, Cpu, Ticket, FlaskConical } from 'lucide-react';
+import { TrendingUp, Calculator, Target, Cpu, Ticket, FlaskConical } from 'lucide-react';
+import IntelligenceGraphics, { CrownMark } from './components/IntelligenceGraphics.jsx';
+import CommandCenter from './components/CommandCenter.jsx';
+import { useEngineSnapshot } from './data/engineSnapshot.js';
 import SlateTab from './components/SlateTab.jsx';
 import CalculatorTab from './components/CalculatorTab.jsx';
 import CalibrationTab from './components/CalibrationTab.jsx';
 import ArchitectureTab from './components/ArchitectureTab.jsx';
 import ParlayTab from './components/ParlayTab.jsx';
 import ResearchTab from './components/ResearchTab.jsx';
+import ArchiveTab from './components/ArchiveTab.jsx';
 import MatchupModal from './components/MatchupModal.jsx';
 import { DATASETS, DEFAULT_SOURCE, REAL_AVAILABLE, REAL_META } from './data/datasets.js';
 import { americanToDecimal, decimalToAmerican } from './lib/odds.js';
@@ -15,6 +19,7 @@ const TABS = [
   { id: 'calculator', label: 'QISO EV & Kelly Calculator', icon: Calculator },
   { id: 'calibration', label: 'Model Calibration & Performance', icon: Target },
   { id: 'research', label: 'Research', icon: FlaskConical },
+  { id: 'archive', label: 'Historical Forecast Archive', icon: Target },
   { id: 'parlay', label: 'Parlay Card', icon: Ticket },
   { id: 'architecture', label: 'QISO Architecture Pipeline', icon: Cpu }
 ];
@@ -41,7 +46,10 @@ export default function App() {
   const [kellyFraction, setKellyFraction] = useState(0.25);
   const [simMatchupLabel, setSimMatchupLabel] = useState('Custom inputs (defaults)');
 
-  const data = DATASETS[source];
+  const engine = useEngineSnapshot(source === 'real');
+  const base = DATASETS[source];
+  const snap = source === 'real' && engine.status === 'connected' ? engine.snapshot : null;
+  const data = snap ? {...base, modelOnly:snap.rows, banner:'ENGINE SNAPSHOT · Generated '+snap.generatedAt+' · Upcoming model-only forecasts; market prices and advanced inputs unverified. Historical research remains separate.', header:{engine:'QISO · ENGINE SNAPSHOT',cal:'HISTORICAL METRICS ONLY'}} : source === 'real' ? {...base,matchups:[],modelOnly:[],header:{engine:'QISO · OFFLINE / CONNECTING',cal:'HISTORICAL METRICS ONLY'},banner:(engine.status==='loading'?'Connecting to QISO engine. ':'Engine unavailable. ')+'Historical archive only; no live forecasts or quotes.'} : base;
 
   useEffect(() => {
     window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#${source}`);
@@ -76,27 +84,28 @@ export default function App() {
   };
 
   const isReal = source === 'real';
+  const outage = isReal && engine.status !== 'connected';
 
   return (
-    <div className="min-h-screen bg-[#0B0F17] text-slate-100 font-sans selection:bg-cyan-500/30 selection:text-cyan-200 flex flex-col">
-      <header className="border-b border-[#1E293B] bg-[#0D131F]/90 backdrop-blur-md sticky top-0 z-30">
+    <div className="rcr-shell min-h-screen bg-[#0B0F17] text-slate-100 font-sans selection:bg-cyan-500/30 selection:text-cyan-200 flex flex-col">
+      <header className="rcr-header border-b border-[#1E293B] bg-[#0D131F]/90 backdrop-blur-md sticky top-0 z-30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-cyan-500 to-emerald-500 p-[1px] shadow-lg shadow-cyan-500/10">
+              <div className="rcr-logo-frame w-9 h-9 rounded-lg p-[1px]">
                 <div className="w-full h-full bg-[#0B0F17] rounded-[7px] flex items-center justify-center">
-                  <Activity className="w-5 h-5 text-cyan-400" />
+                  <CrownMark id="header-crown"/>
                 </div>
               </div>
               <div>
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h1 className="text-lg sm:text-xl font-bold tracking-wider text-white">ROCK CITY READ</h1>
+                  <h1 className="text-lg sm:text-xl font-bold tracking-wider text-white">ROCK CITY <span className="rcr-gold">READ<sup>™</sup></span></h1>
                   <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono font-semibold uppercase tracking-widest bg-cyan-500/10 text-cyan-400 border border-cyan-500/30">
                     <Cpu className="w-3 h-3" />
                     POWERED BY QISO
                   </span>
                 </div>
-                <p className="text-xs text-slate-400 tracking-wide mt-0.5">Read the Data. Understand the Market. Decode the Game.</p>
+                <p className="text-xs text-slate-400 tracking-wide mt-0.5">THE FUTURE OF PREDICTIVE INTELLIGENCE</p>
               </div>
             </div>
 
@@ -119,8 +128,8 @@ export default function App() {
               </div>
               <div className="flex items-center gap-2.5 px-3 py-1.5 rounded-lg bg-[#121826] border border-[#1E293B] text-xs font-mono" data-testid="engine-status">
                 <span className="relative flex h-2 w-2">
-                  {isReal && <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>}
-                  <span className={`relative inline-flex rounded-full h-2 w-2 ${isReal ? 'bg-emerald-500' : 'bg-amber-500'}`}></span>
+                  
+                  <span className={`relative inline-flex rounded-full h-2 w-2 ${isReal && engine.status==='connected' ? 'bg-emerald-500' : 'bg-amber-500'}`}></span>
                 </span>
                 <span className={`${isReal ? 'text-emerald-400' : 'text-amber-400'} font-semibold`}>{data.header.engine}</span>
                 <span className="text-slate-600">|</span>
@@ -129,7 +138,27 @@ export default function App() {
             </div>
           </div>
 
-          <nav className="flex items-center gap-1.5 mt-4 overflow-x-auto pb-1 no-scrollbar">
+
+        </div>
+      </header>
+
+      <div className={`border-b text-xs font-mono ${isReal ? 'bg-emerald-500/5 border-emerald-500/20 text-emerald-200' : 'bg-amber-500/10 border-amber-500/30 text-amber-200'}`} data-testid="source-banner">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-start gap-2">
+          <span className={`shrink-0 px-1.5 py-0.5 rounded font-bold ${isReal ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}`}>
+            {isReal ? 'REAL DATA' : 'MOCK DATA'}
+          </span>
+          <span className="leading-relaxed">
+            {data.banner}
+            {isReal && REAL_META.generatedAt ? ` Built ${new Date(REAL_META.generatedAt).toLocaleString()}.` : ''}
+            {isReal && <div className="mt-2"><button className="rcr-refresh" disabled={engine.status==='loading'} onClick={engine.refresh}>{engine.status==='loading'?'Connecting…':'Refresh forecast connection'}</button> <span role="status">{engine.status==='connected'?'Engine connected · '+snap.rows.length+' upcoming forecasts':engine.status==='unavailable'?'Engine unavailable or stale · archived fallback':'Checking engine'}</span></div>}
+          </span>
+        </div>
+      </div>
+
+      <div className="rcr-workspace">
+        <aside className="rcr-sidebar">
+          <div className="rcr-sidebar-title">QISO TERMINAL</div>
+          <nav aria-label="QISO navigation" className="rcr-nav flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
             {TABS.map((tab) => {
               const Icon = tab.icon;
               const isActive = activeTab === tab.id;
@@ -150,36 +179,37 @@ export default function App() {
               );
             })}
           </nav>
-        </div>
-      </header>
-
-      <div className={`border-b text-xs font-mono ${isReal ? 'bg-emerald-500/5 border-emerald-500/20 text-emerald-200' : 'bg-amber-500/10 border-amber-500/30 text-amber-200'}`} data-testid="source-banner">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-start gap-2">
-          <span className={`shrink-0 px-1.5 py-0.5 rounded font-bold ${isReal ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}`}>
-            {isReal ? 'REAL DATA' : 'MOCK DATA'}
-          </span>
-          <span className="leading-relaxed">
-            {data.banner}
-            {isReal && REAL_META.generatedAt ? ` Built ${new Date(REAL_META.generatedAt).toLocaleString()}.` : ''}
-          </span>
-        </div>
-      </div>
-
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          <div className="rcr-sidebar-brand" aria-hidden="true"><CrownMark id="sidebar-crown"/></div>
+        </aside>
+      <main className="rcr-main flex-1 w-full px-4 sm:px-6 lg:px-8 py-6">
+        <CommandCenter data={data} meta={{...REAL_META,engineStatus:engine.status,engineGeneratedAt:snap?.generatedAt}} onTab={setActiveTab} onSport={sport=>{setSelectedSport(sport);setActiveTab('slate');}} onInspect={setSelectedMatchup}/>
+        {activeTab === 'slate' && !outage && (
+          <section className="rcr-overview" aria-label="Dataset overview">
+            <div className="rcr-kpi"><span>QUOTED MATCHUPS</span><strong>{data.matchups.length}</strong><small>Market quotes in selected dataset</small></div>
+            <div className="rcr-kpi"><span>MODEL-ONLY FORECASTS</span><strong>{data.modelOnly.length}</strong><small>No matched market price</small></div>
+            <div className="rcr-kpi"><span>SPORTS COVERED</span><strong>{new Set([...data.matchups, ...data.modelOnly].map(m => m.sport)).size}</strong><small>In selected dataset</small></div>
+            <div className="rcr-kpi"><span>DATA SOURCE</span><strong className={isReal ? 'text-emerald-400' : 'text-amber-400'}>{isReal ? 'REAL' : 'MOCK'}</strong><small>{isReal ? (snap ? 'Engine snapshot' : 'Stored snapshot') : 'Illustrative demo'}</small></div>
+          </section>
+        )}
+        {activeTab === 'slate' && !outage && <IntelligenceGraphics data={data} onInspect={setSelectedMatchup} />}
         {activeTab === 'slate' && (
           <SlateTab data={data} selectedSport={selectedSport} setSelectedSport={setSelectedSport}
                     onInspect={setSelectedMatchup} onSend={handleSendToSimulator} />
         )}
+        {activeTab === 'slate' && outage && <section aria-label="Outage protection" className="my-4"><p className="text-amber-300 mb-3">Live forecasts withheld. Historical backup only — not current predictions.</p><ArchiveTab /></section>}
         {activeTab === 'calculator' && <CalculatorTab calc={calc} />}
         {activeTab === 'calibration' && <CalibrationTab data={data} />}
         {activeTab === 'research' && <ResearchTab data={data} />}
+        {activeTab === 'archive' && <ArchiveTab />}
         {activeTab === 'parlay' && <ParlayTab data={data} />}
         {activeTab === 'architecture' && <ArchitectureTab data={data} />}
       </main>
+      </div>
 
       <MatchupModal matchup={selectedMatchup} onClose={closeModal} onSend={handleSendToSimulator} />
 
-      <footer className="border-t border-[#1E293B] bg-[#0B0F17] py-4 px-4 sm:px-6 lg:px-8 mt-10">
+      <footer className="rcr-footer border-t border-[#1E293B] bg-[#0B0F17] py-4 px-4 sm:px-6 lg:px-8 mt-10">
+        <div className="rcr-sport-strip"><span className="rcr-gold">{isReal ? "SNAPSHOT" : "DEMO"}</span>{["NFL","NBA","NHL","CBB","CFB","SOCCER"].map(sport => { const available = [...data.matchups, ...data.modelOnly].some(m => m.sport === sport); return <button key={sport} aria-label={'Filter '+sport+' from footer'} type="button" disabled={!available} aria-pressed={activeTab === "slate" && selectedSport === sport} onClick={() => { setSelectedSport(sport); setActiveTab("slate"); window.scrollTo({top:0, behavior:"smooth"}); }} className="rcr-sport-button">{sport}</button>; })}<button type="button" onClick={() => { setActiveTab("calculator"); window.scrollTo({top:0, behavior:"smooth"}); }} className="rcr-simulator">QISO Simulator →</button></div>
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 font-mono">
           <div>ROCK CITY READ — POWERED BY QISO • QUANTITATIVE SPORTS INTELLIGENCE</div>
           <div>EVIDENCE OVER EMOTION • PAPER RESEARCH ONLY, NOT BETTING ADVICE</div>
