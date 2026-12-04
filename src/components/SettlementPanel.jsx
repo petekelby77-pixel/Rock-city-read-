@@ -1,0 +1,17 @@
+import React,{useEffect,useState} from 'react';
+const url='https://raw.githubusercontent.com/petekelby77-pixel/Rock-city-read-/backup/qiso-snapshots/settlements/latest.json';
+export default function SettlementPanel(){
+ const [report,setReport]=useState(null),[status,setStatus]=useState('loading');
+ useEffect(()=>{let active=true;const c=new AbortController(),timer=setTimeout(()=>c.abort(),15000);
+ fetch(url,{signal:c.signal,cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Unavailable');return r.json()}).then(p=>{
+ const n=p.settled_count, total=p.forecast_count, sample=p.accuracy_sample, time=Date.parse(p.observed_at);
+ if(!Number.isInteger(n)||n<0||total!==452||p.pending_count!==total-n||!Number.isInteger(sample)||sample<0||sample>n||!Number.isFinite(time)||time>Date.now()||!Array.isArray(p.source_errors)||!Array.isArray(p.settled)||p.settled.length!==n|| (sample===0?p.accuracy!==null:!Number.isFinite(p.accuracy)||p.accuracy<0||p.accuracy>1)|| (n===0?(p.brier_3way!==null||p.log_loss!==null):(!Number.isFinite(p.brier_3way)||p.brier_3way<0||p.brier_3way>2||!Number.isFinite(p.log_loss)||p.log_loss<0)))throw Error('Invalid evidence');
+ if(active){setReport(p);setStatus('ready')}
+ }).catch(()=>{if(active)setStatus('unavailable')}).finally(()=>clearTimeout(timer));return()=>{active=false;clearTimeout(timer);c.abort()}},[]);
+ const fmt=x=>x===null?'Not measured':x.toFixed(3);
+ return <section aria-label="Prospective settlement evidence" className="bg-[#121826] border border-[#65532f] rounded-xl p-4 mb-4">
+ <h2 className="text-lg font-semibold rcr-gold">Verified prospective performance</h2>
+ <p className="text-sm text-slate-400">Original Dec 3 forecast cohort only. Separate from historical backtests and paper trading.</p>
+ {status==='ready'?<><p className="text-xs my-2">Results checked {report.observed_at} · {report.source_errors.length} source errors {Date.now()-Date.parse(report.observed_at)>172800000?'· Report older than 48 hours':''}</p><div className="grid grid-cols-2 sm:grid-cols-3 gap-3">{[['Archived',report.forecast_count],['Settled',report.settled_count],['Pending',report.pending_count],['Accuracy',report.accuracy===null?'Not measured':(report.accuracy*100).toFixed(1)+'% (n='+report.accuracy_sample+')'],['Brier (3-way)',fmt(report.brier_3way)],['Log loss',fmt(report.log_loss)]].map(([label,value])=><div key={label} className="border border-slate-700 rounded p-3"><small>{label}</small><p className="font-semibold">{value}</p></div>)}</div>{report.settled_count===0&&<p className="text-amber-300 text-sm mt-2">No matched verified final scores yet.</p>}<a href={url} target="_blank" rel="noreferrer" className="underline text-sm">View settlement evidence</a></>:<p role="status">{status==='loading'?'Checking settlement evidence…':'Settlement evidence unavailable; no performance claim.'}</p>}
+ </section>
+}
