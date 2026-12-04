@@ -7,9 +7,11 @@ export function extractFinals(payload,sport,source,observed){
  const out=[];
  for(const e of payload.events){
   const c=e.competitions?.[0], st=c?.status?.type;
-  if(!e.id||!st?.completed||st.state!=='post'||st.name!=='STATUS_FINAL'||!Array.isArray(c.competitors)||c.competitors.length!==2)continue;
+  if(!e.id||!st||!(st.name==='STATUS_CANCELED'||(st.completed&&st.state==='post'&&st.name==='STATUS_FINAL'))||!Array.isArray(c.competitors)||c.competitors.length!==2)continue;
   const h=c.competitors.find(x=>x.homeAway==='home'),a=c.competitors.find(x=>x.homeAway==='away');
-  if(!h?.team?.id||!a?.team?.id||!/^\d+$/.test(String(h.score))||!/^\d+$/.test(String(a.score)))continue;
+  if(!h?.team?.id||!a?.team?.id)continue;
+  if(st.name==='STATUS_CANCELED'){out.push({sport,event_id:String(e.id),home_team:String(h.team.id),away_team:String(a.team.id),source:'espn',source_ref:source,observed_at:observed,void_verified:true,status:st.name});continue;}
+  if(!/^\d+$/.test(String(h.score))||!/^\d+$/.test(String(a.score)))continue;
   out.push({sport,event_id:String(e.id),home_team:String(h.team.id),away_team:String(a.team.id),home_score:Number(h.score),away_score:Number(a.score),source:'espn',source_ref:source,observed_at:observed,final_verified:true});
  }
  return out;
@@ -40,5 +42,5 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  const observations=result.outcomes.filter(o=>keys.has(o.sport+':'+o.event_id));
  const report={...scoreArchive(snapshot,observations,now),observed_at:new Date(now).toISOString(),source_errors:result.errors,requests:result.requested,observations};
  fs.writeFileSync(process.argv[3],JSON.stringify(report,null,2));
- console.log(JSON.stringify({forecast_count:report.forecast_count,settled_count:report.settled_count,pending_count:report.pending_count,accuracy:report.accuracy,brier:report.brier_3way,log_loss:report.log_loss,source_errors:result.errors,requests:result.requested}));
+ console.log(JSON.stringify({forecast_count:report.forecast_count,settled_count:report.settled_count,pending_count:report.pending_count,void_count:report.void_count,accuracy:report.accuracy,brier:report.brier_3way,log_loss:report.log_loss,source_errors:result.errors,requests:result.requested}));
 }
