@@ -49,7 +49,7 @@ export default function App() {
   const engine = useEngineSnapshot(source === 'real');
   const base = DATASETS[source];
   const snap = source === 'real' && engine.status === 'connected' ? engine.snapshot : null;
-  const data = snap ? {...base, modelOnly:snap.rows, banner:'ENGINE SNAPSHOT · Generated '+snap.generatedAt+' · Upcoming model-only forecasts; market prices and advanced inputs unverified. Historical research remains separate.', header:{engine:'QISO · ENGINE SNAPSHOT',cal:'HISTORICAL METRICS ONLY'}} : source === 'real' ? {...base,banner:(engine.status==='loading'?'Connecting to QISO engine. ':'Engine unavailable. ')+base.banner} : base;
+  const data = snap ? {...base, modelOnly:snap.rows, banner:'ENGINE SNAPSHOT · Generated '+snap.generatedAt+' · Upcoming model-only forecasts; market prices and advanced inputs unverified. Historical research remains separate.', header:{engine:'QISO · ENGINE SNAPSHOT',cal:'HISTORICAL METRICS ONLY'}} : source === 'real' ? {...base,matchups:[],modelOnly:[],header:{engine:'QISO · OFFLINE / CONNECTING',cal:'HISTORICAL METRICS ONLY'},banner:(engine.status==='loading'?'Connecting to QISO engine. ':'Engine unavailable. ')+'Historical archive only; no live forecasts or quotes.'} : base;
 
   useEffect(() => {
     window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#${source}`);
@@ -84,6 +84,7 @@ export default function App() {
   };
 
   const isReal = source === 'real';
+  const outage = isReal && engine.status !== 'connected';
 
   return (
     <div className="rcr-shell min-h-screen bg-[#0B0F17] text-slate-100 font-sans selection:bg-cyan-500/30 selection:text-cyan-200 flex flex-col">
@@ -128,7 +129,7 @@ export default function App() {
               <div className="flex items-center gap-2.5 px-3 py-1.5 rounded-lg bg-[#121826] border border-[#1E293B] text-xs font-mono" data-testid="engine-status">
                 <span className="relative flex h-2 w-2">
                   
-                  <span className={`relative inline-flex rounded-full h-2 w-2 ${isReal ? 'bg-emerald-500' : 'bg-amber-500'}`}></span>
+                  <span className={`relative inline-flex rounded-full h-2 w-2 ${isReal && engine.status==='connected' ? 'bg-emerald-500' : 'bg-amber-500'}`}></span>
                 </span>
                 <span className={`${isReal ? 'text-emerald-400' : 'text-amber-400'} font-semibold`}>{data.header.engine}</span>
                 <span className="text-slate-600">|</span>
@@ -182,7 +183,7 @@ export default function App() {
         </aside>
       <main className="rcr-main flex-1 w-full px-4 sm:px-6 lg:px-8 py-6">
         <CommandCenter data={data} meta={{...REAL_META,engineStatus:engine.status,engineGeneratedAt:snap?.generatedAt}} onTab={setActiveTab} onSport={sport=>{setSelectedSport(sport);setActiveTab('slate');}} onInspect={setSelectedMatchup}/>
-        {activeTab === 'slate' && (
+        {activeTab === 'slate' && !outage && (
           <section className="rcr-overview" aria-label="Dataset overview">
             <div className="rcr-kpi"><span>QUOTED MATCHUPS</span><strong>{data.matchups.length}</strong><small>Market quotes in selected dataset</small></div>
             <div className="rcr-kpi"><span>MODEL-ONLY FORECASTS</span><strong>{data.modelOnly.length}</strong><small>No matched market price</small></div>
@@ -190,11 +191,12 @@ export default function App() {
             <div className="rcr-kpi"><span>DATA SOURCE</span><strong className={isReal ? 'text-emerald-400' : 'text-amber-400'}>{isReal ? 'REAL' : 'MOCK'}</strong><small>{isReal ? (snap ? 'Engine snapshot' : 'Stored snapshot') : 'Illustrative demo'}</small></div>
           </section>
         )}
-        {activeTab === 'slate' && <IntelligenceGraphics data={data} onInspect={setSelectedMatchup} />}
+        {activeTab === 'slate' && !outage && <IntelligenceGraphics data={data} onInspect={setSelectedMatchup} />}
         {activeTab === 'slate' && (
           <SlateTab data={data} selectedSport={selectedSport} setSelectedSport={setSelectedSport}
                     onInspect={setSelectedMatchup} onSend={handleSendToSimulator} />
         )}
+        {activeTab === 'slate' && outage && <section aria-label="Outage protection" className="my-4"><p className="text-amber-300 mb-3">Live forecasts withheld. Historical backup only — not current predictions.</p><ArchiveTab /></section>}
         {activeTab === 'calculator' && <CalculatorTab calc={calc} />}
         {activeTab === 'calibration' && <CalibrationTab data={data} />}
         {activeTab === 'research' && <ResearchTab data={data} />}
