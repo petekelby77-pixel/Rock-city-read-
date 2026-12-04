@@ -1,0 +1,1825 @@
+{
+  "generated_at_utc": "2026-12-03T23:00:25.247848+00:00",
+  "forecast_count": 452,
+  "settled_count": 0,
+  "pending_count": 452,
+  "accuracy_sample": 0,
+  "accuracy": null,
+  "brier_3way": null,
+  "log_loss": null,
+  "settled": [],
+  "pending": [
+    {
+      "key": "nfl:401873096",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nfl:401873106",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nfl:401873105",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nfl:401873104",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nfl:401873103",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nfl:401873102",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nfl:401873098",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nfl:401873100",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nfl:401873099",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nfl:401873097",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nfl:401873095",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nfl:401873107",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nfl:401873101",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nfl:401873108",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nba:401910086",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nba:401910087",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nba:401910089",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nba:401909450",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nba:401909451",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nba:401909452",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nba:401909453",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nba:401937100",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nba:401937101",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nba:401937099",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nba:401937102",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nba:401937097",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nba:401937096",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nba:401937098",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nba:401937104",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nba:401937105",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nba:401937103",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nba:401937106",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nhl:401892850",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nhl:401892854",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nhl:401892853",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nhl:401892852",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nhl:401892851",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nhl:401892849",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nhl:401892846",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nhl:401892847",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nhl:401892845",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nhl:401892844",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nhl:401892843",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nhl:401892848",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nhl:401892855",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nhl:401892856",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nhl:401892857",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nhl:401892858",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nhl:401892866",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nhl:401892869",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nhl:401892868",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nhl:401892870",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nhl:401892867",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nhl:401892865",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nhl:401892861",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nhl:401892863",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nhl:401892862",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nhl:401892860",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nhl:401892859",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nhl:401892864",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nhl:401892871",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nhl:401892872",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nhl:401892873",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nhl:401892874",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nhl:401892875",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nhl:401892876",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nhl:401892880",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nhl:401892879",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nhl:401892877",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nhl:401892878",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nhl:401892881",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nhl:401892882",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nhl:401892883",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nhl:401892884",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nhl:401892885",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nhl:401892886",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nhl:401892887",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nhl:401892888",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nhl:401892889",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nhl:401892890",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nhl:401892892",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nhl:401892891",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "nhl:401892893",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401920203",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401920850",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401920955",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401921143",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401922056",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401925752",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401925068",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401926155",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401928391",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401928626",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401919207",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401922225",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401919206",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401917376",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401917378",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401917379",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401911281",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401911526",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401913416",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401913417",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401911204",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401913419",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401913420",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401917374",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401917375",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401917377",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401913418",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401927393",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401927390",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401926079",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401925899",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401925832",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401924812",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401924797",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401924765",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401924706",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401921193",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401920925",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401920416",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401909569",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401909801",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401911314",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401911708",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401921099",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401917557",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401919763",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401920281",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401913532",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401920985",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401921011",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401921033",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401921067",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401921089",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401921160",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401929621",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401921724",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401920979",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401921760",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401921805",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401921109",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401920967",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401920851",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401920881",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401920861",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401921812",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401920820",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401920777",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401920763",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401920744",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401920738",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401920711",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401920384",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401919852",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401919831",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401919811",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401920908",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401921880",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401923308",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401922226",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401919739",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401929374",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401929290",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401929280",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401929279",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401929278",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401929193",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401929041",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401928362",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401927370",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401926865",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401926797",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401926759",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401926147",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401926138",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401925758",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401925712",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401925704",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401925069",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401925051",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401925015",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401924956",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401924914",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401924899",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401923403",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401922286",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401922255",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401922033",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401919213",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401913421",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401919211",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401911709",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401911536",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401911474",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401911397",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401911383",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401911350",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401911282",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401911265",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401911244",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401911043",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401911042",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401911041",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401911040",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401911039",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401909777",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401909765",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401909754",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401909745",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401909711",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401909700",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401909557",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401909547",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401909529",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401909508",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401909497",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401906809",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401919212",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401911820",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401911821",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401909538",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401911823",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401911822",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401919209",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401919208",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401919051",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401919210",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401919023",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401918981",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401918951",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401917970",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401917956",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401917922",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401917560",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401917559",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401919035",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401917385",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401917558",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401911944",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401912234",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401911824",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401913423",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401913424",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401913422",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401917380",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401917381",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401917382",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401917383",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401917384",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401913425",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401921822",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401921881",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401922050",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401922294",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401923396",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401924766",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401924846",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401924860",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401928860",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401925776",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401925823",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401925833",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401925868",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401926785",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401929037",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401929364",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401929382",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401921194",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401924878",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401921144",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401917907",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401920800",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401902284",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401906776",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401906855",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401909732",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401920812",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401911257",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401911315",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401911340",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401912217",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401909791",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401918059",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401918078",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401919009",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401920240",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401920282",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401920311",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401920417",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401920749",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401917561",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401921188",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401921882",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401920986",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401926220",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401925882",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401926204",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401926209",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401925052",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401920871",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401924994",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401920204",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401919832",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401918458",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401917562",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401912235",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401911384",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401911205",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401906810",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401906796",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401920821",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401925110",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401924739",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401924707",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401923318",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401921884",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401922234",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401922034",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401921885",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401925713",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401921883",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401922265",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401925815",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401926870",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401925924",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401926108",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401926836",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401921806",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401927359",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401927371",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401928815",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401929000",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401929042",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401929050",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401929369",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401929457",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401925918",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401921736",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401928813",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401921269",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401921289",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401906786",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401906871",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401909509",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401909539",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401909721",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401909733",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401909802",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401911283",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401911351",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401911475",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401917563",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401918974",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401906764",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401919052",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401919024",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401921090",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401921012",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401920980",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401920723",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401921135",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401920684",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401920431",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401920198",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401920079",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401919812",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401920688",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401925859",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401925090",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401924746",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401923326",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401921887",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401921886",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401921743",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401921688",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401925900",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401923265",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401921161",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401926790",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401926120",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401926148",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401926230",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401926736",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401927384",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401928470",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401928832",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401929006",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401929188",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401931656",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401932955",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401921034",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401925951",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401921013",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401911461",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401920872",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401937682",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401909519",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401909530",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401909548",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401909558",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401909712",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401909755",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401911044",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401911045",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401911047",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401911214",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401920956",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401911266",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401917564",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401917971",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401918982",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401918998",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401919010",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401920300",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401920312",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401920346",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401920351",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401920745",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401920767",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401911316",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cbb:401937694",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cfb:401869533",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cfb:401869535",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cfb:401869542",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cfb:401869546",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cfb:401874049",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cfb:401934105",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cfb:401934106",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cfb:401934104",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cfb:401934108",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cfb:401934107",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cfb:401934103",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cfb:401934109",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cfb:401869545",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cfb:401869536",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cfb:401869534",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cfb:401869532",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cfb:401858318",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cfb:401872642",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "cfb:401934110",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "soccer:401879215",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "soccer:401878747",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "soccer:401879210",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "soccer:401879211",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "soccer:401879213",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "soccer:401879214",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "soccer:401879216",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "soccer:401879209",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "soccer:401878748",
+      "reason": "awaiting matched verified final"
+    },
+    {
+      "key": "soccer:401879212",
+      "reason": "awaiting matched verified final"
+    }
+  ],
+  "observed_at": "2026-12-04T00:57:54.879Z",
+  "source_errors": [],
+  "requests": 6,
+  "observations": []
+}
