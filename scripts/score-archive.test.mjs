@@ -1,0 +1,18 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {scoreArchive} from './score-archive.mjs';
+import {extractFinals,collect} from './settle-archive.mjs';
+const now=Date.parse('2026-12-05T00:00:00Z');
+const f={sport:'nfl',event_id:'1',home_team:'14',away_team:'12',start_utc:'2026-12-04T01:15:00Z',date:'2026-12-03',pregame_verified:true,p_home:.6,p_away:.3,p_draw:.1};
+const s={generated_at_utc:'2026-12-03T23:00:00Z',forecasts:[f]};
+const o={sport:'nfl',event_id:'1',home_team:'14',away_team:'12',home_score:24,away_score:20,source:'espn',source_ref:'https://site.api.espn.com/test',observed_at:'2026-12-04T05:00:00Z',final_verified:true};
+test('known Brier and log loss',()=>{const r=scoreArchive(s,[o],now);assert.equal(r.settled_count,1);assert.equal(r.accuracy,1);assert.ok(Math.abs(r.brier_3way-.26)<1e-12);assert.ok(Math.abs(r.log_loss+Math.log(.6))<1e-12)});
+test('away win and draw',()=>{assert.equal(scoreArchive(s,[{...o,away_score:25}],now).accuracy,0);assert.equal(scoreArchive(s,[{...o,away_score:24}],now).settled[0].actual,'draw')});
+test('no final gives null metrics',()=>{const r=scoreArchive(s,[],now);assert.equal(r.pending_count,1);assert.equal(r.accuracy,null);assert.equal(r.brier_3way,null);assert.equal(r.log_loss,null)});
+test('reject unverified, mismatched, early or future results',()=>{for(const change of [{final_verified:false},{home_team:'99'},{observed_at:s.generated_at_utc},{observed_at:'2026-12-06T00:00:00Z'},{source:'unknown'}])assert.equal(scoreArchive(s,[{...o,...change}],now).settled_count,0)});
+test('duplicate finals count once and conflicting finals are excluded',()=>{assert.equal(scoreArchive(s,[o,o],now).settled_count,1);assert.equal(scoreArchive(s,[o,{...o,home_score:25}],now).settled_count,0)});
+test('duplicate or invalid forecasts fail closed',()=>{for(const forecasts of [[f,f],[{...f,p_home:2}],[{...f,start_utc:s.generated_at_utc}]])assert.throws(()=>scoreArchive({...s,forecasts},[o],now))});
+test('tied model ranking excluded from accuracy only',()=>{const r=scoreArchive({...s,forecasts:[{...f,p_home:.5,p_away:.5,p_draw:0}]},[o],now);assert.equal(r.accuracy_sample,0);assert.equal(r.settled_count,1);assert.equal(r.accuracy,null)});
+const event={id:'1',competitions:[{status:{type:{completed:true,state:'post',name:'STATUS_FINAL'}},competitors:[{homeAway:'home',team:{id:'14'},score:'24'},{homeAway:'away',team:{id:'12'},score:'20'}]}]};
+test('ESPN parser accepts final only',()=>{assert.equal(extractFinals({events:[event]},'nfl',o.source_ref,o.observed_at).length,1);const e=structuredClone(event);e.competitions[0].status.type.name='STATUS_CANCELED';assert.equal(extractFinals({events:[e]},'nfl',o.source_ref,o.observed_at).length,0)});
+test('collector bounds requests and records source failure',async()=>{const r=await collect(s,now,async()=>({ok:false,status:503}));assert.equal(r.requested,2);assert.equal(r.errors.length,2);assert.equal(r.outcomes.length,0)});
