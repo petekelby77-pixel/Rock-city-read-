@@ -16,32 +16,43 @@ permissions:
 jobs:
   settlement:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: node --test scripts/score-archive.test.mjs
-      - name: Retrieve original archive
+      - name: Discover immutable forecast archives
         run: |
-          curl -fsS --max-time 30 'https://raw.githubusercontent.com/petekelby77-pixel/Rock-city-read-/ab63e15937dc31dad9f81048850bd187299d9a22/backups/qiso/2026-12-03T230025.247848Z.json' -o snapshot.json
-          node -e 'require("node:assert/strict").equal(require("./snapshot.json").forecasts.length,452)'
-      - run: node scripts/settle-archive.mjs snapshot.json settlement-report.json
+          git fetch origin backup/qiso-snapshots
+          git worktree add --detach /tmp/qiso-evidence origin/backup/qiso-snapshots
+          mkdir -p reports/cohorts
+          shopt -s nullglob
+          archives=(/tmp/qiso-evidence/backups/qiso/*.json)
+          test "${#archives[@]}" -gt 0
+          printf 'Discovered %s archives\n' "${#archives[@]}"
+          for archive in "${archives[@]}"; do
+            name=$(basename "$archive" .json)
+            [[ "$name" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{6}(\.[0-9]+)?Z$ ]] || exit 1
+            node scripts/settle-archive.mjs "$archive" "reports/cohorts/$name.json"
+          done
+          node -e 'const fs=require("node:fs");const names=fs.readdirSync("reports/cohorts").sort();const cohorts=names.map(name=>{const r=JSON.parse(fs.readFileSync("reports/cohorts/"+name));return {archive:name,generated_at_utc:r.generated_at_utc,forecast_count:r.forecast_count,settled_count:r.settled_count,pending_count:r.pending_count,source_errors:r.source_errors.length}});if(new Set(cohorts.map(c=>Date.parse(c.generated_at_utc))).size!==cohorts.length)throw Error("Duplicate generation timestamp");fs.writeFileSync("reports/index.json",JSON.stringify({observed_at:new Date().toISOString(),archive_count:cohorts.length,cohorts},null,2))'
       - uses: actions/upload-artifact@v4
         with:
           name: qiso-settlement-evidence
-          path: settlement-report.json
+          path: reports/
       - name: Publish timestamped public settlement evidence
         run: |
           git config user.name 'qiso-settlement[bot]'
           git config user.email 'qiso-settlement[bot]@users.noreply.github.com'
-          git fetch origin backup/qiso-snapshots
-          git worktree add --detach /tmp/qiso-evidence origin/backup/qiso-snapshots
-          mkdir -p /tmp/qiso-evidence/settlements
-          cp settlement-report.json /tmp/qiso-evidence/settlements/run-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.json
+          mkdir -p /tmp/qiso-evidence/settlements/cohorts /tmp/qiso-evidence/settlements/runs
+          cp reports/cohorts/*.json /tmp/qiso-evidence/settlements/cohorts/
+          cp reports/index.json /tmp/qiso-evidence/settlements/index.json
+          cp -r reports /tmp/qiso-evidence/settlements/runs/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}
+          # Preserve the legacy dashboard contract until its separate repair.
+          cp reports/cohorts/2026-12-03T230025.247848Z.json /tmp/qiso-evidence/settlements/latest.json
           cd /tmp/qiso-evidence
-          cp settlements/run-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.json settlements/latest.json
           git add settlements
-          git commit -m "Archive settlement evidence run ${GITHUB_RUN_ID}"
+          git commit -m "Archive multi-cohort settlement evidence run ${GITHUB_RUN_ID}"
           git push origin HEAD:backup/qiso-snapshots
