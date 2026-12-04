@@ -7,8 +7,11 @@ on:
       - 'scripts/settle-archive.mjs'
       - '.github/workflows/qiso-settlement.yml'
   workflow_dispatch:
+concurrency:
+  group: qiso-settlement-publication
+  cancel-in-progress: false
 permissions:
-  contents: read
+  contents: write
 jobs:
   settlement:
     runs-on: ubuntu-24.04
@@ -28,3 +31,16 @@ jobs:
         with:
           name: qiso-settlement-evidence
           path: settlement-report.json
+      - name: Publish timestamped public settlement evidence
+        run: |
+          git config user.name 'qiso-settlement[bot]'
+          git config user.email 'qiso-settlement[bot]@users.noreply.github.com'
+          git fetch origin backup/qiso-snapshots
+          git worktree add --detach /tmp/qiso-evidence origin/backup/qiso-snapshots
+          mkdir -p /tmp/qiso-evidence/settlements
+          cp settlement-report.json /tmp/qiso-evidence/settlements/run-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.json
+          cd /tmp/qiso-evidence
+          cp settlements/run-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.json settlements/latest.json
+          git add settlements
+          git commit -m "Archive settlement evidence run ${GITHUB_RUN_ID}"
+          git push origin HEAD:backup/qiso-snapshots
