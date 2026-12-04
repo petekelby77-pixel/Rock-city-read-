@@ -1,0 +1,61 @@
+name: QISO bounded performance
+on:
+  push:
+    branches: [repair/validation-gate-2026-12-03]
+    paths: ['.github/workflows/qiso-bounded-performance.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: qiso-bounded-performance
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Bounded HTTP performance and post-load recovery
+        run: |
+          python3 - <<'PY'
+          import concurrent.futures, json, time, urllib.request, statistics
+          from datetime import datetime, timezone
+          base = 'https://rock-city-read-model-only.onrender.com'
+          def probe(path, timeout=15):
+              start=time.monotonic()
+              try:
+                  req=urllib.request.Request(base+path, headers={'Origin':'https://rock-city-read-gold-preview.onrender.com','User-Agent':'RockCityRead-bounded-verification/1.0'})
+                  with urllib.request.urlopen(req, timeout=timeout) as response:
+                      data=json.loads(response.read(4*1024*1024))
+                      assert response.status == 200
+                      assert response.headers.get('Access-Control-Allow-Origin') == 'https://rock-city-read-gold-preview.onrender.com'
+                      if path == '/health':
+                          assert data.get('fresh') is True
+                      else:
+                          stamp=datetime.fromisoformat(data['generated_at_utc'].replace('Z','+00:00'))
+                          assert 0 <= (datetime.now(timezone.utc)-stamp).total_seconds() <= 86400
+                          rows=data['forecasts']
+                          assert rows and isinstance(rows,list)
+                          assert len({(f['sport'],f['event_id']) for f in rows}) == len(rows)
+                          for f in rows:
+                              assert f['pregame_verified']
+                              assert datetime.fromisoformat(f['start_utc'].replace('Z','+00:00')) > datetime.now(timezone.utc)
+                              probs=[f[k] for k in ('p_home','p_draw','p_away')]
+                              assert all(isinstance(v,(float,int)) and 0<=v<=1 for v in probs) and abs(sum(probs)-1)<=0.001
+                  return {'path':path,'ok':True,'seconds':round(time.monotonic()-start,3)}
+              except Exception as e:
+                  return {'path':path,'ok':False,'seconds':round(time.monotonic()-start,3),'error':str(e)}
+          warm=probe('/health',90)
+          print('Initial health:',json.dumps(warm),flush=True)
+          assert warm['ok'], 'Initial health failed; no load sent'
+          results=[]
+          for n in (1,2,4):
+              with concurrent.futures.ThreadPoolExecutor(max_workers=n) as pool:
+                  stage=list(pool.map(probe,['/api/forecasts']*n))
+              print('Concurrency',n,json.dumps(stage),flush=True)
+              results.extend(stage)
+              assert all(x['ok'] and x['seconds']<=10 for x in stage),'Stop on failed or slow response'
+          recovery=probe('/health')
+          print('Post-load health:',json.dumps(recovery),flush=True)
+          assert recovery['ok'] and recovery['seconds']<=10
+          print(json.dumps({'requests':len(results)+2,'api_success':sum(x['ok'] for x in results),'max_concurrency':4,'median_api_seconds':statistics.median(x['seconds'] for x in results),'max_api_seconds':max(x['seconds'] for x in results),'post_load_health':True}),flush=True)
+          PY
