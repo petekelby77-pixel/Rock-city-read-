@@ -5,6 +5,7 @@ on:
     paths:
       - 'scripts/score-archive*'
       - 'scripts/settle-archive.mjs'
+      - 'scripts/settlement-trigger.json'
       - '.github/workflows/qiso-settlement.yml'
   workflow_dispatch:
 concurrency:
