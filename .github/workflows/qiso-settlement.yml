@@ -1,0 +1,30 @@
+name: QISO settlement verification
+on:
+  push:
+    branches: [design/black-gold-dashboard]
+    paths:
+      - 'scripts/score-archive*'
+      - 'scripts/settle-archive.mjs'
+      - '.github/workflows/qiso-settlement.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  settlement:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test scripts/score-archive.test.mjs
+      - name: Retrieve original archive
+        run: |
+          curl -fsS --max-time 30 'https://raw.githubusercontent.com/petekelby77-pixel/Rock-city-read-/ab63e15937dc31dad9f81048850bd187299d9a22/backups/qiso/2026-12-03T230025.247848Z.json' -o snapshot.json
+          node -e 'require("node:assert/strict").equal(require("./snapshot.json").forecasts.length,452)'
+      - run: node scripts/settle-archive.mjs snapshot.json settlement-report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qiso-settlement-evidence
+          path: settlement-report.json
