@@ -39,6 +39,9 @@ for(const [name,engine,options] of [['Chromium',chromium,{viewport:{width:1440,h
  for(const label of ['QISO EV & Kelly Calculator','Model Calibration & Performance','Research','Parlay Card','QISO Architecture Pipeline','Live Slate & Edge Finder'])await openTab(label);
  const archived=Array.from({length:452},(_,i)=>({sport:sportNames[i%6].toLowerCase(),event_id:'archive-'+i, start_utc:'2026-12-06T20:00:00Z',pregame_verified:true,home_name:'Archive Home '+i,away_name:'Archive Away '+i,p_home:.6,p_away:.4,p_draw:0,home_score:24,away_score:20}));
  let failArchive=false;
+ const second='2026-12-04T000000Z.json';
+ await page.route('https://api.github.com/repos/petekelby77-pixel/Rock-city-read-/contents/backups/qiso?ref=backup%2Fqiso-snapshots',route=>route.fulfill({status:200,headers:{'access-control-allow-origin':'*'},json:[{type:'file',name:second},{type:'file',name:'invalid.json'}]}));
+ await page.route('https://raw.githubusercontent.com/petekelby77-pixel/Rock-city-read-/backup/qiso-snapshots/backups/qiso/'+second,route=>route.fulfill({status:200,headers:{'access-control-allow-origin':'*'},json:{generated_at_utc:'2026-12-04T00:00:00Z',forecasts:archived.slice(0,2)}}));
  await page.route('https://raw.githubusercontent.com/petekelby77-pixel/Rock-city-read-/backup/qiso-snapshots/backups/qiso/2026-12-03T230025.247848Z.json',route=>route.fulfill({status:failArchive?503:200,headers:{'access-control-allow-origin':'*'},json:{generated_at_utc:'2026-12-03T23:00:25.247848+00:00',forecasts:archived}}));
  await openTab('Historical Forecast Archive');
  const archive=page.getByRole('region',{name:'Historical forecast archive'});
@@ -54,6 +57,14 @@ for(const [name,engine,options] of [['Chromium',chromium,{viewport:{width:1440,h
  await archive.getByLabel('Search archived teams').fill('nonexistent');
  assert.equal(await archive.locator('article').count(),0);
  assert.ok(await archive.getByRole('button',{name:'Next',exact:true}).isDisabled());
+ await archive.getByLabel('Search archived teams').fill('');
+ await archive.getByLabel('Filter archived sports').selectOption('ALL');
+ await wait(archive.getByText('Backup index checked',{exact:true}));
+ await archive.getByLabel('Select historical snapshot').selectOption(second);
+ await wait(archive.getByText(/2 archived forecasts · Generated/));
+ assert.equal(await archive.locator('article').count(),2);
+ await archive.getByLabel('Select historical snapshot').selectOption('2026-12-03T230025.247848Z.json');
+ await wait(archive.getByText(/452 archived forecasts/));
  await openTab('Live Slate & Edge Finder');failArchive=true;await openTab('Historical Forecast Archive');
  await wait(archive.getByText('Historical archive unavailable',{exact:true}));
  await openTab('Live Slate & Edge Finder');
