@@ -24,7 +24,13 @@ export function useEngineSnapshot(enabled){
  fetch(endpoint,{signal:controller.signal,cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Engine HTTP '+r.status);return r.json()}).then(p=>normalizeSnapshot(p)).then(snapshot=>{if(!cancelled)setState({status:'connected',snapshot})}).catch(()=>{if(!cancelled)setState({status:'unavailable',snapshot:null})}).finally(()=>clearTimeout(timer));
  return()=>{cancelled=true;clearTimeout(timer);controller.abort()};
  },[enabled,revision]);
- useEffect(()=>{if(!enabled)return;const id=setInterval(()=>setRevision(v=>v+1),900000);return()=>clearInterval(id);},[enabled]);
+ useEffect(()=>{if(!enabled||state.status==='loading')return;
+ const retryDelay=state.status==='unavailable'?120000:900000;
+ const retry=()=>{if(document.visibilityState==='visible'&&navigator.onLine!==false){setClock(Date.now());setRevision(v=>v+1);}};
+ const id=setTimeout(retry,retryDelay);
+ window.addEventListener('online',retry);document.addEventListener('visibilitychange',retry);
+ return()=>{clearTimeout(id);window.removeEventListener('online',retry);document.removeEventListener('visibilitychange',retry);};
+ },[enabled,state.status,revision]);
  const stale=state.snapshot&&clock-Date.parse(state.snapshot.generatedAt)>86400000;
  return {...state,...(stale?{status:'unavailable',snapshot:null}:state.snapshot?{snapshot:{...state.snapshot,rows:state.snapshot.rows.filter(f=>Date.parse(f.startUtc)>clock)}}:{}),refresh:()=>{setClock(Date.now());setRevision(v=>v+1);}};
 }
