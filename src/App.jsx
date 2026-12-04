@@ -63,6 +63,18 @@ export default function App() {
     setSelectedMatchup(null);
   };
 
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    url.searchParams.set('tab', activeTab);
+    window.history.replaceState(null, '', url);
+  }, [activeTab]);
+
+  const navigateTab = (tab) => {
+    setActiveTab(tab);
+    setSelectedMatchup(null);
+    requestAnimationFrame(() => document.getElementById('rcr-active-content')?.scrollIntoView({block:'start',behavior:'auto'}));
+  };
+
   const closeModal = useCallback(() => setSelectedMatchup(null), []);
 
   // Slate -> calculator
@@ -166,7 +178,7 @@ export default function App() {
               return (
                 <button
                   key={tab.id}
-                  onClick={() => setActiveTab(tab.id)}
+                  onClick={() => navigateTab(tab.id)}
                   aria-current={isActive ? 'page' : undefined}
                   className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-all cursor-pointer ${
                     isActive
@@ -183,7 +195,8 @@ export default function App() {
           <div className="rcr-sidebar-brand" aria-hidden="true"><CrownMark id="sidebar-crown"/></div>
         </aside>
       <main className="rcr-main flex-1 w-full px-4 sm:px-6 lg:px-8 py-6">
-        <CommandCenter data={data} meta={{...REAL_META,engineStatus:engine.status,engineGeneratedAt:snap?.generatedAt}} onTab={setActiveTab} onSport={sport=>{setSelectedSport(sport);setActiveTab('slate');}} onInspect={setSelectedMatchup}/>
+        <div id="rcr-active-content" className="rcr-active-heading"><h2>{TABS.find(t=>t.id===activeTab)?.label}</h2><p>Interactive workspace · tap a section or game to explore</p></div>
+        {activeTab === 'slate' && <CommandCenter data={data} meta={{...REAL_META,engineStatus:engine.status,engineGeneratedAt:snap?.generatedAt}} onTab={setActiveTab} onSport={sport=>{setSelectedSport(sport);setActiveTab('slate');}} onInspect={setSelectedMatchup}/>}
         {activeTab === 'slate' && !outage && (
           <section className="rcr-overview" aria-label="Dataset overview">
             <div className="rcr-kpi"><span>QUOTED MATCHUPS</span><strong>{data.matchups.length}</strong><small>Market quotes in selected dataset</small></div>
