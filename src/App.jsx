@@ -10,6 +10,7 @@ import ArchitectureTab from './components/ArchitectureTab.jsx';
 import ParlayTab from './components/ParlayTab.jsx';
 import ResearchTab from './components/ResearchTab.jsx';
 import ArchiveTab from './components/ArchiveTab.jsx';
+import SettlementPanel from './components/SettlementPanel.jsx';
 import MatchupModal from './components/MatchupModal.jsx';
 import { DATASETS, DEFAULT_SOURCE, REAL_AVAILABLE, REAL_META } from './data/datasets.js';
 import { americanToDecimal, decimalToAmerican } from './lib/odds.js';
@@ -198,7 +199,7 @@ export default function App() {
         )}
         {activeTab === 'slate' && outage && <section aria-label="Outage protection" className="my-4"><p className="text-amber-300 mb-3">Live forecasts withheld. Historical backup only — not current predictions.</p><ArchiveTab /></section>}
         {activeTab === 'calculator' && <CalculatorTab calc={calc} />}
-        {activeTab === 'calibration' && <CalibrationTab data={data} />}
+        {activeTab === 'calibration' && <>{isReal && <SettlementPanel />}<CalibrationTab data={data} /></>}
         {activeTab === 'research' && <ResearchTab data={data} />}
         {activeTab === 'archive' && <ArchiveTab />}
         {activeTab === 'parlay' && <ParlayTab data={data} />}
