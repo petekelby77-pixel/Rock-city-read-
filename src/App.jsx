@@ -166,6 +166,16 @@ export default function App() {
       </div>
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <section aria-label="External scores source" className="mb-4 rounded-lg border border-[#1E293B] bg-[#121826] p-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="font-semibold text-white">SharpDataOS — College Basketball Scores</h2>
+              <p className="text-xs text-slate-400 mt-1">External website • automated data feed not verified</p>
+            </div>
+            <a href="https://www.sharpdataos.com/cbb/scores" target="_blank" rel="noopener noreferrer" className="inline-flex items-center rounded-lg border border-cyan-500/40 px-4 py-3 text-sm font-medium text-cyan-300">Open SharpDataOS Scores</a>
+          </div>
+          <a href="https://www.sharpdataos.com/cbb/scores?date=2026-12-03&amp;season=2026" target="_blank" rel="noopener noreferrer" className="inline-block mt-2 text-xs text-slate-300 underline">December 3, 2026 scorecard</a>
+        </section>
         {activeTab === 'slate' && (
           <SlateTab data={data} selectedSport={selectedSport} setSelectedSport={setSelectedSport}
                     onInspect={setSelectedMatchup} onSend={handleSendToSimulator} />
