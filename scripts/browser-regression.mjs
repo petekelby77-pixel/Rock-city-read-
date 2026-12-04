@@ -70,8 +70,16 @@ for(const [name,engine,options] of [['Chromium',chromium,{viewport:{width:1440,h
  await openTab('Live Slate & Edge Finder');
  await page.getByRole('textbox',{name:'QISO command'}).fill('open simulator');await page.getByRole('button',{name:'Open',exact:true}).click();assert.equal(await nav.getByRole('button',{name:'QISO EV & Kelly Calculator'}).getAttribute('aria-current'),'page');
  await openTab('Live Slate & Edge Finder');
+ failArchive=false;
  failFeed=true;await page.getByRole('button',{name:'Refresh forecast connection'}).click();await wait(page.getByText('Engine unavailable or stale · archived fallback',{exact:true}));
- failFeed=false;await page.getByRole('button',{name:'Refresh forecast connection'}).click();await wait(page.getByText('Engine connected · 30 upcoming forecasts',{exact:true}));assert.ok(requests>=4);
+ const outage=page.getByRole('region',{name:'Outage protection'});
+ await wait(outage.getByText(/452 archived forecasts/));
+ assert.equal(await cards.count(),0,'live slate withheld');
+ await wait(outage.getByText('Live forecasts withheld. Historical backup only — not current predictions.'));
+ failFeed=false;await page.evaluate(()=>window.dispatchEvent(new Event('online')));
+ await wait(page.getByText('Engine connected · 30 upcoming forecasts',{exact:true}));
+ assert.equal(await outage.count(),0,'archive fallback removed after automatic recovery');
+ assert.ok(requests>=4);
  await page.getByRole('group',{name:'Data source'}).getByRole('button',{name:'mock',exact:true}).click();await wait(page.getByTestId('source-banner').getByText('MOCK DATA',{exact:true}));
  const chart=page.locator('.rcr-chart [role=button]').first();await wait(chart);await chart.click();await wait(page.getByRole('dialog'));await page.getByRole('dialog').getByRole('button',{name:'Close',exact:true}).first().click();assert.equal(await page.getByRole('dialog').count(),0);assert.equal(await page.evaluate(()=>document.body.style.overflow),'');
  console.log(name+': browser checks passed (synthetic feed, not live forecast validation)');
