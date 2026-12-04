@@ -10,7 +10,8 @@
     "preview": "vite preview --port 8010 --host 0.0.0.0",
     "smoke": "node scripts/smoke.mjs",
     "test:py": "python3 -m unittest discover -s scripts",
-    "research": "node scripts/refresh-research.mjs"
+    "research": "node scripts/refresh-research.mjs",
+    "pretest": "node --test scripts/score-archive.test.mjs"
   },
   "type": "module",
   "private": true,
