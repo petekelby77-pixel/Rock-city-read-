@@ -1,0 +1,14 @@
+{
+  "observed_at": "2026-12-04T01:12:44.711Z",
+  "archive_count": 1,
+  "cohorts": [
+    {
+      "archive": "2026-12-03T230025.247848Z.json",
+      "generated_at_utc": "2026-12-03T23:00:25.247848+00:00",
+      "forecast_count": 452,
+      "settled_count": 0,
+      "pending_count": 452,
+      "source_errors": 0
+    }
+  ]
+}
