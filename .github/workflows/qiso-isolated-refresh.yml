@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        sport: [nfl, nba, nhl, cbb, cfb, soccer]
+        sport: [nfl, nba, nhl, cbb, soccer]
     defaults:
       run:
         working-directory: qiso-engine
@@ -29,7 +29,7 @@ jobs:
         run: |
           day=$(TZ=America/Los_Angeles date +%F)
           history=120
-          if [ "$SPORT" = soccer ] || [ "$SPORT" = cfb ]; then history=430; fi
+          if [ "$SPORT" = soccer ]; then history=430; fi
           python refresh_qiso.py --sport "$SPORT" --as-of "$day" --history-days "$history" --days 7 --output "$RUNNER_TEMP/history"
           python run_model_only.py --history "$RUNNER_TEMP/history" --output "$RUNNER_TEMP/report"
       - name: Validate isolated report
