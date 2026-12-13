@@ -21,7 +21,27 @@ export function useEngineSnapshot(enabled){
  useEffect(()=>{if(!enabled)return;const id=setInterval(()=>setClock(Date.now()),60000);return()=>clearInterval(id);},[enabled]);
  useEffect(()=>{if(!enabled)return;let cancelled=false,controller=new AbortController();setState({status:'loading',snapshot:null});
  const timer=setTimeout(()=>controller.abort(),90000);
- fetch(endpoint,{signal:controller.signal,cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Engine HTTP '+r.status);return r.json()}).then(p=>normalizeSnapshot(p)).then(snapshot=>{if(!cancelled)setState({status:'connected',snapshot})}).catch(()=>{if(!cancelled)setState({status:'unavailable',snapshot:null})}).finally(()=>clearTimeout(timer));
+ (async()=>{
+  const endpoints=['https://raw.githubusercontent.com/petekelby77-pixel/Rock-city-read-/main/qiso-public/latest.json',endpoint];
+  for(const url of endpoints){
+   if(controller.signal.aborted)throw Error('Cancelled');
+   const attempt=new AbortController();
+   const abort=()=>attempt.abort();
+   controller.signal.addEventListener('abort',abort,{once:true});
+   const deadline=setTimeout(abort,url===endpoint?75000:10000);
+   try{
+    const r=await fetch(url,{signal:attempt.signal,cache:'no-store'});
+    if(!r.ok)throw Error('Feed HTTP '+r.status);
+    const p=await r.json();
+    if(url!==endpoint&&(p.research_only!==true||!p.sports))throw Error('Unvalidated publication');
+    const snap=normalizeSnapshot(p);
+    if(!snap.rows.length)throw Error('No upcoming predictions');
+    return {...snap,source:url===endpoint?'Render engine':'GitHub validated daily feed'};
+   }catch(e){if(controller.signal.aborted)throw e;}
+   finally{clearTimeout(deadline);controller.signal.removeEventListener('abort',abort);}
+  }
+  throw Error('All forecast sources unavailable');
+ })().then(snapshot=>{if(!cancelled)setState({status:'connected',snapshot})}).catch(()=>{if(!cancelled)setState({status:'unavailable',snapshot:null})}).finally(()=>clearTimeout(timer));
  return()=>{cancelled=true;clearTimeout(timer);controller.abort()};
  },[enabled,revision]);
  useEffect(()=>{if(!enabled||state.status==='loading')return;
