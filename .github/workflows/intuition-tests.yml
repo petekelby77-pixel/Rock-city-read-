@@ -1,0 +1,20 @@
+name: QISO intuition tests
+on:
+  push:
+    branches: [experiment/intuition-mir-2026-12-13]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run twelve intuition tests
+        working-directory: qiso-engine
+        run: python -m unittest -v test_mir_compare test_intuition_hybrid
