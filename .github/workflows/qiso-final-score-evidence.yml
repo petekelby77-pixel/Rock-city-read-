@@ -2,7 +2,7 @@ name: QISO final score evidence
 on:
   push:
     branches: [repair/validation-gate-2026-12-03]
-    paths: ['scripts/retrieve-final-scores.mjs', '.github/workflows/qiso-final-score-evidence.yml']
+    paths: ['scripts/retrieve-final-scores.mjs', 'scripts/settle-forecasts.mjs', '.github/workflows/qiso-final-score-evidence.yml']
   workflow_dispatch:
   schedule:
     - cron: '47 */6 * * *'
@@ -23,16 +23,19 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/retrieve-final-scores.mjs
+      - run: node scripts/settle-forecasts.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: final-score-evidence
-          path: qiso-inputs/final-score-evidence/*.json
+          path: |
+            qiso-inputs/final-score-evidence/*.json
+            qiso-inputs/settlement-evidence/*.json
           retention-days: 90
       - name: Preserve score evidence
         run: |
           git config user.name "qiso-results[bot]"
           git config user.email "qiso-results[bot]@users.noreply.github.com"
-          git add -- qiso-inputs/final-score-evidence/
+          git add -- qiso-inputs/final-score-evidence/ qiso-inputs/settlement-evidence/
           git diff --cached --name-status | awk '$1 != "A" {bad=1} END {exit bad}'
           git commit -m "Archive final-score verification evidence"
           git push origin HEAD:repair/validation-gate-2026-12-03
