@@ -32,7 +32,7 @@ jobs:
           day=$(TZ=America/Los_Angeles date +%F)
           for sport in nfl nba nhl cbb cfb soccer; do
             history=120
-            if [ "$sport" = soccer ]; then history=430; fi
+            if [ "$sport" = soccer ] || [ "$sport" = cfb ]; then history=430; fi
             python refresh_qiso.py --sport "$sport" --as-of "$day" --history-days "$history" --days 7 --output "$RUNNER_TEMP/qiso-history"
           done
           python run_model_only.py --history "$RUNNER_TEMP/qiso-history" --output "$RUNNER_TEMP/qiso-report"
