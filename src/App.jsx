@@ -1,6 +1,7 @@
 import React, { useState, useCallback, useEffect } from 'react';
 import { TrendingUp, Calculator, Target, Cpu, Ticket, FlaskConical } from 'lucide-react';
 import IntelligenceGraphics, { CrownMark } from './components/IntelligenceGraphics.jsx';
+import IntuitionPanel from './components/IntuitionPanel.jsx';
 import CommandCenter from './components/CommandCenter.jsx';
 import { useEngineSnapshot } from './data/engineSnapshot.js';
 import SlateTab from './components/SlateTab.jsx';
@@ -17,6 +18,7 @@ import { americanToDecimal, decimalToAmerican } from './lib/odds.js';
 
 const TABS = [
   { id: 'slate', label: 'Live Slate & Edge Finder', icon: TrendingUp },
+  { id: 'intuition', label: 'Rock City Intuition', icon: Target },
   { id: 'calculator', label: 'QISO EV & Kelly Calculator', icon: Calculator },
   { id: 'calibration', label: 'Model Calibration & Performance', icon: Target },
   { id: 'research', label: 'Research', icon: FlaskConical },
@@ -211,6 +213,7 @@ export default function App() {
                     onInspect={setSelectedMatchup} onSend={handleSendToSimulator} />
         )}
         {activeTab === 'slate' && outage && <section aria-label="Outage protection" className="my-4"><p className="text-amber-300 mb-3">Live forecasts withheld. Historical backup only — not current predictions.</p><ArchiveTab /></section>}
+        {activeTab === 'intuition' && <IntuitionPanel snapshot={snap}/>}
         {activeTab === 'calculator' && <CalculatorTab calc={calc} />}
         {activeTab === 'calibration' && <>{isReal && <SettlementPanel />}<CalibrationTab data={data} /></>}
         {activeTab === 'research' && <ResearchTab data={data} />}
