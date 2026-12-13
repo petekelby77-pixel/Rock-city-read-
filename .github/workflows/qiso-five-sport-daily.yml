@@ -1,10 +1,16 @@
-name: QISO isolated refresh
+name: QISO five-sport daily refresh and publish
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/qiso-five-sport-daily.yml']
   schedule:
     - cron: '23 13 * * *'
 permissions:
   contents: read
+concurrency:
+  group: qiso-five-sport-publication
+  cancel-in-progress: false
 jobs:
   refresh:
     runs-on: ubuntu-latest
@@ -69,3 +75,71 @@ jobs:
           name: qiso-isolated-${{ matrix.sport }}
           path: ${{ runner.temp }}/report/*.json
           retention-days: 7
+  publish:
+    needs: refresh
+    if: ${{ always() && !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: qiso-isolated-*
+          path: reports
+      - name: Assemble validated public research feed
+        run: |
+          python3 - <<'PY'
+          import json, math, os
+          from datetime import datetime, timezone
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+          now=datetime.now(timezone.utc)
+          day=str(now.astimezone(ZoneInfo('America/Los_Angeles')).date())
+          sports=['nfl','nba','nhl','cbb','soccer']
+          out={'as_of':day,'generated_at_utc':now.isoformat(),'research_only':True,'sports':{},'forecasts':[],'markets':[]}
+          seen=set()
+          for sport in sports:
+              files=list((Path('reports')/('qiso-isolated-'+sport)).glob('*.json'))
+              if not files:
+                  out['sports'][sport]={'status':'unavailable','reason':'No validated report from this run'}
+                  continue
+              assert len(files)==1
+              r=json.loads(files[0].read_text())
+              stamp=datetime.fromisoformat(r['generated_at_utc'])
+              assert r['as_of']==day and 0 <= (now-stamp).total_seconds() <= 3600
+              assert r['sports'][sport]['status']=='validated' and not r['markets']
+              rows=[]
+              for row in r['forecasts']:
+                  assert row['sport']==sport and row['pregame_verified'] is True
+                  start=datetime.fromisoformat(row['start_utc'].replace('Z','+00:00'))
+                  if start<=now: continue
+                  key=(sport,row['event_id'])
+                  assert key not in seen
+                  seen.add(key)
+                  p=[row[k] for k in ('p_home','p_away','p_draw')]
+                  assert all(math.isfinite(v) and 0<=v<=1 for v in p) and abs(sum(p)-1)<1e-8
+                  fields=('sport','event_id','start_utc','date','home_name','away_name','home_team','away_team','home_score','away_score','p_home','p_away','p_draw','pregame_verified')
+                  rows.append({k:row[k] for k in fields if k in row})
+              out['forecasts'].extend(rows)
+              out['sports'][sport]={'status':'validated','generated_at_utc':stamp.isoformat(),'forecast_count':len(rows)}
+          out['sports']['cfb']={'status':'deferred'}
+          assert out['forecasts'], 'No current forecasts; preserve existing feed'
+          target=Path('qiso-public/latest.json')
+          if target.exists():
+              old=json.loads(target.read_text())
+              assert datetime.fromisoformat(old['generated_at_utc']) < now
+          target.parent.mkdir(exist_ok=True)
+          target.write_text(json.dumps(out,indent=2,allow_nan=False)+'\n')
+          print('Validated feed:',len(out['forecasts']),'upcoming forecasts')
+          PY
+      - name: Publish only the validated feed
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add qiso-public/latest.json
+          git commit -m 'Publish validated five-sport research feed'
+          git push origin HEAD:main
