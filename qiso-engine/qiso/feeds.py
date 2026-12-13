@@ -1,5 +1,6 @@
 """Public scoreboards and reproducible local history inputs."""
 import json
+import logging
 from datetime import timedelta
 from time import sleep
 from urllib.error import HTTPError, URLError
@@ -38,7 +39,17 @@ def get_json(url):
 def scoreboard(payload, sport):
     games = []
     for event in payload['events']:
-        competition, = event['competitions']
+        competitions = event.get('competitions')
+        if not isinstance(competitions, list) or len(competitions) != 1:
+            # Only explicitly non-playable events may be excluded. Unknown or
+            # playable records remain a hard error, with actionable diagnostics.
+            state = (event.get('status') or {}).get('type') or {}
+            name = state.get('name')
+            if name in {'STATUS_CANCELED', 'STATUS_CANCELLED', 'STATUS_POSTPONED'}:
+                logging.warning('Excluded non-playable %s event %s: %s', sport, event.get('id'), name)
+                continue
+            raise ValueError(f'{sport} event {event.get("id")} has missing/invalid competitions; status={name!r}')
+        competition = competitions[0]
         status = competition.get('status', event.get('status', {}))['type']
         is_final = status.get('name') in {'STATUS_FINAL', 'STATUS_FULL_TIME', 'STATUS_FINAL_OT',
                                          'STATUS_FINAL_SO', 'STATUS_FINAL_AET'}
@@ -71,7 +82,18 @@ def fetch_scoreboards(sport, start, end):
         payload = get_json(f'{url}?{urlencode(query)}')
         if len(payload['events']) >= query['limit']:
             raise ValueError(f'{sport} scoreboard reached its event limit on {day}')
-        records.append(scoreboard(payload, sport))
+        for attempt in range(3):
+            try:
+                records.append(scoreboard(payload, sport))
+                break
+            except (KeyError, ValueError, TypeError) as exc:
+                if attempt == 2:
+                    raise ValueError(f'{sport} scoreboard {day} failed validation: {exc}') from exc
+                logging.warning('Retrying malformed %s scoreboard %s: %s', sport, day, exc)
+                sleep(2 ** attempt)
+                payload = get_json(f'{url}?{urlencode(query)}')
+                if len(payload['events']) >= query['limit']:
+                    raise ValueError(f'{sport} scoreboard reached its event limit on {day}')
     data = pd.concat(records, ignore_index=True).drop_duplicates('event_id', keep='last')
     data['source'] = 'espn'
     return data
