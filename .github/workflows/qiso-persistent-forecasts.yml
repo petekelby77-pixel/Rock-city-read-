@@ -1,0 +1,66 @@
+name: QISO persistent forecast publishing
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: qiso-persistent-forecasts
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/checkout@v4
+        with:
+          ref: repair/validation-gate-2026-12-03
+          path: model-source
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'pandas>=2.2,<3' 'numpy<3' 'scikit-learn<2' requests
+      - uses: actions/cache@v4
+        with:
+          path: model-source/qiso-engine/data/espn_cache
+          key: qiso-espn-${{ runner.os }}-${{ github.run_id }}
+          restore-keys: qiso-espn-${{ runner.os }}-
+      - name: Refresh and run unchanged QISO engine
+        working-directory: model-source/qiso-engine
+        run: |
+          set -euo pipefail
+          day=$(TZ=America/Los_Angeles date +%F)
+          mkdir -p data/espn_cache
+          for sport in nfl nba nhl cbb cfb soccer; do
+            history=120
+            if [ "$sport" = soccer ]; then history=430; fi
+            python refresh_qiso.py --sport "$sport" --as-of "$day" --history-days "$history" --days 7 --output data/espn_cache
+          done
+          python run_model_only.py --history data/espn_cache --output /tmp/qiso-report
+      - name: Validate and publish snapshot
+        run: |
+          python - <<'PY'
+          import json, pathlib, datetime
+          report = json.loads(next(pathlib.Path('/tmp/qiso-report').glob('*.json')).read_text())
+          expected = {'nfl','nba','nhl','cbb','cfb','soccer'}
+          assert set(report['sports']) == expected
+          assert all(x['status']=='validated' for x in report['sports'].values())
+          assert report['forecasts']
+          generated = datetime.datetime.fromisoformat(report['generated_at_utc'])
+          assert 0 <= (datetime.datetime.now(datetime.timezone.utc)-generated).total_seconds() < 3600
+          assert all(f['pregame_verified'] and abs(sum(f[k] for k in ('p_home','p_away','p_draw'))-1)<1e-8 for f in report['forecasts'])
+          out = pathlib.Path('public/qiso')
+          out.mkdir(parents=True, exist_ok=True)
+          (out/'latest.json').write_text(json.dumps(report,allow_nan=False)+'\n')
+          PY
+          git config user.name 'qiso-publisher[bot]'
+          git config user.email 'qiso-publisher[bot]@users.noreply.github.com'
+          git add public/qiso/latest.json
+          git commit -m "Publish verified QISO forecast snapshot" || exit 0
+          git pull --rebase origin main
+          git push origin HEAD:main
