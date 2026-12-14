@@ -175,13 +175,13 @@ const buildReal = () => {
     label: `REAL · QISO ${String(real.model || 'v11').replace('qiso_', '')}${asOfLabel}`,
     banner: [
       `${freshness}. REAL QISO data${asOfLabel}. ${modelOnly.length} stored model-only forecasts.`,
-      real.matchups.length
+      (real.matchups || []).length
         ? `${real.matchups.length} games with historical Kalshi quotes; live prices not verified.`
         : 'Live market quotes unavailable.',
       'Paper tracking only.'
     ].join(' '),
     header: { engine: `QISO ${String(real.model || 'v11').replace('qiso_', '').toUpperCase()} · ${dataDate || 'n/a'}`, cal: cal ? (beats ? 'BEATS BASELINE' : 'BELOW BASELINE') : 'NO DATA' },
-    matchups: real.matchups.map((m) => ({
+    matchups: (real.matchups || []).map((m) => ({
       ...m,
       dec: m.effectivePrice ? 1 / m.effectivePrice : americanToDecimal(m.americanOdds)
     })),
@@ -219,7 +219,8 @@ const buildReal = () => {
   };
 };
 
-export const REAL_AVAILABLE = !!(real.matchups?.length || real.modelOnly?.length);
+// Live engine availability is independent of build-time archive coverage.
+export const REAL_AVAILABLE = true;
 export const DATASETS = { mock: mockDataset, ...(REAL_AVAILABLE ? { real: buildReal() } : {}) };
 export const DEFAULT_SOURCE = REAL_AVAILABLE ? 'real' : 'mock';
 export const REAL_META = { generatedAt: real.generatedAt, warnings: real.warnings || [], sources: real.sources || {} };
