@@ -8,7 +8,7 @@ export function normalizeSnapshot(payload,now=Date.now()){
  for(const f of payload.forecasts){
   if(!f||!f.pregame_verified||!['nfl','nba','nhl','cbb','cfb','soccer'].includes(f.sport)||!f.event_id||!f.start_utc)continue;
   const start=Date.parse(f.start_utc), id=f.sport+'-'+f.event_id;
-  if(!Number.isFinite(start)||start<=now||seen.has(id)||![f.p_home,f.p_away,f.p_draw].every(validProb)||Math.abs(f.p_home+f.p_away+f.p_draw-1)>0.001||![f.away_score,f.home_score].every(Number.isFinite)||!(f.away_name||f.away_team)||!(f.home_name||f.home_team))continue;
+  if(!Number.isFinite(start)||start<=now||seen.has(id)||![f.p_home,f.p_away,f.p_draw].every(validProb)||Math.abs(f.p_home+f.p_away+f.p_draw-1)>0.002||![f.away_score,f.home_score].every(Number.isFinite)||!(f.away_name||f.away_team)||!(f.home_name||f.home_team))continue;
   seen.add(id);rows.push({id,sport:f.sport.toUpperCase(),startUtc:f.start_utc,time:new Date(start).toLocaleString('en-US',{timeZone:'America/Los_Angeles'})+' PT',away:f.away_name||f.away_team,home:f.home_name||f.home_team,pAway:f.p_away,pHome:f.p_home,pDraw:f.p_draw,awayScore:f.away_score,homeScore:f.home_score,spread:Number.isFinite(f.home_spread)?f.home_spread:null,total:f.away_score+f.home_score,verified:true,note:'Score/form/Elo/rest only; advanced inputs not verified',source:'engine'});
  }
  if(payload.forecasts.length&&!rows.length)throw Error('No valid upcoming rows');
@@ -20,15 +20,15 @@ export function useEngineSnapshot(enabled){
  const [clock,setClock]=useState(Date.now());
  useEffect(()=>{if(!enabled)return;const id=setInterval(()=>setClock(Date.now()),60000);return()=>clearInterval(id);},[enabled]);
  useEffect(()=>{if(!enabled)return;let cancelled=false,controller=new AbortController();setState({status:'loading',snapshot:null});
- const timer=setTimeout(()=>controller.abort(),90000);
+ const timer=setTimeout(()=>controller.abort(),140000);
  (async()=>{
-  const endpoints=['https://raw.githubusercontent.com/petekelby77-pixel/Rock-city-read-/main/qiso-public/latest.json',endpoint];
+  const endpoints=[endpoint,'https://raw.githubusercontent.com/petekelby77-pixel/Rock-city-read-/main/qiso-public/latest.json'];
   for(const url of endpoints){
    if(controller.signal.aborted)throw Error('Cancelled');
    const attempt=new AbortController();
    const abort=()=>attempt.abort();
    controller.signal.addEventListener('abort',abort,{once:true});
-   const deadline=setTimeout(abort,url===endpoint?75000:10000);
+   const deadline=setTimeout(abort,url===endpoint?120000:10000);
    try{
     const r=await fetch(url,{signal:attempt.signal,cache:'no-store'});
     if(!r.ok)throw Error('Feed HTTP '+r.status);
