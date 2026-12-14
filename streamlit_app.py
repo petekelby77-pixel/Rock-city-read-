@@ -26,6 +26,42 @@ def forecast(sport, day):
             capture_output=True, text=True)
         return json.loads(next(output.glob("*.json")).read_text())
 
+# Private historical archive: fail closed unless owner authentication is configured.
+if st.sidebar.checkbox("Private intuition history", value=False):
+    st.header("Rock City Intuition — Historical Archive")
+    try:
+        cfg = st.secrets["mir_archive"]
+        owner = str(cfg["owner_subject"])
+        issuer = str(cfg["owner_issuer"])
+        if not owner or not issuer:
+            st.error("Owner authentication is not configured.")
+            st.stop()
+        if not st.user.is_logged_in:
+            if st.button("Sign in to view private history"):
+                st.login()
+            st.stop()
+        if st.user.get("sub") != owner or st.user.get("iss") != issuer:
+            st.error("This account is not authorized to view the archive.")
+            st.stop()
+        if st.button("Sign out"):
+            st.logout()
+        import psycopg
+        with psycopg.connect(str(cfg["dsn"]), sslmode="verify-full", sslrootcert=str(cfg["sslrootcert"]), connect_timeout=8, options="-c default_transaction_read_only=on -c statement_timeout=10000") as conn:
+            with conn.cursor() as cur:
+                cur.execute("select source_name, count(*) from mir_private.archive_rows group by source_name order by source_name")
+                counts = cur.fetchall()
+                st.metric("Archived research records", sum(n for _,n in counts))
+                st.dataframe(pd.DataFrame(counts, columns=["Source","Records"]), hide_index=True)
+                st.caption("Historical observations are retrospective and not independently outcome-verified.")
+                if counts:
+                    selected = st.selectbox("Historical dataset", [name for name,_ in counts])
+                    cur.execute("select row_number,payload from mir_private.archive_rows where source_name=%s order by row_number", (selected,))
+                    history = [{"row_number":n, **payload} for n,payload in cur.fetchall()]
+                    st.dataframe(pd.DataFrame(history), hide_index=True)
+    except Exception:
+        st.warning("Private archive connection is not configured or unavailable. No historical data is exposed.")
+    st.stop()
+
 sport = st.selectbox("Sport", SPORTS, format_func=str.upper)
 day = datetime.now(ZoneInfo("America/Los_Angeles")).date().isoformat()
 if st.button("Refresh selected sport"):
