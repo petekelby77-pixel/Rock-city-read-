@@ -25,6 +25,12 @@ const initialSource = () => {
   return { source: h === 'mock' || !REAL_AVAILABLE ? 'mock' : DEFAULT_SOURCE, tab: TABS.some((t) => t.id === q) ? q : 'slate' };
 };
 
+function LiveForecasts() {
+ const [payload,setPayload]=useState(null),[status,setStatus]=useState('Connecting to QISO model server…');
+ useEffect(()=>{let active=true;let controller;async function refresh(){controller?.abort();controller=new AbortController();try{const response=await fetch('https://rock-city-read-model-only.onrender.com/api/forecasts',{cache:'no-store',signal:controller.signal});if(!response.ok)throw Error('HTTP '+response.status);const p=await response.json();const age=Date.now()-Date.parse(p.generated_at_utc);if(!Array.isArray(p.forecasts)||!Number.isFinite(age)||age<0||age>86400000)throw Error('Missing or stale model data');if(active){setPayload(p);setStatus('Model report generated '+new Date(p.generated_at_utc).toLocaleString());}}catch(e){if(active&&e.name!=='AbortError'){setPayload(null);setStatus('Live forecasts unavailable: '+e.message);}}}refresh();const timer=setInterval(refresh,60000);return()=>{active=false;clearInterval(timer);controller?.abort();};},[]);
+ return <section className="mb-4 rounded-lg border border-[#1E293B] bg-[#121826] p-4"><h2 className="font-semibold text-white">Live QISO model forecasts</h2><p role="status" className="text-sm text-slate-300">{status}</p><p className="text-xs text-slate-400">Model only • historical accuracy and market prices unverified.</p>{payload&&<div className="overflow-x-auto"><table className="w-full text-sm"><thead><tr><th>Game</th><th>Projected score</th><th>Away / Draw / Home</th></tr></thead><tbody>{payload.forecasts.filter(f=>Date.parse(f.start_utc)>Date.now()&&f.pregame_verified).map((f,i)=><tr key={i}><td>{f.sport} • {f.away_name||f.away_team} @ {f.home_name||f.home_team}</td><td>{Number(f.away_score).toFixed(1)} – {Number(f.home_score).toFixed(1)}</td><td>{[f.p_away,f.p_draw,f.p_home].map(p=>Number.isFinite(p)?(p*100).toFixed(1)+'%':'—').join(' / ')}</td></tr>)}</tbody></table></div>}<a className="text-cyan-300 underline" href="https://rock-city-read-model-only.onrender.com/interactive">Open model dashboard directly</a></section>;
+}
+
 export default function App() {
   const init = initialSource();
   const [source, setSource] = useState(init.source);
@@ -176,6 +182,7 @@ export default function App() {
           </div>
           <a href="https://www.sharpdataos.com/cbb/scores?date=2026-12-03&amp;season=2026" target="_blank" rel="noopener noreferrer" className="inline-block mt-2 text-xs text-slate-300 underline">December 3, 2026 scorecard</a>
         </section>
+        {activeTab === 'slate' && <LiveForecasts />}
         {activeTab === 'slate' && (
           <SlateTab data={data} selectedSport={selectedSport} setSelectedSport={setSelectedSport}
                     onInspect={setSelectedMatchup} onSend={handleSendToSimulator} />
