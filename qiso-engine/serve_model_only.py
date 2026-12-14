@@ -35,7 +35,10 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_response(200); self.send_header('Content-Type','text/html; charset=utf-8')
             self.send_header('Cache-Control','no-store');
             if self.path in ('/api/forecasts','/health'):
-                self.send_header('Access-Control-Allow-Origin','https://rock-city-read-gold-preview.onrender.com')
+                origin = self.headers.get('Origin')
+                self.send_header('Vary', 'Origin')
+                if origin in ('https://rock-city-read-gold-preview.onrender.com', 'https://rock-city-read-live.onrender.com'):
+                    self.send_header('Access-Control-Allow-Origin', origin)
             self.end_headers()
             if self.command != 'HEAD': self.wfile.write(body)
         except (OSError, ValueError, KeyError, IndexError):
