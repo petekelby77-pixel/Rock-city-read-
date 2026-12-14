@@ -45,11 +45,43 @@ try:
         if not rows:
             st.info("No verified upcoming fixtures.")
         else:
-            st.dataframe(pd.DataFrame([{"Away": f.get("away_name",f["away_team"]),
-                "Home": f.get("home_name",f["home_team"]), "Start UTC": f["start_utc"],
-                "Away score": round(f["away_score"],1), "Home score": round(f["home_score"],1),
-                "Away win %": round(100*f["p_away"],1), "Draw %": round(100*f["p_draw"],1),
-                "Home win %": round(100*f["p_home"],1)} for f in rows]),hide_index=True,use_container_width=True)
+            if st.checkbox("Show QISO forecasts", value=False):
+                st.dataframe(pd.DataFrame([{"Away": f.get("away_name",f["away_team"]),
+                    "Home": f.get("home_name",f["home_team"]), "Start UTC": f["start_utc"],
+                    "Away score": round(f["away_score"],1), "Home score": round(f["home_score"],1),
+                    "Away win %": round(100*f["p_away"],1), "Draw %": round(100*f["p_draw"],1),
+                    "Home win %": round(100*f["p_home"],1)} for f in rows]),hide_index=True,use_container_width=True)
+            st.subheader("Rock City Intuition — MIR")
+            st.caption("Research only. Enter your own probabilities before revealing QISO. No bets are placed.")
+            from intuition_lab import record
+            if "mir_entries" not in st.session_state:
+                st.session_state.mir_entries = {}
+            f = st.selectbox("Choose a matchup", rows, format_func=lambda x: x.get("away_name",x["away_team"])+" at "+x.get("home_name",x["home_team"])+" — "+x["start_utc"])
+            key = str(f["sport"])+":"+str(f["event_id"])
+            with st.form("mir_entry_"+key):
+                home = st.number_input("Home win probability (%)",0,100,50)
+                draw = st.number_input("Draw probability (%)",0,100,0,disabled=sport not in ("nfl","soccer"))
+                seen = st.radio("Have you already seen QISO's forecast for this game?",["Not answered","Yes","No"])
+                note = st.text_area("Reason or intuitive observation (optional)")
+                submitted = st.form_submit_button("Record intuition")
+            st.caption("Away win probability: remaining percentage after home and draw.")
+            if submitted:
+                if key in st.session_state.mir_entries:
+                    st.warning("Original entry already recorded in this session.")
+                elif seen == "Not answered" or home+draw>100:
+                    st.error("Declare model exposure and enter valid percentages.")
+                else:
+                    try:
+                        entry = record(f, {"home":home/100,"draw":draw/100,"away":(100-home-draw)/100},seen=="Yes",note)
+                        st.session_state.mir_entries[key] = entry
+                        st.success("Pregame intuition recorded for this session.")
+                    except ValueError as err:
+                        st.error(str(err))
+            if key in st.session_state.mir_entries:
+                entry=st.session_state.mir_entries[key]
+                st.dataframe(pd.DataFrame({"QISO":entry["model"],"Intuition":entry["human"],**{"Hybrid "+w:v for w,v in entry["hybrids"].items()}}).T*100)
+            st.warning("Session-only records: download your research ledger before closing or restarting the app. Permanent storage is not connected.")
+            st.download_button("Download intuition research ledger",json.dumps(list(st.session_state.mir_entries.values()),indent=2),"mir-ledger.json","application/json")
             st.download_button("Download forecast snapshot",json.dumps(report,indent=2),"qiso-forecast.json","application/json")
 except Exception as exc:
     st.error("Forecast unavailable. No fabricated predictions displayed.")
