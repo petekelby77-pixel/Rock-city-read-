@@ -56,11 +56,19 @@ jobs:
           assert all(f['pregame_verified'] and abs(sum(f[k] for k in ('p_home','p_away','p_draw'))-1)<1e-8 for f in report['forecasts'])
           out = pathlib.Path('public/qiso')
           out.mkdir(parents=True, exist_ok=True)
-          (out/'latest.json').write_text(json.dumps(report,allow_nan=False)+'\n')
+          snapshot = json.dumps(report,allow_nan=False,separators=(',',':'),ensure_ascii=True)
+          (out/'latest.json').write_text(snapshot+'\n')
+          app = pathlib.Path('src/App.jsx')
+          source = app.read_text()
+          prefix = 'const bundledQisoSnapshot = '
+          start = source.index(prefix)+len(prefix)
+          _, size = json.JSONDecoder().raw_decode(source[start:])
+          assert source[start+size:start+size+1] == ';'
+          app.write_text(source[:start]+snapshot+source[start+size:])
           PY
           git config user.name 'qiso-publisher[bot]'
           git config user.email 'qiso-publisher[bot]@users.noreply.github.com'
-          git add public/qiso/latest.json
+          git add public/qiso/latest.json src/App.jsx
           git commit -m "Publish verified QISO forecast snapshot" || exit 0
           git pull --rebase origin main
           git push origin HEAD:main
