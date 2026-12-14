@@ -1,7 +1,7 @@
 name: QISO validation gate
 on:
   push:
-    branches: ['repair/validation-gate-2026-12-03']
+    branches: ['repair/validation-gate-2026-12-03', 'rebuild/independent-validation-2026-12-14']
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -9,6 +9,7 @@ permissions:
   contents: read
 jobs:
   validate:
+    name: Website build readiness
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -19,8 +20,25 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
-      - name: Validate live model-only forecast readiness
-        run: node scripts/validate-production-data.mjs --model-only
-      - name: Validate ledger coverage (required for full certification)
-        if: ${{ !cancelled() }}
-        run: node scripts/validate-production-data.mjs --ledger-only
+  live-model:
+    name: Live forecast readiness
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/validate-production-data.mjs --model-only
+  ledger-certification:
+    name: Historical ledger certification
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm run build
+      - run: node scripts/validate-production-data.mjs --ledger-only
