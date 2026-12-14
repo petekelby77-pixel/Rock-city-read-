@@ -1,0 +1,40 @@
+name: QISO prebuilt static website
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'scripts/**'
+      - 'package*.json'
+      - 'vite.config.*'
+      - '.github/workflows/qiso-prebuilt-site.yml'
+permissions:
+  contents: read
+concurrency:
+  group: qiso-prebuilt-site
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: Verify deploy-ready files
+        run: |
+          test -s dist/index.html
+          test -s dist/qiso/latest.json
+          node --input-type=module -e "import fs from 'node:fs'; const p=JSON.parse(fs.readFileSync('dist/qiso/latest.json','utf8')); if(!p.forecasts?.length || !Number.isFinite(Date.parse(p.generated_at_utc))) process.exit(1); console.log('Saved forecasts:',p.forecasts.length)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qiso-static-site
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14
