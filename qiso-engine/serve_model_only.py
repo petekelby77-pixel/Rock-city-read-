@@ -37,7 +37,7 @@ class Handler(BaseHTTPRequestHandler):
             if self.path in ('/api/forecasts','/health'):
                 origin = self.headers.get('Origin')
                 self.send_header('Vary', 'Origin')
-                if origin in ('https://rock-city-read-gold-preview.onrender.com', 'https://rock-city-read-live.onrender.com'):
+                if origin in ('https://rock-city-read-gold-preview.onrender.com', 'https://rock-city-read-live.onrender.com', 'https://rock-city-read-independent.onrender.com'):
                     self.send_header('Access-Control-Allow-Origin', origin)
             self.end_headers()
             if self.command != 'HEAD': self.wfile.write(body)
