@@ -30,7 +30,7 @@ const TABS = [
 const initialSource = () => {
   const h = typeof window !== 'undefined' ? window.location.hash.replace('#', '') : '';
   const q = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('tab') : null;
-  return { source: h === 'mock' || !REAL_AVAILABLE ? 'mock' : DEFAULT_SOURCE, tab: TABS.some((t) => t.id === q) ? q : 'slate' };
+  return { source: h === 'mock' ? 'mock' : 'real', tab: TABS.some((t) => t.id === q) ? q : 'slate' };
 };
 
 export default function App() {
@@ -50,7 +50,7 @@ export default function App() {
   const [simMatchupLabel, setSimMatchupLabel] = useState('Custom inputs (defaults)');
 
   const engine = useEngineSnapshot(source === 'real');
-  const base = DATASETS[source];
+  const base = DATASETS[source] ?? DATASETS.real;
   const snap = source === 'real' && engine.status === 'connected' ? engine.snapshot : null;
   const data = snap ? {...base, modelOnly:snap.rows, banner:'ENGINE SNAPSHOT · Generated '+snap.generatedAt+' · Upcoming model-only forecasts; market prices and advanced inputs unverified. Historical research remains separate.', header:{engine:'QISO · ENGINE SNAPSHOT',cal:'HISTORICAL METRICS ONLY'}} : source === 'real' ? {...base,matchups:[],modelOnly:[],header:{engine:'QISO · OFFLINE / CONNECTING',cal:'HISTORICAL METRICS ONLY'},banner:(engine.status==='loading'?'Connecting to QISO engine. ':'Engine unavailable. ')+'Historical archive only; no live forecasts or quotes.'} : base;
 
