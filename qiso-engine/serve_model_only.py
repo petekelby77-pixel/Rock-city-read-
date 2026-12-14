@@ -43,4 +43,39 @@ class Handler(BaseHTTPRequestHandler):
             if self.command != 'HEAD': self.wfile.write(body)
         except (OSError, ValueError, KeyError, IndexError):
             self.send_error(503,'Forecast snapshot unavailable')
+# Refresh actual model inputs while the service is awake, without redeploying.
+import threading, subprocess, sys, tempfile, time
+from zoneinfo import ZoneInfo
+ENGINE = Path(__file__).resolve().parent
+REFRESH_SECONDS = 6 * 3600
+refresh_lock = threading.Lock()
+def refresh_loop():
+    while True:
+        try:
+            latest = sorted(ROOT.glob('*.json'))[-1]
+            generated = datetime.fromisoformat(json.loads(latest.read_text())['generated_at_utc'])
+            due = (datetime.now(timezone.utc)-generated).total_seconds() >= REFRESH_SECONDS
+        except (OSError, ValueError, KeyError, IndexError):
+            due = True
+        if due and refresh_lock.acquire(blocking=False):
+            try:
+                day = datetime.now(ZoneInfo('America/Los_Angeles')).date().isoformat()
+                for sport in ('nfl','nba','nhl','cbb','cfb','soccer'):
+                    subprocess.run([sys.executable,'refresh_qiso.py','--sport',sport,'--as-of',day,'--history-days',str(430 if sport=='soccer' else 120),'--days','7','--output','data/espn_cache'],cwd=ENGINE,check=True,timeout=1800)
+                ROOT.mkdir(parents=True,exist_ok=True)
+                with tempfile.TemporaryDirectory(dir=ROOT) as stage:
+                    subprocess.run([sys.executable,'run_model_only.py','--history','data/espn_cache','--output',stage],cwd=ENGINE,check=True,timeout=1800)
+                    report = next(Path(stage).glob('*.json'))
+                    payload = json.loads(report.read_text())
+                    if not payload.get('forecasts') or any(v.get('status')!='validated' for v in payload.get('sports',{}).values()):
+                        raise ValueError('Incomplete model refresh; preserving previous report')
+                    os.replace(report,ROOT/report.name)
+                    print('Runtime refresh published',payload['generated_at_utc'],flush=True)
+            except Exception as exc:
+                print('Runtime refresh failed; previous report preserved:',exc,flush=True)
+            finally:
+                refresh_lock.release()
+        time.sleep(300)
+threading.Thread(target=refresh_loop,daemon=True,name='qiso-refresh').start()
+
 ThreadingHTTPServer(('0.0.0.0',int(os.environ.get('PORT','10000'))),Handler).serve_forever()
