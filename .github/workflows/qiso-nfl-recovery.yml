@@ -1,0 +1,62 @@
+name: QISO NFL recovery tests
+on:
+  workflow_dispatch:
+  push:
+    branches: [experiment/daily-refresh-2026-12-13]
+    paths: ['.github/workflows/qiso-nfl-recovery.yml', 'qiso-engine/qiso/nfl_recovery.py', 'qiso-engine/qiso/nfl_backup.py']
+permissions:
+  contents: read
+jobs:
+  recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: qiso-engine
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pandas
+      - name: Simulate provider failure and test fail-closed recovery
+        run: |
+          python - <<'PY'
+          from datetime import date, timedelta
+          from urllib.error import URLError
+          import pandas as pd
+          from qiso.feeds import fetch_scoreboards
+          from qiso.nfl_backup import URL, normalize_finals, verify_overlap
+          from qiso.nfl_recovery import recover_day
+          raw = pd.read_csv(URL, dtype={"espn": str})
+          today = date.today()
+          days = raw.loc[raw.gameday.between(str(today-timedelta(days=28)),str(today-timedelta(days=3))),"gameday"].unique()
+          count = 0
+          def outage(*args):
+              raise URLError("simulated ESPN outage")
+          def reject(call):
+              try:
+                  call()
+              except (ValueError, URLError):
+                  return
+              raise AssertionError("Unsafe recovery accepted")
+          for value in days:
+              day = date.fromisoformat(value)
+              primary = fetch_scoreboards("nfl", day, day)
+              expected = normalize_finals(raw, day)
+              count += verify_overlap(primary, expected)
+              verified = {day: primary}
+              recovered = recover_day(day, today, raw, verified, primary=outage)
+              pd.testing.assert_frame_equal(expected, recovered)
+              assert recover_day(day,today,raw,verified,primary=lambda *a:primary) is primary
+              reject(lambda:recover_day(day,today,raw,{},primary=outage))
+              reject(lambda:recover_day(day,day+timedelta(days=1),raw,verified,primary=outage))
+              changed = raw.copy()
+              i = changed.index[changed.gameday.eq(value)][0]
+              changed.loc[i,"home_score"] += 1
+              reject(lambda:recover_day(day,today,changed,verified,primary=outage))
+              changed.loc[i,"home_score"] = float("nan")
+              reject(lambda:recover_day(day,today,changed,verified,primary=outage))
+          assert count >= 20, "Insufficient verified games"
+          print(f"Outage recovery verified for {count} historical NFL games; unsafe cases rejected")
+          PY
