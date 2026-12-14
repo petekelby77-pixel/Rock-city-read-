@@ -1,4 +1,4 @@
-import os, json, html
+import os, json, html, math
 from pathlib import Path
 from urllib.parse import urlsplit
 from datetime import datetime, timezone
@@ -30,8 +30,8 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_response(200); self.send_header('Content-Type','text/html; charset=utf-8')
             else:
                 table=''.join('<tr>'+''.join('<td>'+esc(v)+'</td>' for v in (f['sport'].upper(), f['start_utc'],f.get('away_name',f['away_team']),f.get('home_name',f['home_team']),f"{f['away_score']:.1f} – {f['home_score']:.1f}",f"{f['p_away']:.1%}",f"{f['p_draw']:.1%}",f"{f['p_home']:.1%}"))+'</tr>' for f in rows)
-                status='Current snapshot' if fresh else 'STALE — forecasts withheld; refresh required'
-                body=('<!doctype html><html><meta name="viewport" content="width=device-width,initial-scale=1"><meta charset="utf-8"><title>Rock City Read — Model only</title><style>body{background:#121212;color:#eee;font:16px system-ui;margin:24px}h1{color:#e2cc9c}table{border-collapse:collapse;white-space:nowrap}td,th{padding:10px;border-bottom:1px solid #555;text-align:left}div{overflow:auto}</style><h1>Rock City Read — Model only</h1><p>'+esc(status)+' · Generated '+esc(generated.isoformat())+'</p><p>Research only. Market prices, edge and settlement tracking unavailable. Score/form/Elo/rest model; injuries and advanced inputs not verified. No automatic refresh yet.</p><p>Upcoming forecasts: '+str(len(rows))+'</p><div><table><thead><tr><th>Sport</th><th>Start UTC</th><th>Away</th><th>Home</th><th>Projected score (away–home)</th><th>Away win</th><th>Draw</th><th>Home win</th></tr></thead><tbody>'+table+'</tbody></table></div></html>').encode()
+                status='Latest verified forecasts' if fresh else 'STALE — forecasts withheld; refresh required'
+                body=('<!doctype html><html><meta name="viewport" content="width=device-width,initial-scale=1"><meta charset="utf-8"><title>Rock City Read — Model only</title><style>body{background:#121212;color:#eee;font:16px system-ui;margin:24px}h1{color:#e2cc9c}table{border-collapse:collapse;white-space:nowrap}td,th{padding:10px;border-bottom:1px solid #555;text-align:left}div{overflow:auto}</style><h1>Rock City Read — Model only</h1><p>'+esc(status)+' · Generated '+esc(generated.isoformat())+'</p><p>Research only. Market prices, edge and settlement tracking unavailable. Score/form/Elo/rest model; injuries and advanced inputs not verified. Automatic refresh every six hours while hosting is awake.</p><p>Upcoming forecasts: '+str(len(rows))+'</p><div><table><thead><tr><th>Sport</th><th>Start UTC</th><th>Away</th><th>Home</th><th>Projected score (away–home)</th><th>Away win</th><th>Draw</th><th>Home win</th></tr></thead><tbody>'+table+'</tbody></table></div></html>').encode()
                 self.send_response(200); self.send_header('Content-Type','text/html; charset=utf-8')
             self.send_header('Cache-Control','no-store');
             if self.path in ('/api/forecasts','/health'):
@@ -67,8 +67,21 @@ def refresh_loop():
                     subprocess.run([sys.executable,'run_model_only.py','--history','data/espn_cache','--output',stage],cwd=ENGINE,check=True,timeout=1800)
                     report = next(Path(stage).glob('*.json'))
                     payload = json.loads(report.read_text())
-                    if not payload.get('forecasts') or any(v.get('status')!='validated' for v in payload.get('sports',{}).values()):
-                        raise ValueError('Incomplete model refresh; preserving previous report')
+                    generated = datetime.fromisoformat(payload['generated_at_utc'])
+                    now = datetime.now(timezone.utc)
+                    if not 0 <= (now-generated).total_seconds() <= 3600:
+                        raise ValueError('Invalid generation timestamp')
+                    rows = payload.get('forecasts', [])
+                    seen = set()
+                    for row in rows:
+                        key = (row['sport'], row['event_id'])
+                        probs = [row[k] for k in ('p_home','p_away','p_draw')]
+                        if key in seen or not row.get('pregame_verified') or payload['sports'][key[0]]['status'] != 'validated' or not all(math.isfinite(v) and 0 <= v <= 1 for v in probs) or abs(sum(probs)-1)>1e-8 or not all(math.isfinite(row[k]) for k in ('home_score','away_score')) or datetime.fromisoformat(row['start_utc'].replace('Z','+00:00')) <= generated:
+                            raise ValueError('Invalid forecast row')
+                        seen.add(key)
+                    if not rows:
+                        raise ValueError('No validated forecasts; preserving previous report')
+                    print('League availability', {k:v['status'] for k,v in payload['sports'].items()}, flush=True)
                     os.replace(report,ROOT/report.name)
                     print('Runtime refresh published',payload['generated_at_utc'],flush=True)
             except Exception as exc:
