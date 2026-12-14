@@ -19,5 +19,8 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
-      - name: Validate actual source freshness and ledger coverage
-        run: node scripts/validate-production-data.mjs
+      - name: Validate live model-only forecast readiness
+        run: node scripts/validate-production-data.mjs --model-only
+      - name: Validate ledger coverage (required for full certification)
+        if: ${{ !cancelled() }}
+        run: node scripts/validate-production-data.mjs --ledger-only
