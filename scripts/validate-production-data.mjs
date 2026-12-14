@@ -1,5 +1,7 @@
 import fs from 'node:fs';
-const d = JSON.parse(fs.readFileSync(new URL('../src/data/real.json', import.meta.url), 'utf8'));
+const mode = process.argv[2] ?? '--full';
+if (!['--full','--model-only','--ledger-only'].includes(mode)) throw new Error('Unknown validation mode: ' + mode);
+const d = mode === '--model-only' ? null : JSON.parse(fs.readFileSync(new URL('../src/data/real.json', import.meta.url), 'utf8'));
 const failures = [];
 const timestamp = value => typeof value === 'string' && /(?:Z|[+-][0-9]{2}:[0-9]{2})$/.test(value) ? Date.parse(value) : NaN;
 const fresh = (value, now) => {
@@ -20,7 +22,7 @@ for (const [value, expected] of [
 }
 console.log('Freshness boundary self-tests passed (7 cases)');
 // Validate the deployed model directly; historical market/ledger data remains separate.
-try {
+if (mode !== '--ledger-only') try {
   const response = await fetch('https://rock-city-read-model-only.onrender.com/api/forecasts', {
     signal: AbortSignal.timeout(120000), redirect: 'error', cache: 'no-store'
   });
@@ -43,6 +45,7 @@ try {
 } catch (error) {
   failures.push('Live forecast validation failed: ' + error.message);
 }
+if (mode !== '--model-only') {
 if (!(d.counts?.ledgerEvents > 0) || !d.sources?.ledger) failures.push('No paper ledger evidence');
 if (!(d.paper?.settledGames > 0)) failures.push('No settled games to validate accuracy');
 if (!(d.calibration?.testGames > 0)) failures.push('No historical calibration sample');
@@ -50,5 +53,6 @@ for (const w of d.warnings ?? []) failures.push('Source warning: ' + w);
 for (const m of d.matchups ?? []) {
   if (!Number.isFinite(m.qisoWinProb) || m.qisoWinProb < 0 || m.qisoWinProb > 1) failures.push('Invalid probability: ' + m.id);
 }
+}
 if (failures.length) { console.error(failures.join('\n')); process.exitCode = 1; }
-else console.log('Source freshness and minimum ledger coverage passed; not a certification of predictive accuracy.');
+else console.log(mode === '--model-only' ? 'MODEL ONLY: live forecasts passed; ledger and accuracy NOT certified.' : mode === '--ledger-only' ? 'Minimum ledger coverage passed; predictive accuracy not certified.' : 'Source freshness and minimum ledger coverage passed; not a certification of predictive accuracy.');
