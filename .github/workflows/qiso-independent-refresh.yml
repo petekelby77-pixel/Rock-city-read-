@@ -1,0 +1,42 @@
+name: QISO independent refresh
+on:
+  workflow_dispatch:
+  push:
+    branches: [repair/dynamic-refresh-2026-12-14]
+    paths:
+      - '.github/workflows/qiso-independent-refresh.yml'
+      - 'qiso-engine/**'
+permissions:
+  contents: read
+concurrency:
+  group: qiso-independent-refresh
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'pandas>=2.2,<3' 'numpy>=1.26,<3' 'scikit-learn>=1.4,<2'
+      - name: Refresh and generate
+        working-directory: qiso-engine
+        shell: bash
+        run: |
+          set -euo pipefail
+          day=$(TZ=America/Los_Angeles date +%F)
+          for sport in nfl nba nhl cbb cfb soccer; do
+            history=120
+            if [ "$sport" = soccer ]; then history=430; fi
+            python refresh_qiso.py --sport "$sport" --as-of "$day" --history-days "$history" --days 7 --output data/espn_cache
+          done
+          python run_model_only.py --history data/espn_cache --output ../independent-output
+      - name: Preserve experimental report
+        uses: actions/upload-artifact@v4
+        with:
+          name: qiso-independent-report
+          path: independent-output/*.json
+          if-no-files-found: error
+          retention-days: 7
