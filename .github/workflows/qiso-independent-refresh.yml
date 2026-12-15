@@ -1,0 +1,67 @@
+name: QISO independent refresh (every three hours)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 */3 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: qiso-independent-refresh
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: f469170b48624fcfaf9d4a821ba7b1e53772fd0e
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'pandas>=2.2,<3' 'numpy>=1.26,<3' 'scikit-learn>=1.4,<2'
+      - name: Refresh and generate
+        working-directory: qiso-engine
+        shell: bash
+        run: |
+          set -euo pipefail
+          day=$(TZ=America/Los_Angeles date +%F)
+          for sport in nfl nba nhl cbb cfb soccer; do
+            history=120
+            if [ "$sport" = soccer ]; then history=430; fi
+            python refresh_qiso.py --sport "$sport" --as-of "$day" --history-days "$history" --days 7 --output data/espn_cache
+          done
+          python run_model_only.py --history data/espn_cache --output ../independent-output
+      - name: Preserve experimental report
+        uses: actions/upload-artifact@v4
+        with:
+          name: qiso-independent-report
+          path: independent-output/*.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Validate and publish verified forecast
+        shell: bash
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          reports=(independent-output/*-model-only.json)
+          if [ "${#reports[@]}" -ne 1 ]; then
+            echo "::error::Expected exactly one model report"
+            exit 1
+          fi
+          python qiso-engine/publish_snapshot.py "${reports[0]}" --model-version "$(git rev-parse HEAD)" --validate-only
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_SERVICE_ROLE_KEY" ]; then
+            echo "::warning::Forecast validated; database publication skipped because credentials are incomplete."
+            echo "Database publication: blocked by missing credentials." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [ "$SUPABASE_URL" != "https://uiuokfojgmvqjujdavkg.supabase.co" ]; then
+            echo "::error::Unexpected Supabase project"
+            exit 1
+          fi
+          python qiso-engine/publish_snapshot.py "${reports[0]}" --model-version "$(git rev-parse HEAD)"
+          echo "Database publication: verified by readback." >> "$GITHUB_STEP_SUMMARY"
