@@ -1,6 +1,9 @@
 name: QISO independent refresh (every three hours)
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/qiso-independent-refresh.yml']
   schedule:
     - cron: '37 */3 * * *'
 permissions:
