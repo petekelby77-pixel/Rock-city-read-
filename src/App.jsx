@@ -61,13 +61,23 @@ function LiveForecasts() {
      const request=controller;
      const timeout=setTimeout(()=>request.abort(),12000);
      try {
-       const response=await fetch('/qiso/latest.json',{cache:'no-store',signal:request.signal});
-       if(!response.ok)throw Error('HTTP '+response.status);
-       const p=await response.json();
-       if(!validSnapshot(p,Date.now()))throw Error('Invalid snapshot');
+       const sources=[
+         'https://raw.githubusercontent.com/petekelby77-pixel/Rock-city-read-/refs/heads/backup/qiso-snapshots/qiso-public/independent-latest.json',
+         '/qiso/latest.json'
+       ];
+       const results=await Promise.allSettled(sources.map(async url=>{
+         const response=await fetch(url,{cache:'no-store',signal:request.signal});
+         if(!response.ok)throw Error('HTTP '+response.status);
+         const p=await response.json();
+         if(!validSnapshot(p,Date.now()))throw Error('Invalid snapshot');
+         return {p,url};
+       }));
+       const reports=results.filter(x=>x.status==='fulfilled').map(x=>x.value).sort((a,b)=>Date.parse(b.p.generated_at_utc)-Date.parse(a.p.generated_at_utc));
+       if(!reports.length)throw Error('No valid forecast source');
+       const {p,url}=reports[0];
        if(active && controller===request){
          setPayload(previous=>!previous||Date.parse(p.generated_at_utc)>=Date.parse(previous.generated_at_utc)?p:previous);
-         setStatus('Saved file reachable; newest valid report retained');
+         setStatus(url===sources[0]?'Independent feed reachable; newest valid report retained':'Backup file reachable; newest valid report retained');
        }
      }catch(e){
        if(active&&controller===request)setStatus('Saved file unavailable; retaining last valid report');
