@@ -33,6 +33,14 @@ jobs:
             python refresh_qiso.py --sport "$sport" --as-of "$day" --history-days "$history" --days 7 --output data/espn_cache
           done
           python run_model_only.py --history data/espn_cache --output ../independent-output
+      - name: Validate report before delivery
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          reports=(independent-output/*-model-only.json)
+          test "${#reports[@]}" -eq 1
+          python qiso-engine/publish_snapshot.py "${reports[0]}" --model-version "$(git rev-parse HEAD)" --validate-only
       - name: Preserve experimental report
         uses: actions/upload-artifact@v4
         with:
@@ -41,6 +49,7 @@ jobs:
           if-no-files-found: error
           retention-days: 7
       - name: Validate and publish verified forecast
+        continue-on-error: true
         shell: bash
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
@@ -65,3 +74,64 @@ jobs:
           fi
           python qiso-engine/publish_snapshot.py "${reports[0]}" --model-version "$(git rev-parse HEAD)"
           echo "Database publication: verified by readback." >> "$GITHUB_STEP_SUMMARY"
+  publish_public:
+    needs: generate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: backup/qiso-snapshots
+      - uses: actions/download-artifact@v4
+        with:
+          name: qiso-independent-report
+          path: ${{ runner.temp }}/verified-report
+      - name: Update independent public feed
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import datetime, json, math, os, pathlib
+          root = pathlib.Path(os.environ['RUNNER_TEMP']) / 'verified-report'
+          files = list(root.glob('*-model-only.json'))
+          assert len(files) == 1
+          report = json.loads(files[0].read_text())
+          now = datetime.datetime.now(datetime.timezone.utc)
+          generated = datetime.datetime.fromisoformat(report['generated_at_utc'])
+          assert 0 <= (now-generated).total_seconds() <= 3600
+          expected = {'nfl','nba','nhl','cbb','cfb','soccer'}
+          assert set(report['sports']) == expected
+          rows = report['forecasts']
+          assert rows
+          seen = set()
+          for row in rows:
+              assert row['sport'] in expected
+              assert report['sports'][row['sport']]['status'] == 'validated'
+              key = (row['sport'], str(row['event_id']))
+              assert key not in seen
+              seen.add(key)
+              assert row['pregame_verified'] is True
+              assert datetime.datetime.fromisoformat(row['start_utc']) > generated
+              probs = [row[k] for k in ('p_home','p_draw','p_away')]
+              assert all(math.isfinite(x) and 0 <= x <= 1 for x in probs)
+              assert abs(sum(probs)-1) < 1e-8
+              assert all(math.isfinite(row[k]) and row[k]>=0 for k in ('home_score','away_score'))
+          fields = ('sport','event_id','start_utc','date','home_name','away_name','home_team','away_team','home_score','away_score','p_home','p_away','p_draw','pregame_verified')
+          public = {'as_of':report['as_of'],'generated_at_utc':report['generated_at_utc'],'research_only':True,
+                    'sports':{k:{'status':v['status'],'forecast_count':sum(f['sport']==k for f in rows)} for k,v in report['sports'].items()},
+                    'forecasts':[{k:row[k] for k in fields if k in row} for row in rows],'markets':[]}
+          target = pathlib.Path('qiso-public/independent-latest.json')
+          target.parent.mkdir(parents=True, exist_ok=True)
+          if target.exists():
+              old = json.loads(target.read_text())
+              assert generated > datetime.datetime.fromisoformat(old['generated_at_utc']), 'Refusing stale replacement'
+          target.write_text(json.dumps(public,allow_nan=False,separators=(',',':'))+'\n')
+          print('Public feed validated:',len(rows),'forecasts')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add qiso-public/independent-latest.json
+          git commit -m "Publish verified independent forecast feed"
+          git push origin HEAD:backup/qiso-snapshots
