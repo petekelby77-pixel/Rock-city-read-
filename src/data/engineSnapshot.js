@@ -22,7 +22,8 @@ export function useEngineSnapshot(enabled){
  useEffect(()=>{if(!enabled)return;let cancelled=false,controller=new AbortController();setState({status:'loading',snapshot:null});
  const timer=setTimeout(()=>controller.abort(),140000);
  (async()=>{
-  const endpoints=[endpoint,'https://raw.githubusercontent.com/petekelby77-pixel/Rock-city-read-/main/qiso-public/latest.json'];
+  const independent='https://raw.githubusercontent.com/petekelby77-pixel/Rock-city-read-/refs/heads/backup/qiso-snapshots/qiso-public/independent-latest.json';
+  const endpoints=[independent,endpoint,'https://raw.githubusercontent.com/petekelby77-pixel/Rock-city-read-/main/qiso-public/latest.json'];
   for(const url of endpoints){
    if(controller.signal.aborted)throw Error('Cancelled');
    const attempt=new AbortController();
@@ -36,7 +37,8 @@ export function useEngineSnapshot(enabled){
     if(url!==endpoint&&(p.research_only!==true||!p.sports))throw Error('Unvalidated publication');
     const snap=normalizeSnapshot(p);
     if(!snap.rows.length)throw Error('No upcoming predictions');
-    return {...snap,source:url===endpoint?'Render engine':'GitHub validated daily feed'};
+    if(url===independent&&Date.now()-Date.parse(snap.generatedAt)>4*60*60*1000)throw Error('Independent refresh overdue; checking fallback');
+    return {...snap,source:url===independent?'GitHub independent three-hour feed':url===endpoint?'Render engine':'GitHub validated daily feed'};
    }catch(e){if(controller.signal.aborted)throw e;}
    finally{clearTimeout(deadline);controller.signal.removeEventListener('abort',abort);}
   }
