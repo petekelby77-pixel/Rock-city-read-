@@ -40,3 +40,28 @@ jobs:
           path: independent-output/*.json
           if-no-files-found: error
           retention-days: 7
+      - name: Validate and publish verified forecast
+        shell: bash
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          reports=(independent-output/*-model-only.json)
+          if [ "${#reports[@]}" -ne 1 ]; then
+            echo "::error::Expected exactly one model report"
+            exit 1
+          fi
+          python qiso-engine/publish_snapshot.py "${reports[0]}" --model-version "$GITHUB_SHA" --validate-only
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_SERVICE_ROLE_KEY" ]; then
+            echo "::warning::Forecast validated; database publication skipped because credentials are incomplete."
+            echo "Database publication: blocked by missing credentials." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [ "$SUPABASE_URL" != "https://uiuokfojgmvqjujdavkg.supabase.co" ]; then
+            echo "::error::Unexpected Supabase project"
+            exit 1
+          fi
+          python qiso-engine/publish_snapshot.py "${reports[0]}" --model-version "$GITHUB_SHA"
+          echo "Database publication: verified by readback." >> "$GITHUB_STEP_SUMMARY"
