@@ -30,7 +30,10 @@ const TABS = [
 const initialSource = () => {
   const h = typeof window !== 'undefined' ? window.location.hash.replace('#', '') : '';
   const q = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('tab') : null;
-  return { source: h === 'mock' ? 'mock' : 'real', tab: TABS.some((t) => t.id === q) ? q : 'slate' };
+  const path = typeof window !== 'undefined' ? window.location.pathname.replace(/\/+$/, '') : '';
+  const route = path === '/intuition' ? 'intuition' : null;
+  const tab = route || (TABS.some(t => t.id === q) ? q : TABS.some(t => t.id === h) ? h : 'slate');
+  return { source: h === 'mock' ? 'mock' : 'real', tab };
 };
 
 export default function App() {
@@ -67,7 +70,8 @@ export default function App() {
 
   useEffect(() => {
     const url = new URL(window.location.href);
-    url.searchParams.set('tab', activeTab);
+    if (activeTab === 'intuition') { url.pathname = '/intuition'; url.searchParams.delete('tab'); }
+    else { if (url.pathname.replace(/\/+$/, '') === '/intuition') url.pathname = '/'; url.searchParams.set('tab', activeTab); }
     window.history.replaceState(null, '', url);
   }, [activeTab]);
 
