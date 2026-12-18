@@ -135,8 +135,8 @@ export default function App() {
               </div>
               <div>
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h1 className="text-lg sm:text-xl font-bold tracking-wider text-white">ROCK CITY <span className="rcr-gold">READ<sup>™</sup></span></h1>
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono font-semibold uppercase tracking-widest bg-cyan-500/10 text-cyan-400 border border-cyan-500/30">
+                  <h1 className="rcr-brand-wordmark" style={{fontFamily:'"Arial Black",Arial,sans-serif',fontSize:'clamp(16px,4.2vw,30px)',fontWeight:900,fontStyle:'italic',letterSpacing:'.055em',lineHeight:1.15,color:'#f5b27e',backgroundImage:'linear-gradient(175deg,#fff1d7 0%,#f6bd8c 25%,#ca794a 49%,#884322 51%,#eaa36c 76%,#ffd6ae 100%)',WebkitBackgroundClip:'text',backgroundClip:'text',WebkitTextFillColor:'transparent',filter:'drop-shadow(0 0 3px #d78b5366)'}}>ROCK CITY READ<sup style={{fontSize:'.45em'}}>™</sup></h1>
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono font-semibold uppercase tracking-widest" style={{color:'#69d7ff',background:'linear-gradient(180deg,#101b2d,#080b12)',border:'1px solid #da925f',borderTopColor:'#ff4958',borderBottomColor:'#36ee98',boxShadow:'0 -2px 7px #ff334455,0 2px 7px #20df8055,inset 0 0 8px #d78b5322'}}>
                     <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" style={{flexShrink:0,filter:'drop-shadow(0 0 3px #00aaff)'}}><g stroke="#36c9ff" strokeWidth="1.5" strokeLinecap="round">{[8,16,24].map(n=><g key={n}><path d={`M${n} 2v5 M${n} 25v5 M2 ${n}h5 M25 ${n}h5`}/></g>)}</g><rect x="7" y="7" width="18" height="18" rx="3" fill="#06234c" stroke="#53d9ff" strokeWidth="1.6"/><rect x="12" y="12" width="8" height="8" rx="1.2" fill="#ffc94d" stroke="#fff2ad" strokeWidth=".9" style={{filter:'drop-shadow(0 0 2px #ffcc33)'}}/><path d="M13.5 14h5M14 13.5v5" stroke="#fff9d7" strokeWidth=".8"/></svg>
                     POWERED BY QISO
                   </span>
