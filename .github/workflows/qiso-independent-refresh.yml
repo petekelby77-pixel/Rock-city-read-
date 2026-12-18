@@ -87,7 +87,7 @@ jobs:
   publish_public:
     needs: generate
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     permissions:
       contents: write
     steps:
@@ -248,3 +248,57 @@ jobs:
             git push origin HEAD:backup/qiso-snapshots
           fi
 
+
+      - name: Sync verified outcomes to permanent database
+        continue-on-error: true
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os, json, pathlib, re, datetime
+          from urllib.request import Request, urlopen
+          from urllib.parse import urlencode
+          base=os.environ.get('SUPABASE_URL','')
+          key=os.environ.get('SUPABASE_SERVICE_ROLE_KEY','')
+          if not key or not base:
+              print('::warning::Database sync blocked: missing credentials')
+              with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f: f.write('Outcome database sync: blocked by missing credentials.\n')
+              raise SystemExit(1)
+          assert base=='https://uiuokfojgmvqjujdavkg.supabase.co'
+          endpoint=base+'/rest/v1/qiso_outcome_observation'
+          headers={'apikey':key,'Authorization':'Bearer '+key,'Content-Type':'application/json'}
+          def call(url, data=None, prefer=None):
+              h=dict(headers)
+              if prefer: h['Prefer']=prefer
+              with urlopen(Request(url,data=data,headers=h),timeout=30) as response:
+                  raw=response.read()
+                  return json.loads(raw) if raw else None
+          rows={}
+          for path in sorted(pathlib.Path('settlements/cohorts').glob('*.json')):
+              report=json.loads(path.read_text())
+              assert len(report['settled'])==report['settled_count']
+              for x in report['settled']:
+                  event=x['key']
+                  if x.get('source')!='espn' or not re.fullmatch(r'(nfl|nba|nhl|cbb|cfb|soccer):[0-9]+',event): continue
+                  h,a=x['home_score'],x['away_score']
+                  assert type(h) is int and type(a) is int and 0<=h<=250 and 0<=a<=250
+                  row={'event':event,'source':'espn','observed_at':report['observed_at'],'home_score':h,'away_score':a,'source_ref':'https://github.com/petekelby77-pixel/Rock-city-read-/blob/backup/qiso-snapshots/settlements/cohorts/'+path.name+'#'+event}
+                  if event in rows:
+                      assert (h,a)==(rows[event]['home_score'],rows[event]['away_score']), 'Conflicting score evidence'
+                      if row['observed_at']>=rows[event]['observed_at']: continue
+                  rows[event]=row
+          verified=0
+          for row in rows.values():
+              query=urlencode({'event':'eq.'+row['event'],'source':'eq.espn','select':'event,home_score,away_score'})
+              existing=call(endpoint+'?'+query)
+              if not existing:
+                  call(endpoint+'?on_conflict=event,source,observed_at',json.dumps([row]).encode(),'resolution=ignore-duplicates,return=minimal')
+                  existing=call(endpoint+'?'+query)
+              assert existing and all((x['home_score'],x['away_score'])==(row['home_score'],row['away_score']) for x in existing), 'Outcome readback mismatch'
+              verified+=1
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f: f.write(f'Outcome database sync: {verified} unique games verified by readback.\n')
+          print('Verified stored games:',verified)
+          PY
