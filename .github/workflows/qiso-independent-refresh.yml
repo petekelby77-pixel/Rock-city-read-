@@ -51,6 +51,13 @@ jobs:
           path: independent-output/*.json
           if-no-files-found: error
           retention-days: 7
+      - name: Preserve final-score cache
+        uses: actions/upload-artifact@v4
+        with:
+          name: qiso-final-score-cache
+          path: qiso-engine/data/espn_cache/*.csv
+          if-no-files-found: error
+          retention-days: 1
       - name: Validate and publish verified forecast
         continue-on-error: true
         shell: bash
@@ -91,6 +98,10 @@ jobs:
         with:
           name: qiso-independent-report
           path: ${{ runner.temp }}/verified-report
+      - uses: actions/download-artifact@v4
+        with:
+          name: qiso-final-score-cache
+          path: ${{ runner.temp }}/verified-scores
       - name: Update independent public feed
         shell: bash
         run: |
@@ -148,3 +159,92 @@ jobs:
           git add qiso-public/independent-latest.json qiso-public/forecast-archive
           git commit -m "Publish verified independent forecast feed"
           git push origin HEAD:backup/qiso-snapshots
+      - name: Settle archived forecasts against verified ESPN finals
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import csv, datetime as dt, json, math, os, pathlib
+          root = pathlib.Path('qiso-public/forecast-archive')
+          out = pathlib.Path('settlements')
+          cohorts = out / 'cohorts'
+          cohorts.mkdir(parents=True, exist_ok=True)
+          now = dt.datetime.now(dt.timezone.utc)
+          stamp = now.isoformat()
+          def save(path, value):
+              path.write_text(json.dumps(value, allow_nan=False, separators=(',', ':'))+'\n')
+          def instant(value):
+              return dt.datetime.fromisoformat(value.replace('Z','+00:00'))
+          finals = {}
+          for path in pathlib.Path(os.environ['RUNNER_TEMP'], 'verified-scores').glob('*.csv'):
+              if path.stem not in {'nfl','nba','nhl','cbb','cfb','soccer'}:
+                  continue
+              with path.open(newline='') as handle:
+                  for row in csv.DictReader(handle):
+                      if row.get('source') != 'espn' or row.get('sport') != path.stem:
+                          continue
+                      try:
+                          h,a = float(row['home_score']),float(row['away_score'])
+                          if not all(math.isfinite(x) and x.is_integer() and 0<=x<=250 for x in (h,a)):
+                              continue
+                          if instant(row['start_utc']) >= now:
+                              continue
+                      except (ValueError, KeyError):
+                          continue
+                      key = (path.stem,str(row['event_id']))
+                      entry = (row['home_team'],row['away_team'],instant(row['start_utc']),int(h),int(a))
+                      if key in finals and finals[key] != entry:
+                          raise ValueError('Conflicting final: '+str(key))
+                      finals[key]=entry
+          assert finals, 'No verified finals in cache'
+          index_path = out/'index.json'
+          prior = json.loads(index_path.read_text()).get('cohorts',[]) if index_path.exists() else []
+          index = {item['archive']:item for item in prior}
+          for path in sorted(root.glob('*.json')):
+              payload=json.loads(path.read_text())
+              generated=instant(payload['generated_at_utc'])
+              settled=[]; pending=[]; errors=[]; hits=[]; briers=[]; losses=[]
+              for f in payload['forecasts']:
+                  key=(f['sport'],str(f['event_id']))
+                  label=':'.join(key)
+                  start=instant(f['start_utc'])
+                  probs=[f['p_home'],f['p_draw'],f['p_away']]
+                  assert f['pregame_verified'] is True and generated<start
+                  assert all(math.isfinite(p) and 0<=p<=1 for p in probs) and abs(sum(probs)-1)<1e-8
+                  actual=finals.get(key)
+                  if actual is None or start>=now:
+                      pending.append({'key':label,'reason':'awaiting matched verified final'})
+                      continue
+                  if actual[:3]!=(str(f['home_team']),str(f['away_team']),start):
+                      pending.append({'key':label,'reason':'identity or kickoff mismatch'})
+                      errors.append(label+': identity or kickoff mismatch')
+                      continue
+                  h,a=actual[3:]
+                  y=0 if h>a else 2 if a>h else 1
+                  briers.append(sum((p-(i==y))**2 for i,p in enumerate(probs)))
+                  losses.append(-math.log(max(probs[y],1e-15)))
+                  if probs.count(max(probs))==1:
+                      hits.append(int(probs.index(max(probs))==y))
+                  settled.append({'key':label,'home_score':h,'away_score':a,'outcome':['home','draw','away'][y],'p_home':probs[0],'p_draw':probs[1],'p_away':probs[2],'source':'espn','start_utc':f['start_utc']})
+              n=len(settled); total=len(payload['forecasts'])
+              report={'generated_at_utc':payload['generated_at_utc'],'observed_at':stamp,'forecast_count':total,'settled_count':n,'pending_count':len(pending),'void_count':0,'voided':[],'accuracy_sample':len(hits),'accuracy':sum(hits)/len(hits) if hits else None,'brier_3way':sum(briers)/n if n else None,'log_loss':sum(losses)/n if n else None,'settled':settled,'pending':pending,'source_errors':errors,'requests':0,'observations':len(finals)}
+              target=cohorts/path.name
+              if target.exists():
+                  old=json.loads(target.read_text())
+                  old_results={v['key']:(v['home_score'],v['away_score']) for v in old['settled']}
+                  new_results={v['key']:(v['home_score'],v['away_score']) for v in settled}
+                  if any(new_results.get(k)!=v for k,v in old_results.items()):
+                      print('Preserving earlier evidence:',path.name)
+                      continue
+              save(target,report)
+              index[path.name]={'archive':path.name,'generated_at_utc':payload['generated_at_utc'],'forecast_count':total,'settled_count':n,'pending_count':len(pending),'source_errors':len(errors)}
+          ordered=sorted(index.values(),key=lambda x:instant(x['generated_at_utc']),reverse=True)
+          save(index_path,{'observed_at':stamp,'archive_count':len(ordered),'cohorts':ordered})
+          print('Settlement cohorts:',len(ordered))
+          PY
+          git add settlements
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish matched final scores and prospective accuracy"
+            git push origin HEAD:backup/qiso-snapshots
+          fi
+
