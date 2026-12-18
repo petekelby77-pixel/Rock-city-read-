@@ -174,3 +174,19 @@ html,body,.rcr-shell {background-color:#0c0e10;background-image:var(--rcr-carbon
   background-position:var(--rcr-carbon-position);
 }
 .rcr-shell .rcr-main {background-color:transparent;}
+
+
+/* RCR metallic typography: copper identity, electric blue intelligence. */
+.rcr-shell :is(h1,h2,h3,h4,.rcr-sidebar-title),.rcr-shell .rcr-nav button:not([aria-current="page"]),.rcr-shell .rcr-subnav button:not([aria-current="page"]),.rcr-shell .rcr-home-links button {
+  color:#ffc092;font-weight:750;letter-spacing:.045em;
+  text-shadow:0 1px 1px #34180b,0 0 9px #ff945044;
+}
+.rcr-shell :is(h1,h2,h3,h4,.rcr-sidebar-title):not([class*="text-red"]):not([class*="text-green"]):not([class*="text-emerald"]) {
+  background-image:linear-gradient(180deg,#fff1d7 0%,#ffca98 32%,#c7723e 52%,#ffbf87 72%,#ffe4c5 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;
+}
+.rcr-shell main :is(.rcr-kpi > span,.rcr-command h2,.rcr-command h3,.rcr-visual h2) {
+  color:#a9eaff;background-image:linear-gradient(180deg,#e5fbff,#76d9ff 38%,#258ce9 58%,#a0eaff 85%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;
+}
+.rcr-shell main :is(.rcr-kpi > span,.rcr-command h2,.rcr-command h3,.rcr-visual h2) svg {color:#54c7ff;}
