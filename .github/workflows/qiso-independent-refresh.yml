@@ -250,7 +250,7 @@ jobs:
 
 
       - name: Sync verified outcomes to permanent database
-        continue-on-error: true
+        continue-on-error: false
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
@@ -264,7 +264,7 @@ jobs:
           base=os.environ.get('SUPABASE_URL','')
           key=os.environ.get('SUPABASE_SERVICE_ROLE_KEY','')
           if not key or not base:
-              print('::warning::Database sync blocked: missing credentials')
+              print('::error::Database sync blocked: missing credentials')
               with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f: f.write('Outcome database sync: blocked by missing credentials.\n')
               raise SystemExit(1)
           assert base=='https://uiuokfojgmvqjujdavkg.supabase.co'
