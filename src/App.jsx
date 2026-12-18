@@ -17,6 +17,7 @@ import { DATASETS, DEFAULT_SOURCE, REAL_AVAILABLE, REAL_META } from './data/data
 import { americanToDecimal, decimalToAmerican } from './lib/odds.js';
 
 const TABS = [
+  { id: 'home', label: 'Home', icon: Cpu },
   { id: 'slate', label: 'Live Predictions', icon: TrendingUp },
   { id: 'intuition', label: 'Intuition Lab', icon: Target },
   { id: 'calculator', label: 'Calculator', icon: Calculator },
@@ -27,12 +28,20 @@ const TABS = [
   { id: 'architecture', label: 'System & Data', icon: Cpu }
 ];
 
+const DEPARTMENTS = [
+  {id:'home',label:'Home',icon:Cpu,tabs:['home']},
+  {id:'slate',label:'Predictions',icon:TrendingUp,tabs:['slate','calculator','parlay']},
+  {id:'calibration',label:'Performance',icon:Target,tabs:['calibration','archive']},
+  {id:'intuition',label:'Intuition Lab',icon:Target,tabs:['intuition']},
+  {id:'research',label:'Research',icon:FlaskConical,tabs:['research','architecture','tools','graphics']}
+];
+TABS.push({id:'tools',label:'Command Center',icon:Cpu},{id:'graphics',label:'Intelligence Graphics',icon:TrendingUp});
 const initialSource = () => {
   const h = typeof window !== 'undefined' ? window.location.hash.replace('#', '') : '';
   const q = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('tab') : null;
   const path = typeof window !== 'undefined' ? window.location.pathname.replace(/\/+$/, '') : '';
   const route = path === '/intuition' ? 'intuition' : null;
-  const tab = route || (TABS.some(t => t.id === q) ? q : TABS.some(t => t.id === h) ? h : 'slate');
+  const tab = route || (TABS.some(t => t.id === q) ? q : TABS.some(t => t.id === h) ? h : 'home');
   return { source: h === 'mock' ? 'mock' : 'real', tab };
 };
 
@@ -80,7 +89,7 @@ export default function App() {
   const navigateTab = (tab) => {
     setActiveTab(tab);
     setSelectedMatchup(null);
-    requestAnimationFrame(() => document.getElementById('rcr-active-content')?.scrollIntoView({block:'start',behavior:'auto'}));
+    requestAnimationFrame(() => window.scrollTo({top:0,behavior:'auto'}));
   };
 
   const closeModal = useCallback(() => setSelectedMatchup(null), []);
@@ -106,9 +115,12 @@ export default function App() {
 
   const isReal = source === 'real';
   const outage = isReal && engine.status !== 'connected';
+  const department = DEPARTMENTS.find(d=>d.tabs.includes(activeTab)) || DEPARTMENTS[0];
+  const historicalAccuracy = data.kpis.find(k=>/accuracy/i.test(k.label));
 
   return (
     <div className="rcr-shell min-h-screen bg-[#0B0F17] text-slate-100 font-sans selection:bg-cyan-500/30 selection:text-cyan-200 flex flex-col">
+      <style>{` .rcr-mobile-nav{display:none}.rcr-home-hero{padding:12px 0 18px}.rcr-home-hero h2{font-size:clamp(24px,4vw,38px);font-weight:700;color:#f9edce}.rcr-home-hero p{font-size:12px;color:#c5bca8}.rcr-home .rcr-overview{grid-template-columns:repeat(3,minmax(0,1fr))}.rcr-home-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.rcr-home-links button,.rcr-subnav button{border:1px solid #8d7040;border-radius:9px;background:#15130f;color:#f1d8a0;padding:10px;min-height:48px;cursor:pointer}.rcr-home-links button{display:flex;align-items:center;gap:7px;text-align:left}.rcr-home-links button span:last-child{margin-left:auto}.rcr-subnav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}.rcr-subnav button[aria-current=page]{background:#4a3719;border-color:#f0cf83}.rcr-active-heading{margin-bottom:10px}.rcr-active-heading h2{font-size:21px;font-weight:700}.rcr-active-heading p{font-size:12px;color:#bdb5a6}.rcr-home .rcr-kpi strong{overflow-wrap:anywhere;font-size:clamp(17px,3vw,28px)}@media(max-width:900px){.rcr-sidebar{display:none!important}.rcr-shell{padding-bottom:calc(76px + env(safe-area-inset-bottom))}.rcr-mobile-nav{position:fixed;z-index:35;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#0c0d0e;border-top:1px solid #b29352;padding:5px 4px calc(5px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px #0008}.rcr-mobile-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:52px;color:#bbb7ad;font-size:10px;line-height:1.1;text-align:center;border-radius:7px}.rcr-mobile-nav button[aria-current=page]{color:#f9d78b;background:#302617}.rcr-home .rcr-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.rcr-home .rcr-overview>div:last-child{grid-column:1/-1}.rcr-header .rcr-logo-frame{width:42px;height:42px}.rcr-header>div{padding-top:8px;padding-bottom:8px}}`}</style>
       <header className="rcr-header border-b border-[#1E293B] bg-[#0D131F]/90 backdrop-blur-md sticky top-0 z-30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
@@ -180,9 +192,9 @@ export default function App() {
         <aside className="rcr-sidebar">
           <div className="rcr-sidebar-title">COMMAND CENTER</div>
           <nav aria-label="QISO navigation" className="rcr-nav flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
-            {TABS.map((tab) => {
+            {DEPARTMENTS.map((tab) => {
               const Icon = tab.icon;
-              const isActive = activeTab === tab.id;
+              const isActive = department.id === tab.id;
               return (
                 <button
                   key={tab.id}
@@ -200,16 +212,18 @@ export default function App() {
               );
             })}
           </nav>
-          <div className="rcr-sidebar-brand" aria-hidden="true"><CrownMark id="sidebar-crown"/></div>
+          
         </aside>
       <main className="rcr-main flex-1 w-full px-4 sm:px-6 lg:px-8 py-6">
-        <div id="rcr-active-content" className="rcr-active-heading"><h2>{TABS.find(t=>t.id===activeTab)?.label}</h2><p>Choose a section or tap a game to explore.</p></div>
-        <nav aria-label="Sports filters" className="flex flex-wrap gap-2 mb-5" >
+        <div id="rcr-active-content" className="rcr-active-heading"><h2>{TABS.find(t=>t.id===activeTab)?.label}</h2><p>{activeTab==='home'?'Your research at a glance.':'Explore this department.'}</p></div>
+        {department.tabs.length>1 && <nav aria-label="Department tools" className="rcr-subnav">{department.tabs.map(id=><button key={id} type="button" aria-current={activeTab===id?'page':undefined} onClick={()=>navigateTab(id)}>{TABS.find(t=>t.id===id)?.label}</button>)}</nav>}
+        {activeTab==='home' && <section aria-label="Home overview" className="rcr-home"><div className="rcr-home-hero"><p className="rcr-gold">QISO • RESEARCH DASHBOARD</p><h2>Today at a glance</h2><p>Pacific time · {new Date().toLocaleDateString('en-US',{timeZone:'America/Los_Angeles'})} · {isReal?'Real data':'Illustrative demo'}</p></div><div className="rcr-overview"><div className="rcr-kpi"><span>UPCOMING FORECASTS</span><strong>{outage?'—':data.modelOnly.length+data.matchups.length}</strong><small>{outage?'Live feed unavailable':'All upcoming games, not only today'}</small></div><div className="rcr-kpi"><span>HISTORICAL ACCURACY</span><strong>{historicalAccuracy?.value??'—'}</strong><small>{historicalAccuracy?.note??'See performance report'}</small></div><div className="rcr-kpi"><span>ENGINE STATUS</span><strong>{!isReal?'Demo':engine.status==='connected'?'Connected':engine.status==='loading'?'Checking':'Offline'}</strong><small>{snap?.generatedAt?new Date(snap.generatedAt).toLocaleString():'No live snapshot confirmed'}</small></div></div><div className="rcr-home-links">{DEPARTMENTS.filter(d=>d.id!=='home').map(d=><button key={d.id} onClick={()=>navigateTab(d.id)}><d.icon size={20}/><span>{d.label}</span><span aria-hidden="true">›</span></button>)}</div></section>}
+        {activeTab==='slate' && <nav aria-label="Sports filters" className="flex flex-wrap gap-2 mb-5" >
           {[[ "ALL","All Sports"],["NBA","NBA"],["NFL","NFL"],["NHL","NHL"],["CBB","College Basketball"],["CFB","College Football"],["SOCCER","Soccer"]].map(([id,label]) => (
             <button key={id} type="button" aria-pressed={activeTab === 'slate' && selectedSport === id} onClick={() => {setSelectedSport(id);setActiveTab('slate');setSelectedMatchup(null);}} className={`rounded-lg border px-3 py-2 text-xs sm:text-sm font-semibold transition-colors ${activeTab === 'slate' && selectedSport === id ? 'border-amber-400/60 bg-amber-400/10 text-amber-200' : 'border-slate-700 bg-slate-900 text-slate-300 hover:border-amber-400/40'}`}>{label}</button>
           ))}
-        </nav>
-        {activeTab === 'slate' && <CommandCenter data={data} meta={{...REAL_META,engineStatus:engine.status,engineGeneratedAt:snap?.generatedAt}} onTab={setActiveTab} onSport={sport=>{setSelectedSport(sport);setActiveTab('slate');}} onInspect={setSelectedMatchup}/>}
+        </nav>}
+        {activeTab === 'tools' && <CommandCenter data={data} meta={{...REAL_META,engineStatus:engine.status,engineGeneratedAt:snap?.generatedAt}} onTab={setActiveTab} onSport={sport=>{setSelectedSport(sport);setActiveTab('slate');}} onInspect={setSelectedMatchup}/>}
         {activeTab === 'slate' && !outage && (
           <section className="rcr-overview" aria-label="Dataset overview">
             <div className="rcr-kpi"><span>QUOTED MATCHUPS</span><strong>{data.matchups.length}</strong><small>Market quotes in selected dataset</small></div>
@@ -218,12 +232,12 @@ export default function App() {
             <div className="rcr-kpi"><span>DATA SOURCE</span><strong className={isReal ? 'text-emerald-400' : 'text-amber-400'}>{isReal ? 'REAL' : 'MOCK'}</strong><small>{isReal ? (snap ? 'Engine snapshot' : 'Stored snapshot') : 'Illustrative demo'}</small></div>
           </section>
         )}
-        {activeTab === 'slate' && !outage && <IntelligenceGraphics data={data} onInspect={setSelectedMatchup} />}
+        {activeTab === 'graphics' && !outage && <IntelligenceGraphics data={data} onInspect={setSelectedMatchup} />}
         {activeTab === 'slate' && (
           <SlateTab data={data} selectedSport={selectedSport} setSelectedSport={setSelectedSport}
                     onInspect={setSelectedMatchup} onSend={handleSendToSimulator} />
         )}
-        {activeTab === 'slate' && outage && <section aria-label="Outage protection" className="my-4"><p className="text-amber-300 mb-3">Live forecasts withheld. Historical backup only — not current predictions.</p><ArchiveTab /></section>}
+        {(activeTab === 'slate' || activeTab === 'graphics') && outage && <section aria-label="Outage protection" className="my-4"><p className="text-amber-300 mb-3">Live forecasts withheld. Historical backup only — not current predictions.</p><ArchiveTab /></section>}
         {activeTab === 'intuition' && <IntuitionPanel snapshot={snap}/>}
         {activeTab === 'calculator' && <CalculatorTab calc={calc} />}
         {activeTab === 'calibration' && <>{isReal && <SettlementPanel />}<CalibrationTab data={data} /></>}
@@ -236,8 +250,9 @@ export default function App() {
 
       <MatchupModal matchup={selectedMatchup} onClose={closeModal} onSend={handleSendToSimulator} />
 
+      <nav className="rcr-mobile-nav" aria-label="Mobile departments">{DEPARTMENTS.map(d=><button type="button" key={d.id} aria-current={department.id===d.id?'page':undefined} onClick={()=>navigateTab(d.id)}><d.icon size={21}/><span>{d.label}</span></button>)}</nav>
       <footer className="rcr-footer border-t border-[#1E293B] bg-[#0B0F17] py-4 px-4 sm:px-6 lg:px-8 mt-10">
-        <div className="rcr-sport-strip"><span className="rcr-gold">{isReal ? "SNAPSHOT" : "DEMO"}</span>{["NFL","NBA","NHL","CBB","CFB","SOCCER"].map(sport => { const available = [...data.matchups, ...data.modelOnly].some(m => m.sport === sport); return <button key={sport} aria-label={'Filter '+sport+' from footer'} type="button" disabled={!available} aria-pressed={activeTab === "slate" && selectedSport === sport} onClick={() => { setSelectedSport(sport); setActiveTab("slate"); window.scrollTo({top:0, behavior:"smooth"}); }} className="rcr-sport-button">{sport}</button>; })}<button type="button" onClick={() => { setActiveTab("calculator"); window.scrollTo({top:0, behavior:"smooth"}); }} className="rcr-simulator">QISO Simulator →</button></div>
+        {activeTab==='slate' && <div className="rcr-sport-strip"><span className="rcr-gold">{isReal ? "SNAPSHOT" : "DEMO"}</span>{["NFL","NBA","NHL","CBB","CFB","SOCCER"].map(sport => { const available = [...data.matchups, ...data.modelOnly].some(m => m.sport === sport); return <button key={sport} aria-label={'Filter '+sport+' from footer'} type="button" disabled={!available} aria-pressed={activeTab === "slate" && selectedSport === sport} onClick={() => { setSelectedSport(sport); setActiveTab("slate"); window.scrollTo({top:0, behavior:"smooth"}); }} className="rcr-sport-button">{sport}</button>; })}<button type="button" onClick={() => { setActiveTab("calculator"); window.scrollTo({top:0, behavior:"smooth"}); }} className="rcr-simulator">QISO Simulator →</button></div>}
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 font-mono">
           <div>ROCK CITY READ — POWERED BY QISO • QUANTITATIVE SPORTS INTELLIGENCE</div>
           <div>EVIDENCE OVER EMOTION • PAPER RESEARCH ONLY, NOT BETTING ADVICE</div>
