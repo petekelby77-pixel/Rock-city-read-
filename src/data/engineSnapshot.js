@@ -53,6 +53,6 @@ export function useEngineSnapshot(enabled){
  window.addEventListener('online',retry);document.addEventListener('visibilitychange',retry);
  return()=>{clearTimeout(id);window.removeEventListener('online',retry);document.removeEventListener('visibilitychange',retry);};
  },[enabled,state.status,revision]);
- const stale=state.snapshot&&clock-Date.parse(state.snapshot.generatedAt)>86400000;
+ const stale=state.snapshot&&clock-Date.parse(state.snapshot.generatedAt)>(state.snapshot.source==='GitHub independent three-hour feed'?4*60*60*1000:86400000);
  return {...state,...(stale?{status:'unavailable',snapshot:null}:state.snapshot?{snapshot:{...state.snapshot,rows:state.snapshot.rows.filter(f=>Date.parse(f.startUtc)>clock)}}:{}),refresh:()=>{setClock(Date.now());setRevision(v=>v+1);}};
 }
