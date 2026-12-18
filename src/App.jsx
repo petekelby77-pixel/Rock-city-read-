@@ -141,7 +141,7 @@ export default function App() {
                     POWERED BY QISO
                   </span>
                 </div>
-                <p className="text-xs text-slate-400 tracking-wide mt-0.5">THE FUTURE OF PREDICTIVE INTELLIGENCE</p>
+                <p className="rcr-brand-tagline" style={{marginTop:6,marginBottom:2,fontFamily:'"Arial Black", "Arial", sans-serif',fontSize:'clamp(11px, 2.9vw, 20px)',fontWeight:900,fontStyle:'italic',letterSpacing:'0.085em',lineHeight:1.25,color:'#f6ad78',backgroundImage:'linear-gradient(178deg,#fff0d7 0%,#f8bc89 24%,#d88750 49%,#8e4225 51%,#f4a96e 76%,#ffd4ad 100%)',WebkitBackgroundClip:'text',backgroundClip:'text',WebkitTextFillColor:'transparent',filter:'drop-shadow(0 0 3px #d78b5366)',overflowWrap:'normal'}}>THE FUTURE OF PREDICTIVE INTELLIGENCE</p>
               </div>
             </div>
 
