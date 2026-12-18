@@ -198,6 +198,11 @@ export default function App() {
         </aside>
       <main className="rcr-main flex-1 w-full px-4 sm:px-6 lg:px-8 py-6">
         <div id="rcr-active-content" className="rcr-active-heading"><h2>{TABS.find(t=>t.id===activeTab)?.label}</h2><p>Choose a section or tap a game to explore.</p></div>
+        <nav aria-label="Sports filters" className="flex flex-wrap gap-2 mb-5" >
+          {[[ "ALL","All Sports"],["NBA","NBA"],["NFL","NFL"],["NHL","NHL"],["CBB","College Basketball"],["CFB","College Football"],["SOCCER","Soccer"]].map(([id,label]) => (
+            <button key={id} type="button" aria-pressed={activeTab === 'slate' && selectedSport === id} onClick={() => {setSelectedSport(id);setActiveTab('slate');setSelectedMatchup(null);}} className={`rounded-lg border px-3 py-2 text-xs sm:text-sm font-semibold transition-colors ${activeTab === 'slate' && selectedSport === id ? 'border-amber-400/60 bg-amber-400/10 text-amber-200' : 'border-slate-700 bg-slate-900 text-slate-300 hover:border-amber-400/40'}`}>{label}</button>
+          ))}
+        </nav>
         {activeTab === 'slate' && <CommandCenter data={data} meta={{...REAL_META,engineStatus:engine.status,engineGeneratedAt:snap?.generatedAt}} onTab={setActiveTab} onSport={sport=>{setSelectedSport(sport);setActiveTab('slate');}} onInspect={setSelectedMatchup}/>}
         {activeTab === 'slate' && !outage && (
           <section className="rcr-overview" aria-label="Dataset overview">
