@@ -70,10 +70,12 @@ export default function App() {
 
   useEffect(() => {
     const url = new URL(window.location.href);
-    if (activeTab === 'intuition') { url.pathname = '/intuition'; url.searchParams.delete('tab'); }
-    else { if (url.pathname.replace(/\/+$/, '') === '/intuition') url.pathname = '/'; url.searchParams.set('tab', activeTab); }
+    if (url.pathname.replace(/\/+$/, '') === '/intuition') url.pathname = '/';
+    url.searchParams.set('tab', activeTab);
+    if (activeTab === 'intuition' && source === 'real') url.hash = 'intuition';
+    else url.hash = source;
     window.history.replaceState(null, '', url);
-  }, [activeTab]);
+  }, [activeTab, source]);
 
   const navigateTab = (tab) => {
     setActiveTab(tab);
