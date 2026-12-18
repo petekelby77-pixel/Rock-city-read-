@@ -158,3 +158,19 @@ html,body,#root{min-height:100%;max-width:100%;}
 .rcr-shell button:focus-visible,.rcr-shell a:focus-visible{outline-color:#ffd1aa}
 @media(max-width:900px){.rcr-header .rcr-logo-frame{width:70px;height:48px;margin-right:0}.rcr-shell .rcr-mobile-nav{border-top:2px solid #ff9b60;box-shadow:0 -2px 12px #f17a3f55;background:#0b0b0c}.rcr-shell .rcr-mobile-nav button[aria-current="page"]{color:#ffc69e;background:#342017;box-shadow:inset 0 1px 0 #ff9d63}.rcr-shell .rcr-home-links button,.rcr-shell .rcr-subnav button{border-color:#a95f38;color:#ffd0ad}}
 @media(prefers-reduced-motion:reduce){.rcr-shell *{animation:none!important}}
+
+
+/* Shared low-contrast carbon-fiber finish across all departments. */
+:root {
+  --rcr-carbon: linear-gradient(135deg,#ffffff05 25%,transparent 25%,transparent 75%,#ffffff05 75%), linear-gradient(135deg,#ffffff05 25%,transparent 25%,transparent 75%,#ffffff05 75%);
+  --rcr-carbon-size: 8px 8px,8px 8px;
+  --rcr-carbon-position: 0 0,4px 4px;
+}
+html,body,.rcr-shell {background-color:#0c0e10;background-image:var(--rcr-carbon);background-size:var(--rcr-carbon-size);background-position:var(--rcr-carbon-position);}
+.rcr-shell .rcr-header,.rcr-shell .rcr-sidebar,.rcr-shell .rcr-footer,.rcr-shell footer,.rcr-shell .rcr-mobile-nav,.rcr-shell .rcr-kpi,.rcr-shell main [class*="bg-[#121826]"],.rcr-shell main [class*="bg-[#0B0F17]"] {
+  background-color:#111316;
+  background-image:var(--rcr-carbon);
+  background-size:var(--rcr-carbon-size);
+  background-position:var(--rcr-carbon-position);
+}
+.rcr-shell .rcr-main {background-color:transparent;}
