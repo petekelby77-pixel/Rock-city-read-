@@ -17,14 +17,14 @@ import { DATASETS, DEFAULT_SOURCE, REAL_AVAILABLE, REAL_META } from './data/data
 import { americanToDecimal, decimalToAmerican } from './lib/odds.js';
 
 const TABS = [
-  { id: 'slate', label: 'Live Slate & Edge Finder', icon: TrendingUp },
-  { id: 'intuition', label: 'Rock City Intuition', icon: Target },
-  { id: 'calculator', label: 'QISO EV & Kelly Calculator', icon: Calculator },
-  { id: 'calibration', label: 'Model Calibration & Performance', icon: Target },
+  { id: 'slate', label: 'Live Predictions', icon: TrendingUp },
+  { id: 'intuition', label: 'Intuition Lab', icon: Target },
+  { id: 'calculator', label: 'Calculator', icon: Calculator },
+  { id: 'calibration', label: 'Accuracy & Results', icon: Target },
   { id: 'research', label: 'Research', icon: FlaskConical },
-  { id: 'archive', label: 'Historical Forecast Archive', icon: Target },
-  { id: 'parlay', label: 'Parlay Card', icon: Ticket },
-  { id: 'architecture', label: 'QISO Architecture Pipeline', icon: Cpu }
+  { id: 'archive', label: 'Forecast Archive', icon: Target },
+  { id: 'parlay', label: 'Paper Cards', icon: Ticket },
+  { id: 'architecture', label: 'System & Data', icon: Cpu }
 ];
 
 const initialSource = () => {
@@ -128,7 +128,7 @@ export default function App() {
               <div className="flex rounded-lg bg-[#0B0F17] p-0.5 border border-[#1E293B] text-[11px] font-mono" role="group" aria-label="Data source">
                 {['real', 'mock'].map((s) => (
                   <button
-                    key={s}
+                    key={s === 'real' ? 'Live' : 'Demo'}
                     onClick={() => switchSource(s)}
                     disabled={!DATASETS[s]}
                     aria-pressed={source === s}
@@ -165,14 +165,14 @@ export default function App() {
           <span className="leading-relaxed">
             {data.banner}
             {isReal && REAL_META.generatedAt ? ` Built ${new Date(REAL_META.generatedAt).toLocaleString()}.` : ''}
-            {isReal && <div className="mt-2"><button className="rcr-refresh" disabled={engine.status==='loading'} onClick={engine.refresh}>{engine.status==='loading'?'Connecting…':'Refresh forecast connection'}</button> <span role="status">{engine.status==='connected'?'Engine connected · '+snap.rows.length+' upcoming forecasts':engine.status==='unavailable'?'Engine unavailable or stale · archived fallback':'Checking engine'}</span></div>}
+            {isReal && <div className="mt-2"><button className="rcr-refresh" disabled={engine.status==='loading'} onClick={engine.refresh}>{engine.status==='loading'?'Connecting…':'Refresh predictions'}</button> <span role="status">{engine.status==='connected'?'Engine connected · '+snap.rows.length+' upcoming forecasts':engine.status==='unavailable'?'Engine unavailable or stale · archived fallback':'Checking engine'}</span></div>}
           </span>
         </div>
       </div>
 
-      <div className="rcr-workspace">
+      <div className="rcr-workspace" style={{backgroundImage: "radial-gradient(ellipse at 85% 0%, rgba(184,155,89,.09), transparent 45%)"}}>
         <aside className="rcr-sidebar">
-          <div className="rcr-sidebar-title">QISO TERMINAL</div>
+          <div className="rcr-sidebar-title">COMMAND CENTER</div>
           <nav aria-label="QISO navigation" className="rcr-nav flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
             {TABS.map((tab) => {
               const Icon = tab.icon;
@@ -184,11 +184,11 @@ export default function App() {
                   aria-current={isActive ? 'page' : undefined}
                   className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-all cursor-pointer ${
                     isActive
-                      ? 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/40 shadow-sm shadow-cyan-500/10'
+                      ? 'bg-amber-400/10 text-amber-200 border border-amber-400/40 shadow-sm shadow-amber-400/10'
                       : 'text-slate-400 hover:text-slate-200 hover:bg-[#121826] border border-transparent'
                   }`}
                 >
-                  <Icon className={`w-4 h-4 ${isActive ? 'text-cyan-400' : 'text-slate-500'}`} />
+                  <Icon className={`w-4 h-4 ${isActive ? 'text-amber-300' : 'text-slate-500'}`} />
                   <span>{tab.label}</span>
                 </button>
               );
@@ -197,7 +197,7 @@ export default function App() {
           <div className="rcr-sidebar-brand" aria-hidden="true"><CrownMark id="sidebar-crown"/></div>
         </aside>
       <main className="rcr-main flex-1 w-full px-4 sm:px-6 lg:px-8 py-6">
-        <div id="rcr-active-content" className="rcr-active-heading"><h2>{TABS.find(t=>t.id===activeTab)?.label}</h2><p>Interactive workspace · tap a section or game to explore</p></div>
+        <div id="rcr-active-content" className="rcr-active-heading"><h2>{TABS.find(t=>t.id===activeTab)?.label}</h2><p>Choose a section or tap a game to explore.</p></div>
         {activeTab === 'slate' && <CommandCenter data={data} meta={{...REAL_META,engineStatus:engine.status,engineGeneratedAt:snap?.generatedAt}} onTab={setActiveTab} onSport={sport=>{setSelectedSport(sport);setActiveTab('slate');}} onInspect={setSelectedMatchup}/>}
         {activeTab === 'slate' && !outage && (
           <section className="rcr-overview" aria-label="Dataset overview">
