@@ -22,7 +22,17 @@ const metricsFor = (m) => {
   return { evPct: k.ev * 100, rawEdge: (m.qisoWinProb - m.marketNoVigProb) * 100, dec: k.dec };
 };
 
+const dayKey = value => { const d = new Date(value); if (!value || !Number.isFinite(d.getTime())) return null; return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).format(d); };
+const dateLabel = key => new Date(key+'T12:00:00Z').toLocaleDateString('en-US',{timeZone:'America/Los_Angeles',weekday:'short',month:'short',day:'numeric'});
+
 export default function SlateTab({ data, selectedSport, setSelectedSport, onInspect, onSend }) {
+  const [selectedDate,setSelectedDate]=useState('ALL');
+  const today=dayKey(Date.now());
+  const tomorrow=dayKey(Date.now()+86400000);
+  const dateRows=[...data.matchups,...data.modelOnly].filter(m=>selectedSport==='ALL'||m.sport===selectedSport);
+  const dates=[...new Set([today,tomorrow,...dateRows.map(m=>dayKey(m.startUtc)).filter(Boolean)])].sort();
+  const dateMatches=m=>selectedDate==='ALL'||dayKey(m.startUtc)===selectedDate;
+  React.useEffect(()=>{setSelectedDate('ALL');setLimit(20);},[selectedSport]);
   const [sortBy, setSortBy] = useState('time');
   const [onlyPositive, setOnlyPositive] = useState(false);
   const [limit, setLimit] = useState(20);
@@ -40,16 +50,16 @@ export default function SlateTab({ data, selectedSport, setSelectedSport, onInsp
   );
 
   const cards = useMemo(() => {
-    let list = data.matchups.filter((m) => (selectedSport === 'ALL' || m.sport === selectedSport) && matches(m)).map((m) => ({ m, x: metricsFor(m) }));
+    let list = data.matchups.filter((m) => (selectedSport === 'ALL' || m.sport === selectedSport) && dateMatches(m) && matches(m)).map((m) => ({ m, x: metricsFor(m) }));
     if (onlyPositive) list = list.filter(({ x }) => x.evPct > 0);
     if (sortBy === 'ev') list.sort((a, b) => b.x.evPct - a.x.evPct);
     if (sortBy === 'edge') list.sort((a, b) => b.x.rawEdge - a.x.rawEdge);
     return list;
-  }, [data, selectedSport, sortBy, onlyPositive, query]);
+  }, [data, selectedSport, selectedDate, sortBy, onlyPositive, query]);
 
   const modelOnly = useMemo(
-    () => data.modelOnly.filter(m => (selectedSport === 'ALL' || m.sport === selectedSport) && matches(m) && (!watchOnly||watch.includes(m.id))).sort((a,b)=>modelSort==='prob'?Math.max(b.pAway,b.pHome,b.pDraw||0)-Math.max(a.pAway,a.pHome,a.pDraw||0):Date.parse(a.startUtc)-Date.parse(b.startUtc)),
-    [data, selectedSport, query, modelSort, watchOnly, watch]
+    () => data.modelOnly.filter(m => (selectedSport === 'ALL' || m.sport === selectedSport) && dateMatches(m) && matches(m) && (!watchOnly||watch.includes(m.id))).sort((a,b)=>modelSort==='prob'?Math.max(b.pAway,b.pHome,b.pDraw||0)-Math.max(a.pAway,a.pHome,a.pDraw||0):Date.parse(a.startUtc)-Date.parse(b.startUtc)),
+    [data, selectedSport, selectedDate, query, modelSort, watchOnly, watch]
   );
   const shownModelOnly = modelOnly.slice(0,limit);
 
@@ -82,7 +92,11 @@ export default function SlateTab({ data, selectedSport, setSelectedSport, onInsp
         </div>
       </div>
 
-      <div className="rcr-forecast-filter"><label>Find a team<input type="search" value={query} onChange={e=>{setQuery(e.target.value);setLimit(20);}} placeholder="Search Raiders, Lakers..." /></label><label>Model forecast order<select value={modelSort} onChange={e=>{setModelSort(e.target.value);setLimit(20);}}><option value="time">Start time</option><option value="prob">Highest model probability</option></select></label><button type="button" onClick={()=>{setQuery("");setSelectedSport("ALL");setLimit(20);setOnlyPositive(false);setModelSort("time");setSortBy("time");setWatchOnly(false);}}>Reset filters</button></div>
+      <nav aria-label="Game dates (Pacific time)" className="flex flex-wrap gap-2" >
+        {['ALL',...dates].map(day=><button type="button" key={day} aria-pressed={selectedDate===day} onClick={()=>{setSelectedDate(day);setLimit(20);setDetailId(null);}} className={`rounded-lg border px-3 py-2 text-xs font-semibold ${selectedDate===day?'border-amber-400/60 bg-amber-400/10 text-amber-200':'border-slate-700 text-slate-300'}`}>{day==='ALL'?'All dates':day===today?'Today · '+dateLabel(day):day===tomorrow?'Tomorrow · '+dateLabel(day):dateLabel(day)}{day!=='ALL'?' ('+dateRows.filter(m=>dayKey(m.startUtc)===day).length+')':''}</button>)}
+      </nav>
+      <p className="text-xs text-slate-400">Game dates in Pacific time. Only available forecasts are shown; started games may be excluded.</p>
+      <div className="rcr-forecast-filter"><label>Find a team<input type="search" value={query} onChange={e=>{setQuery(e.target.value);setLimit(20);}} placeholder="Search Raiders, Lakers..." /></label><label>Model forecast order<select value={modelSort} onChange={e=>{setModelSort(e.target.value);setLimit(20);}}><option value="time">Start time</option><option value="prob">Highest model probability</option></select></label><button type="button" onClick={()=>{setQuery("");setSelectedDate("ALL");setSelectedSport("ALL");setLimit(20);setOnlyPositive(false);setModelSort("time");setSortBy("time");setWatchOnly(false);}}>Reset filters</button></div>
       <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-slate-400">
         <label className="flex items-center gap-2">
           <span>SORT</span>
@@ -207,6 +221,7 @@ export default function SlateTab({ data, selectedSport, setSelectedSport, onInsp
         </div>
       )}
 
+      {selectedDate!=='ALL' && !cards.length && !modelOnly.length && <EmptyState>No available forecasts for this date and sport.</EmptyState>}
       {(modelOnly.length > 0 || watchOnly) && (
         <div className="bg-[#121826] border border-[#1E293B] rounded-xl p-4">
           <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
