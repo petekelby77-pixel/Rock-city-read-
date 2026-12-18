@@ -130,11 +130,21 @@ jobs:
           if target.exists():
               old = json.loads(target.read_text())
               assert generated > datetime.datetime.fromisoformat(old['generated_at_utc']), 'Refusing stale replacement'
+          archive = pathlib.Path('qiso-public/forecast-archive')
+          archive.mkdir(parents=True, exist_ok=True)
+          def preserve(payload):
+              stamp = datetime.datetime.fromisoformat(payload['generated_at_utc']).astimezone(datetime.timezone.utc).strftime('%Y-%m-%dT%H%M%S.%fZ')
+              dest = archive / (stamp + '.json')
+              if not dest.exists():
+                  dest.write_text(json.dumps(payload,allow_nan=False,separators=(',',':'))+'\n')
+          if target.exists():
+              preserve(old)
+          preserve(public)
           target.write_text(json.dumps(public,allow_nan=False,separators=(',',':'))+'\n')
           print('Public feed validated:',len(rows),'forecasts')
           PY
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add qiso-public/independent-latest.json
+          git add qiso-public/independent-latest.json qiso-public/forecast-archive
           git commit -m "Publish verified independent forecast feed"
           git push origin HEAD:backup/qiso-snapshots
