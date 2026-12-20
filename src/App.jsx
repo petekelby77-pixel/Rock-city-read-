@@ -124,7 +124,13 @@ export default function App() {
 
   return (
     <div className="rcr-shell min-h-screen bg-[#0B0F17] text-slate-100 font-sans selection:bg-cyan-500/30 selection:text-cyan-200 flex flex-col">
-      <style>{` .rcr-mobile-nav{display:none}.rcr-home-hero{padding:12px 0 18px}.rcr-home-hero h2{font-size:clamp(24px,4vw,38px);font-weight:700;color:#f9edce}.rcr-home-hero p{font-size:12px;color:#c5bca8}.rcr-home .rcr-overview{grid-template-columns:repeat(3,minmax(0,1fr))}.rcr-subnav button{border:1px solid #8d7040;border-radius:9px;background:#15130f;color:#f1d8a0;padding:10px;min-height:48px;cursor:pointer}.rcr-section-picker{display:none}.rcr-subnav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}.rcr-subnav button[aria-current=page]{background:#4a3719;border-color:#f0cf83}.rcr-active-heading{margin-bottom:10px}.rcr-active-heading h2{font-size:21px;font-weight:700}.rcr-active-heading p{font-size:12px;color:#bdb5a6}.rcr-home .rcr-kpi strong{overflow-wrap:anywhere;font-size:clamp(17px,3vw,28px)}@media(max-width:900px){.rcr-sidebar{display:none!important}.rcr-shell .rcr-subnav,.rcr-shell .rcr-sport-strip{display:none}.rcr-section-picker{display:grid;gap:4px;margin:8px 0 16px;color:#f1d8a0;font-size:12px}.rcr-section-picker select{width:100%;min-height:44px;border:1px solid #8d7040;border-radius:9px;background:#15130f;color:inherit;padding:8px 10px;font-size:16px}.rcr-shell{padding-bottom:calc(76px + env(safe-area-inset-bottom))}.rcr-mobile-nav{position:fixed;z-index:35;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#0c0d0e;border-top:1px solid #b29352;padding:5px 4px calc(5px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px #0008}.rcr-mobile-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:52px;color:#bbb7ad;font-size:10px;line-height:1.1;text-align:center;border-radius:7px}.rcr-mobile-nav button[aria-current=page]{color:#f9d78b;background:#302617}.rcr-home .rcr-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.rcr-home .rcr-overview>div:last-child{grid-column:1/-1}.rcr-header .rcr-logo-frame{min-width:0;min-height:0}.rcr-header>div{padding-top:8px;padding-bottom:8px}}`}</style>
+      <style>{` .rcr-mobile-nav{display:none}.rcr-home-hero{padding:12px 0 18px}.rcr-home-hero h2{font-size:clamp(24px,4vw,38px);font-weight:700;color:#f9edce}.rcr-home-hero p{font-size:12px;color:#c5bca8}.rcr-home .rcr-overview{grid-template-columns:repeat(3,minmax(0,1fr))}.rcr-subnav button{border:1px solid #8d7040;border-radius:9px;background:#15130f;color:#f1d8a0;padding:10px;min-height:48px;cursor:pointer}.rcr-section-picker{display:none}.rcr-subnav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}.rcr-subnav button[aria-current=page]{background:#4a3719;border-color:#f0cf83}.rcr-active-heading{margin-bottom:10px}.rcr-active-heading h2{font-size:21px;font-weight:700}.rcr-active-heading p{font-size:12px;color:#bdb5a6}.rcr-home .rcr-kpi strong{overflow-wrap:anywhere;font-size:clamp(17px,3vw,28px)}@media(max-width:900px){.rcr-sidebar{display:none!important}.rcr-shell .rcr-subnav,.rcr-shell .rcr-sport-strip{display:none}.rcr-section-picker{display:grid;gap:4px;margin:8px 0 16px;color:#f1d8a0;font-size:12px}.rcr-chip-control{position:relative;display:block;margin:0 6px}
+.rcr-chip-control::before,.rcr-chip-control::after{content:"";position:absolute;top:9px;bottom:9px;width:7px;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0 3px,#58bdff 3px 5px,transparent 5px 8px);filter:drop-shadow(0 0 2px #2e8dd9)}
+.rcr-chip-control::before{left:-6px}.rcr-chip-control::after{right:-6px}
+.rcr-chip-control select{display:block;width:100%;min-height:44px;border:1px solid #c08b55;border-radius:6px;background:linear-gradient(145deg,#25201a,#0c0d10 55%,#1d1712);color:#ffe2b3;padding:8px 12px;font-size:16px;box-shadow:inset 0 0 0 2px #0b0c0e,inset 0 0 0 3px #614326;color-scheme:dark}
+.rcr-chip-control select:focus-visible{outline:2px solid #74c8ff;outline-offset:3px}
+.rcr-shell .rcr-mobile-nav button[aria-current="page"]{border:1px solid #be8855;border-radius:6px;background:linear-gradient(150deg,#342619,#131215 65%);box-shadow:inset 0 0 0 2px #121013,inset 0 0 0 3px #624224}
+.rcr-shell .rcr-mobile-nav button[aria-current="page"] svg{color:#83d0ff}.rcr-shell{padding-bottom:calc(76px + env(safe-area-inset-bottom))}.rcr-mobile-nav{position:fixed;z-index:35;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#0c0d0e;border-top:1px solid #b29352;padding:5px 4px calc(5px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px #0008}.rcr-mobile-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:52px;color:#bbb7ad;font-size:10px;line-height:1.1;text-align:center;border-radius:7px}.rcr-mobile-nav button[aria-current=page]{color:#f9d78b;background:#302617}.rcr-home .rcr-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.rcr-home .rcr-overview>div:last-child{grid-column:1/-1}.rcr-header .rcr-logo-frame{min-width:0;min-height:0}.rcr-header>div{padding-top:8px;padding-bottom:8px}}`}</style>
       <header className="rcr-header border-b border-[#1E293B] bg-[#0D131F]/90 backdrop-blur-md sticky top-0 z-30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
@@ -231,11 +237,13 @@ export default function App() {
             <nav aria-label="Department tools" className="rcr-subnav">{department.tabs.map(id=><button key={id} type="button" aria-current={activeTab===id?'page':undefined} onClick={()=>navigateTab(id)}>{TABS.find(t=>t.id===id)?.label}</button>)}</nav>
             <label className="rcr-section-picker">
               {department.label} pages
-              <select value={activeTab} onChange={event => navigateTab(event.target.value)}>
-                {department.tabs.map(id => (
-                  <option key={id} value={id}>{TABS.find(tab => tab.id === id)?.label}</option>
-                ))}
-              </select>
+              <span className="rcr-chip-control">
+                <select value={activeTab} onChange={event => navigateTab(event.target.value)}>
+                  {department.tabs.map(id => (
+                    <option key={id} value={id}>{TABS.find(tab => tab.id === id)?.label}</option>
+                  ))}
+                </select>
+              </span>
             </label>
           </>
         )}
