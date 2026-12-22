@@ -1,0 +1,36 @@
+name: QISO secondary source probe
+on:
+  workflow_dispatch:
+  push:
+    branches: [experiment/daily-refresh-2026-12-13]
+    paths: ['.github/workflows/qiso-secondary-source-probe.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Validate public nflverse schedule without changing forecasts
+        run: |
+          python3 - <<'PY'
+          import csv, io, urllib.request, datetime
+          url = "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv"
+          with urllib.request.urlopen(url, timeout=30) as response:
+              raw = response.read(20_000_001)
+          assert len(raw) <= 20_000_000, "Unexpected data size"
+          reader = csv.DictReader(io.StringIO(raw.decode("utf-8-sig")))
+          required = {"game_id","season","gameday","home_team","away_team","home_score","away_score"}
+          assert required <= set(reader.fieldnames or []), "Schema changed"
+          rows = list(reader)
+          assert rows and len({r["game_id"] for r in rows}) == len(rows), "Duplicate IDs or empty feed"
+          current = datetime.date.today()
+          recent = [r for r in rows if current-datetime.timedelta(days=30) <= datetime.date.fromisoformat(r["gameday"]) <= current]
+          assert recent, "No recent scheduled games"
+          finals = [r for r in recent if r["home_score"] and r["away_score"]]
+          assert finals, "No recent completed games"
+          for r in finals:
+              assert r["home_team"] != r["away_team"]
+              assert all(0 <= int(float(r[k])) <= 150 for k in ("home_score","away_score"))
+          print(f"nflverse: {len(rows)} rows; {len(recent)} recent games; {len(finals)} recent scored games")
+          PY

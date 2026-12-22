@@ -1,0 +1,51 @@
+name: QISO NFL provider overlap
+on:
+  workflow_dispatch:
+  push:
+    branches: [experiment/daily-refresh-2026-12-13]
+    paths:
+      - '.github/workflows/qiso-nfl-overlap.yml'
+      - 'qiso-engine/qiso/nfl_backup.py'
+permissions:
+  contents: read
+jobs:
+  overlap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: qiso-engine
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pandas
+      - name: Compare recent completed game days and reject altered scores
+        run: |
+          python - <<'PY'
+          from datetime import date, timedelta
+          import pandas as pd
+          from qiso.feeds import fetch_scoreboards
+          from qiso.nfl_backup import URL, normalize_finals, verify_overlap
+          raw = pd.read_csv(URL, dtype={"espn": str})
+          today = date.today()
+          subset = raw.loc[raw.gameday.between(str(today-timedelta(days=28)), str(today-timedelta(days=2)))]
+          count = 0
+          for day, rows in subset.groupby("gameday"):
+              if rows[["home_score","away_score"]].isna().any().any():
+                  raise ValueError("Historical day contains incomplete scores: "+day)
+              backup = normalize_finals(raw, day)
+              primary = fetch_scoreboards("nfl", date.fromisoformat(day), date.fromisoformat(day))
+              count += verify_overlap(primary, backup)
+              altered = backup.copy()
+              altered.loc[altered.index[0], "home_score"] += 1
+              try:
+                  verify_overlap(primary, altered)
+              except ValueError:
+                  pass
+              else:
+                  raise AssertionError("Conflicting score accepted")
+          assert count >= 20, "Insufficient comparison sample"
+          print(f"Matched {count} NFL finals; all deliberate score conflicts rejected")
+          PY
