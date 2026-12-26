@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "title": "User-submitted sports card screenshot evidence",
+  "purpose": "Intuition Department evidence intake. These are Kalshi market-combo position screenshots, not QISO model forecasts. They must not be scored as QISO picks or treated as sportsbook closing lines.",
+  "intake_status": "partial_batch",
+  "source_note": "Transcribed from the visible December 22, 2026 screenshot batch in the ChatGPT Library. Repeated screenshots of the same position are grouped; uncertain or unreadable details are explicitly marked.",
+  "records": [
+    {
+      "id": "kalshi-combo-2026-12-22-a",
+      "source_files": [
+        "IMG_6939.jpeg"
+      ],
+      "screenshot_library_created_at": "2026-12-22T16:54:56Z",
+      "card_type": "5-market combo",
+      "platform": "Kalshi",
+      "displayed_cost_usd": 39.98,
+      "displayed_payout_usd": 315.52,
+      "displayed_status": "closed position",
+      "legs": [
+        {
+          "sport": "NBA",
+          "matchup": "Denver Nuggets vs LA Clippers",
+          "selection": "Denver Nuggets win by over 8.5 points"
+        },
+        {
+          "sport": "NBA",
+          "matchup": "Milwaukee Bucks vs San Antonio Spurs",
+          "selection": "San Antonio Spurs win by over 4.5 points"
+        },
+        {
+          "sport": "NBA",
+          "matchup": "New York Knicks vs Cleveland Cavaliers",
+          "selection": "No — New York Knicks win by over 2.5 points"
+        },
+        {
+          "sport": "NBA",
+          "matchup": "Sacramento Kings vs Orlando Magic",
+          "selection": "Orlando Magic win by over 14.5 points"
+        },
+        {
+          "sport": "NFL",
+          "matchup": "New England Patriots vs Kansas City Chiefs",
+          "selection": "New England Patriots to win"
+        }
+      ],
+      "transcription_status": "visible text transcribed; official event outcomes not independently verified"
+    },
+    {
+      "id": "kalshi-combo-2026-12-22-b",
+      "source_files": [
+        "IMG_6947.jpeg"
+      ],
+      "screenshot_library_created_at": "2026-12-22T16:54:56Z",
+      "card_type": "multi-market combo",
+      "platform": "Kalshi",
+      "displayed_cost_usd": 39.98,
+      "displayed_payout_usd": 315.52,
+      "displayed_status": "closed position",
+      "legs": [
+        {
+          "sport": "NBA",
+          "matchup": "New York Knicks vs Cleveland Cavaliers",
+          "selection": "No — New York Knicks win by over 2.5 points"
+        },
+        {
+          "sport": "NBA",
+          "matchup": "Sacramento Kings vs Orlando Magic",
+          "selection": "Orlando Magic win by over 14.5 points"
+        },
+        {
+          "sport": "NBA",
+          "matchup": "Milwaukee Bucks vs San Antonio Spurs",
+          "selection": "San Antonio Spurs win by over 4.5 points"
+        },
+        {
+          "sport": "NFL",
+          "matchup": "New England Patriots vs Kansas City Chiefs",
+          "selection": "New England Patriots to win"
+        }
+      ],
+      "transcription_status": "partial visible transcription; card label/leg count needs original-size review; do not merge with record A"
+    },
+    {
+      "id": "kalshi-combo-2026-12-22-c",
+      "source_files": [
+        "IMG_6940.jpeg",
+        "IMG_6944.jpeg",
+        "IMG_6948.jpeg"
+      ],
+      "screenshot_library_created_at": "2026-12-22T16:54:54Z",
+      "card_type": "multi-market combo",
+      "platform": "Kalshi",
+      "displayed_cost_usd": 14.99,
+      "displayed_payout_usd": 151.51,
+      "displayed_profit_usd": 136.53,
+      "displayed_return_percent": 911.08,
+      "displayed_status": "position closed",
+      "legs": [
+        {
+          "sport": "NBA",
+          "matchup": "Chicago Bulls vs Miami Heat",
+          "selection": "Miami Heat to win"
+        },
+        {
+          "sport": "NBA",
+          "matchup": "Portland Trail Blazers vs Brooklyn Nets",
+          "selection": "Brooklyn Nets win by over 9.5 points"
+        },
+        {
+          "sport": "NBA",
+          "matchup": "Memphis Grizzlies vs New Orleans Pelicans",
+          "selection": "Memphis Grizzlies win by over 9.5 points"
+        },
+        {
+          "sport": "NBA",
+          "matchup": "Milwaukee Bucks vs San Antonio Spurs",
+          "selection": "San Antonio Spurs win by over 6.5 points"
+        },
+        {
+          "sport": "NFL",
+          "matchup": "New England Patriots vs Kansas City Chiefs",
+          "selection": "New England Patriots to win"
+        }
+      ],
+      "transcription_status": "same position repeated across three screenshots; payout and displayed profit copied from screen; official event outcomes not independently verified"
+    },
+    {
+      "id": "kalshi-combo-2026-12-22-d",
+      "source_files": [
+        "IMG_6945.jpeg"
+      ],
+      "screenshot_library_created_at": "2026-12-22T16:54:56Z",
+      "card_type": "2-market combo",
+      "platform": "Kalshi",
+      "displayed_cost_usd": 49.97,
+      "displayed_payout_usd": 0,
+      "displayed_status": "closed position",
+      "legs": [
+        {
+          "sport": "NFL",
+          "matchup": "New England Patriots vs Kansas City Chiefs",
+          "selection": "No — Kansas City Chiefs win by over 3.5 points"
+        },
+        {
+          "sport": "NFL",
+          "matchup": "New England Patriots vs Kansas City Chiefs",
+          "selection": "Over 44.5 points"
+        }
+      ],
+      "transcription_status": "visible text transcribed; official event outcome not independently verified"
+    }
+  ],
+  "exclusions": [
+    {
+      "file": "IMG_6976.jpeg",
+      "reason": "not a sports prediction card"
+    },
+    {
+      "files": [
+        "chart-1(20261222-190553).png",
+        "chart-2(20261222-190557).png",
+        "chart-3(20261222-190600).png"
+      ],
+      "reason": "chart images; not yet transcribed or linked to individual card records"
+    }
+  ],
+  "rules": {
+    "immutable_source": "Keep screenshot filenames and displayed values unchanged.",
+    "scoring": "Do not score these as QISO forecasts. These are user-submitted market-position records.",
+    "settlement": "A closed position or displayed payout is not a substitute for independent event-result verification.",
+    "missing_data": "Never infer QISO probability, model version, sportsbook opening/closing line, or prediction timestamp from these screenshots."
+  }
+}
