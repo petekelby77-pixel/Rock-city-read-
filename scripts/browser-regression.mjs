@@ -2,6 +2,21 @@ import assert from 'node:assert/strict';
 import { chromium, firefox, webkit, devices } from 'playwright-core';
 const base=process.env.RCR_TEST_URL||'http://127.0.0.1:8010';
 const sportNames=['NFL','NBA','NHL','CBB','CFB','SOCCER'];
+const connectedStatus='Published feed reachable · 30 upcoming forecasts';
+const outageStatus='Forecasts unavailable or stale · archived fallback';
+const pages={
+ 'Home':{dept:'Home',id:'home'},
+ 'Live Predictions':{dept:'Predictions',id:'slate'},
+ 'Calculator':{dept:'Predictions',id:'calculator'},
+ 'Paper Cards':{dept:'Predictions',id:'parlay'},
+ 'Accuracy & Results':{dept:'Performance',id:'calibration'},
+ 'Forecast Archive':{dept:'Performance',id:'archive'},
+ 'Intuition Lab':{dept:'Intuition Lab',id:'intuition'},
+ 'Research':{dept:'Research',id:'research'},
+ 'System & Data':{dept:'Research',id:'architecture'},
+ 'Command Center':{dept:'Research',id:'tools'},
+ 'Intelligence Graphics':{dept:'Research',id:'graphics'}
+};
 const errors=[];
 for(const [name,engine,options] of [['Chromium',chromium,{viewport:{width:1440,height:900}}],['Firefox',firefox,{viewport:{width:1440,height:900}}],['Mobile WebKit',webkit,devices['iPhone 13']]]){
  const browser=await engine.launch({headless:true});
@@ -16,18 +31,36 @@ for(const [name,engine,options] of [['Chromium',chromium,{viewport:{width:1440,h
  const feedUrls=['https://raw.githubusercontent.com/petekelby77-pixel/Rock-city-read-/refs/heads/backup/qiso-snapshots/qiso-public/independent-latest.json','https://rock-city-read-model-only.onrender.com/api/forecasts','https://raw.githubusercontent.com/petekelby77-pixel/Rock-city-read-/main/qiso-public/latest.json'];
  const feedRequests=new Map();
  for(const url of feedUrls)await page.route(url,route=>{requests++;feedRequests.set(url,(feedRequests.get(url)||0)+1);return route.fulfill({status:failFeed?503:200,headers:{'access-control-allow-origin':'*'},json:{generated_at_utc:generated,forecasts:rows,research_only:true,sports:Object.fromEntries(sportNames.map(s=>[s.toLowerCase(),{status:'validated'}]))}})});
- const nav=page.getByRole('navigation',{name:'QISO navigation'});
- const openTab=async label=>{const btn=nav.getByRole('button',{name:label,exact:true});await btn.click();assert.equal(await btn.getAttribute('aria-current'),'page');};
  const wait=async loc=>loc.waitFor({state:'visible'});
+ const openTab=async label=>{
+  const pageInfo=pages[label];
+  const deptNav=mobile?page.getByRole('navigation',{name:'Mobile departments'}):page.getByRole('navigation',{name:'QISO navigation'});
+  const deptBtn=deptNav.getByRole('button',{name:pageInfo.dept,exact:true});
+  await deptBtn.click();
+  assert.equal(await deptBtn.getAttribute('aria-current'),'page');
+  if(mobile){
+   const picker=page.locator('.rcr-section-picker select');
+   if(await picker.isVisible())await picker.selectOption(pageInfo.id);
+  }else{
+   const tools=page.getByRole('navigation',{name:'Department tools'});
+   if(await tools.isVisible()){
+    const btn=tools.getByRole('button',{name:label,exact:true});
+    await btn.click();
+    assert.equal(await btn.getAttribute('aria-current'),'page');
+   }
+  }
+  await wait(page.locator('#rcr-active-content').getByRole('heading',{name:label,exact:true}));
+ };
  await page.goto(base+'/#real');await wait(page.getByRole('heading',{name:/ROCK CITY READ/}));
- await wait(page.getByText('Engine connected · 30 upcoming forecasts',{exact:true}));
+ await wait(page.getByText(connectedStatus,{exact:true}));
  assert.equal(await page.evaluate(()=>document.body.style.overflow),'');
  await page.evaluate(()=>window.scrollTo(0,document.body.scrollHeight));assert.ok(await page.evaluate(()=>scrollY>0),'page scrolls');
+ await openTab('Live Predictions');
  const search=page.getByPlaceholder('Search Raiders, Lakers...');
  const cards=mobile?page.locator('.rcr-mobile-forecasts article'):page.getByTestId('model-only-table').locator('tbody tr');
  assert.equal(await cards.count(),20);
  await page.getByRole('button',{name:/Load 20 more/}).click();assert.equal(await cards.count(),30);
- for(const [sport,label] of [['NFL','NFL'],['NBA','NBA'],['NHL','NHL'],['CBB','College Basketball'],['CFB','College Football'],['SOCCER','Soccer']]){await page.getByRole('navigation',{name:'Sports filters'}).getByRole('button',{name:label,exact:true}).click();assert.equal(await cards.count(),5,sport); }
+ for(const sport of sportNames){await page.getByRole('button',{name:sport,exact:true}).click();assert.equal(await cards.count(),5,sport);}
  await page.getByRole('button',{name:'Reset filters'}).click();
  await search.fill('Test Away NFL 0');assert.equal(await cards.count(),1);
  const first=cards.first();
@@ -35,7 +68,8 @@ for(const [name,engine,options] of [['Chromium',chromium,{viewport:{width:1440,h
  await wait(first.getByText('Model probabilities, not confidence guarantees.'));
  await first.getByRole('button',{name:/Save game/i}).click();
  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('rcr-watch-v1')).length),1);
- await page.reload();await wait(page.getByText('Engine connected · 30 upcoming forecasts',{exact:true}));
+ await page.reload();await wait(page.getByText(connectedStatus,{exact:true}));
+ await openTab('Live Predictions');
  await page.getByRole('button',{name:/Show watchlist/}).click();assert.equal(await cards.count(),1);
  await page.getByRole('button',{name:'Reset filters'}).click();
  for(const label of ['Calculator','Accuracy & Results','Research','Paper Cards','System & Data','Live Predictions'])await openTab(label);
@@ -69,21 +103,23 @@ for(const [name,engine,options] of [['Chromium',chromium,{viewport:{width:1440,h
  await wait(archive.getByText(/452 archived forecasts/));
  await openTab('Live Predictions');failArchive=true;await openTab('Forecast Archive');
  await wait(archive.getByText('Historical archive unavailable',{exact:true}));
- await openTab('Live Predictions');
- await page.getByRole('textbox',{name:'QISO command'}).fill('open simulator');await page.getByRole('button',{name:'Open',exact:true}).click();assert.equal(await nav.getByRole('button',{name:'Calculator'}).getAttribute('aria-current'),'page');
+ await openTab('Command Center');
+ await page.getByRole('textbox',{name:'QISO command'}).fill('open simulator');await page.getByRole('button',{name:'Open',exact:true}).click();
+ await wait(page.locator('#rcr-active-content').getByRole('heading',{name:'Calculator',exact:true}));
  await openTab('Live Predictions');
  await page.goto(base+'/?tab=intuition#intuition');await wait(page.getByRole('heading',{name:'Intuition Lab',exact:true}));await wait(page.getByRole('button',{name:'Sign in',exact:true}));await openTab('Live Predictions');
  failArchive=false;
- failFeed=true;await page.getByRole('button',{name:'Refresh predictions'}).click();await wait(page.getByText('Engine unavailable or stale · archived fallback',{exact:true}));
+ failFeed=true;await page.getByRole('button',{name:'Refresh predictions'}).click();await wait(page.getByText(outageStatus,{exact:true}));
  const outage=page.getByRole('region',{name:'Outage protection'});
  await wait(outage.getByText(/452 archived forecasts/));
  assert.equal(await cards.count(),0,'live slate withheld');
  await wait(outage.getByText('Live forecasts withheld. Historical backup only — not current predictions.'));
  failFeed=false;await page.evaluate(()=>window.dispatchEvent(new Event('online')));
- await wait(page.getByText('Engine connected · 30 upcoming forecasts',{exact:true}));
+ await wait(page.getByText(connectedStatus,{exact:true}));
  assert.equal(await outage.count(),0,'archive fallback removed after automatic recovery');
  assert.ok(requests>=4); for(const url of feedUrls)assert.ok(feedRequests.get(url)>0,'Source exercised: '+url);
  await page.getByRole('group',{name:'Data source'}).getByRole('button',{name:'mock',exact:true}).click();await wait(page.getByTestId('source-banner').getByText('MOCK DATA',{exact:true}));
+ await openTab('Intelligence Graphics');
  const chart=page.locator('.rcr-chart [role=button]').first();await wait(chart);await chart.click();await wait(page.getByRole('dialog'));await page.getByRole('dialog').getByRole('button',{name:'Close',exact:true}).first().click();assert.equal(await page.getByRole('dialog').count(),0);assert.equal(await page.evaluate(()=>document.body.style.overflow),'');
  console.log(name+': browser checks passed (synthetic feed, not live forecast validation)');
  await context.close();
