@@ -1,0 +1,1688 @@
+{
+  "research_only": true,
+  "settled_at_utc": "2026-12-13T17:03:53.828Z",
+  "unique_forecasts": 420,
+  "settled": [],
+  "pending": [
+    {
+      "key": "nfl:401873122",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nfl:401873121",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nfl:401873120",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nfl:401873119",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nfl:401873118",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nfl:401873117",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nfl:401873114",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nfl:401873115",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nfl:401873113",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nfl:401873112",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nfl:401873111",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nfl:401873110",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nfl:401873116",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nfl:401873123",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nfl:401873124",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nfl:401873125",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nfl:401873126",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nba:401910103",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nba:401910102",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nba:401910101",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nba:401910098",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nba:401910100",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nba:401910099",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nba:401910114",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nba:401910104",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nba:401910105",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nba:401910106",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nba:401910107",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nba:401910108",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nba:401910109",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nba:401910110",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nba:401910111",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nba:401910112",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nba:401910113",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nba:401910116",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nba:401910115",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nba:401910117",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nba:401910118",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nba:401910119",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nba:401910120",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nba:401910121",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nba:401910122",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nba:401910123",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nba:401910124",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nba:401910125",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nba:401910126",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nba:401910127",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nba:401910128",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nba:401910129",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nba:401910131",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nba:401910132",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nba:401910130",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nba:401910140",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nba:401910133",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nba:401910134",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nba:401910135",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nba:401910136",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nba:401910137",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nba:401910138",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nba:401910139",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nba:401910141",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nba:401910142",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nba:401910143",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nba:401910144",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nba:401910146",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nba:401910147",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nba:401910145",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nba:401910148",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nhl:401892924",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nhl:401892925",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nhl:401892922",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nhl:401892923",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nhl:401892926",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nhl:401892927",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nhl:401892928",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nhl:401892929",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nhl:401892930",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nhl:401892940",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nhl:401892939",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nhl:401892938",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nhl:401892937",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nhl:401892936",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nhl:401892934",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nhl:401892941",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nhl:401892932",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nhl:401892931",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nhl:401892935",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nhl:401892933",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nhl:401892945",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nhl:401892944",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nhl:401892942",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nhl:401892943",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nhl:401892946",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nhl:401892947",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nhl:401892948",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nhl:401892949",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nhl:401892950",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nhl:401892951",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nhl:401892952",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nhl:401892953",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nhl:401892960",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nhl:401892959",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nhl:401892958",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nhl:401892957",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nhl:401891810",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nhl:401892955",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nhl:401892954",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nhl:401892956",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nhl:401892966",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nhl:401892967",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nhl:401892965",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nhl:401892968",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nhl:401892963",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nhl:401892962",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nhl:401892961",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nhl:401892964",
+      "reason": "no verified final"
+    },
+    {
+      "key": "nhl:401892969",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401921421",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401924847",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401921705",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401921769",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401921890",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401925053",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401928837",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401926149",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401926832",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401927376",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401928805",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401928846",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401929360",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401921270",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401925824",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401921246",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401929448",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401921136",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401921171",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401906787",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401909779",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401912218",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401917571",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401917972",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401918983",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401919789",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401917572",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401920386",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401920698",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401920712",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401920729",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401920801",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401920873",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401920352",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401924924",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401929443",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401929435",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401927869",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401926737",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401925945",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401922235",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401926860",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401921737",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401921730",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401920764",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401919833",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401921750",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401919036",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401917573",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401911527",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401922057",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401921744",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401921290",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401921039",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401921137",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401922512",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401920968",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401921195",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401924885",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401926119",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401925643",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401926110",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401920909",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401926121",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401926872",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401928349",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401928798",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401929043",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401929361",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401929622",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401924900",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401920892",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401922511",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401920754",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401920802",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401906798",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401909499",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401909570",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401909713",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401909734",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401909767",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401911192",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401911258",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401912713",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401920418",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401916322",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401917574",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401917575",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401917943",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401918080",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401919854",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401920206",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401920375",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401916300",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401920689",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401922236",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401921770",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401921758",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401921725",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401921069",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401921111",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401921101",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401922243",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401920981",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401920713",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401921145",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401922256",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401926115",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401924708",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401925834",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401926075",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401926136",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401926163",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401926232",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401926786",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401926828",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401928816",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401930159",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401920437",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401923450",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401928400",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401920242",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401919834",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401920199",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401902285",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401906766",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401906788",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401906857",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401906873",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401909521",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401909702",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401911053",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401911054",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401911055",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401911267",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401909723",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401911945",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401919044",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401911385",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401917576",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401917180",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401916310",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401918953",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401911949",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401911948",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401911947",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401911946",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401911950",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401921172",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401928809",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401928792",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401925634",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401924957",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401924782",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401922513",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401921179",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401921163",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401920724",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401920813",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401920730",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401919026",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401917944",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401911528",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401909691",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401906812",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401920927",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401925777",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401924942",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401922515",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401922035",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401922267",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401925817",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401921828",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401922514",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401925825",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401926150",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401925946",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401925952",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401926837",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401928401",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401928851",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401929388",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401929626",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401920755",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401925902",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401920562",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401919790",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401911284",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401909714",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401909780",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401909804",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401911235",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401911246",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401920419",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401911342",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401911353",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401911399",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401911386",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401911477",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401916294",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401917577",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401917578",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401918984",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401919012",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401919037",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401919765",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401911463",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401920919",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401920883",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401920969",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401920207",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401921102",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401921146",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401921189",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401921015",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401920822",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401920302",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401920768",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401920714",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401920573",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401920572",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401920571",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401920466",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401920407",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401920353",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401921247",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401920803",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401921675",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401924748",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401921761",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401926738",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401927344",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401925870",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401925861",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401925843",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401925092",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401925035",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401925017",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401921677",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401924995",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401924862",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401923320",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401922516",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401922237",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401922228",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401922215",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401922058",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401922052",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401924958",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401920200",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401909540",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401920068",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401911829",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401911828",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401911827",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401911826",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401911825",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401911268",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401911215",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401911193",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401911059",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401911058",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401911057",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401911056",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401909793",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401909768",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401909756",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401909747",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401909735",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401902286",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401928820",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401911951",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401920081",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401911952",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401911954",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401919741",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401919053",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401918999",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401918975",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401918964",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401918954",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401918081",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401917973",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401917957",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401917945",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401917909",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401917581",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401917580",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401917579",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401917174",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401916301",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401912714",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401911956",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401911955",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401911953",
+      "reason": "no verified final"
+    },
+    {
+      "key": "cbb:401929203",
+      "reason": "no verified final"
+    },
+    {
+      "key": "soccer:401879207",
+      "reason": "no verified final"
+    },
+    {
+      "key": "soccer:401879205",
+      "reason": "no verified final"
+    },
+    {
+      "key": "soccer:401879200",
+      "reason": "no verified final"
+    },
+    {
+      "key": "soccer:401879201",
+      "reason": "no verified final"
+    },
+    {
+      "key": "soccer:401878740",
+      "reason": "no verified final"
+    },
+    {
+      "key": "soccer:401879199",
+      "reason": "no verified final"
+    },
+    {
+      "key": "soccer:401879203",
+      "reason": "no verified final"
+    }
+  ]
+}

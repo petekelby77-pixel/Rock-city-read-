@@ -1,0 +1,1132 @@
+{
+  "provenance": {
+    "commit": "9c031d2229c0d6eb6e0c0f20f1255c6ccfd971c0",
+    "blob": "0160c0c2a4554a0381f22ef68378420f67df38a9",
+    "originalGeneratedAt": "2026-11-28T17:23:51.436Z",
+    "asOf": "2026-11-28",
+    "kind": "derived historical archive; not raw ledger or current market data"
+  },
+  "matchups": [
+    {
+      "id": "KXNBAGAME-26NOV28OKCMIL",
+      "ticker": "KXNBAGAME-26NOV28OKCMIL-MIL",
+      "sport": "NBA",
+      "time": "Sat Nov 28 5:00 PM PT",
+      "startUtc": "2026-11-29T01:00:00+00:00",
+      "away": "Oklahoma City Thunder",
+      "home": "Milwaukee Bucks",
+      "pickSide": "Milwaukee Bucks ML (Kalshi YES)",
+      "americanOdds": 398,
+      "askPrice": 0.19,
+      "effectivePrice": 0.201,
+      "feePerContract": 0.011,
+      "marketNoVigProb": 0.185,
+      "qisoWinProb": 0.2802,
+      "confidence": null,
+      "traded": true,
+      "edgePP": 7.917,
+      "contracts": 10,
+      "alertType": "value",
+      "alertText": "Paper trade: BUY 10 YES @ $0.19 (fee $0.11); edge +7.9pp after fee. Paper only.",
+      "projectedScore": {
+        "away": 121.4,
+        "home": 112.9,
+        "total": 234.2
+      },
+      "lineHistory": [
+        {
+          "time": "19:03",
+          "prob": 18.5
+        }
+      ],
+      "drivers": null,
+      "inputNote": "QISO v11 uses scores, Elo, form and rest only. Injuries and lineups are not modelled.",
+      "settlement": null,
+      "quotedPT": "2026-11-27T19:03:47.915595-08:00"
+    },
+    {
+      "id": "KXNBAGAME-26NOV28ORLWAS",
+      "ticker": "KXNBAGAME-26NOV28ORLWAS-ORL",
+      "sport": "NBA",
+      "time": "Sat Nov 28 2:00 PM PT",
+      "startUtc": "2026-11-28T22:00:00+00:00",
+      "away": "Orlando Magic",
+      "home": "Washington Wizards",
+      "pickSide": "Orlando Magic ML (Kalshi YES)",
+      "americanOdds": -175,
+      "askPrice": 0.62,
+      "effectivePrice": 0.637,
+      "feePerContract": 0.017,
+      "marketNoVigProb": 0.607,
+      "qisoWinProb": 0.6351,
+      "confidence": null,
+      "traded": false,
+      "edgePP": -0.194,
+      "contracts": 10,
+      "alertType": "warning",
+      "alertText": "No trade: best side has -0.2pp edge after fee. Pass.",
+      "projectedScore": {
+        "away": 117.7,
+        "home": 113.2,
+        "total": 230.9
+      },
+      "lineHistory": [
+        {
+          "time": "19:03",
+          "prob": 60.7
+        }
+      ],
+      "drivers": null,
+      "inputNote": "QISO v11 uses scores, Elo, form and rest only. Injuries and lineups are not modelled.",
+      "settlement": null,
+      "quotedPT": "2026-11-27T19:03:47.916163-08:00"
+    },
+    {
+      "id": "KXNBAGAME-26NOV28BKNCHA",
+      "ticker": "KXNBAGAME-26NOV28BKNCHA-CHA",
+      "sport": "NBA",
+      "time": "Sat Nov 28 3:00 PM PT",
+      "startUtc": "2026-11-28T23:00:00+00:00",
+      "away": "Brooklyn Nets",
+      "home": "Charlotte Hornets",
+      "pickSide": "Charlotte Hornets ML (Kalshi YES)",
+      "americanOdds": -239,
+      "askPrice": 0.69,
+      "effectivePrice": 0.705,
+      "feePerContract": 0.015,
+      "marketNoVigProb": 0.68,
+      "qisoWinProb": 0.7098,
+      "confidence": null,
+      "traded": true,
+      "edgePP": 0.477,
+      "contracts": 10,
+      "alertType": "value",
+      "alertText": "Paper trade: BUY 10 YES @ $0.69 (fee $0.15); edge +0.5pp after fee. Paper only.",
+      "projectedScore": {
+        "away": 111.2,
+        "home": 119.7,
+        "total": 230.9
+      },
+      "lineHistory": [
+        {
+          "time": "19:03",
+          "prob": 68
+        }
+      ],
+      "drivers": null,
+      "inputNote": "QISO v11 uses scores, Elo, form and rest only. Injuries and lineups are not modelled.",
+      "settlement": null,
+      "quotedPT": "2026-11-27T19:03:47.916493-08:00"
+    },
+    {
+      "id": "KXNBAGAME-26NOV28INDCHI",
+      "ticker": "KXNBAGAME-26NOV28INDCHI-CHI",
+      "sport": "NBA",
+      "time": "Sat Nov 28 5:00 PM PT",
+      "startUtc": "2026-11-29T01:00:00+00:00",
+      "away": "Indiana Pacers",
+      "home": "Chicago Bulls",
+      "pickSide": "Chicago Bulls ML (Kalshi YES)",
+      "americanOdds": -149,
+      "askPrice": 0.58,
+      "effectivePrice": 0.598,
+      "feePerContract": 0.018,
+      "marketNoVigProb": 0.57,
+      "qisoWinProb": 0.6149,
+      "confidence": null,
+      "traded": true,
+      "edgePP": 1.694,
+      "contracts": 10,
+      "alertType": "value",
+      "alertText": "Paper trade: BUY 10 YES @ $0.58 (fee $0.18); edge +1.7pp after fee. Paper only.",
+      "projectedScore": {
+        "away": 112.7,
+        "home": 117.3,
+        "total": 230.1
+      },
+      "lineHistory": [
+        {
+          "time": "19:03",
+          "prob": 57
+        }
+      ],
+      "drivers": null,
+      "inputNote": "QISO v11 uses scores, Elo, form and rest only. Injuries and lineups are not modelled.",
+      "settlement": null,
+      "quotedPT": "2026-11-27T19:03:47.916750-08:00"
+    },
+    {
+      "id": "KXNBAGAME-26NOV28PHIHOU",
+      "ticker": "KXNBAGAME-26NOV28PHIHOU-PHI",
+      "sport": "NBA",
+      "time": "Sat Nov 28 5:30 PM PT",
+      "startUtc": "2026-11-29T01:30:00+00:00",
+      "away": "Philadelphia 76ers",
+      "home": "Houston Rockets",
+      "pickSide": "Philadelphia 76ers ML (Kalshi YES)",
+      "americanOdds": 312,
+      "askPrice": 0.23,
+      "effectivePrice": 0.243,
+      "feePerContract": 0.013,
+      "marketNoVigProb": 0.22,
+      "qisoWinProb": 0.4741,
+      "confidence": null,
+      "traded": true,
+      "edgePP": 23.114,
+      "contracts": 10,
+      "alertType": "value",
+      "alertText": "Paper trade: BUY 10 YES @ $0.23 (fee $0.13); edge +23.1pp after fee. Paper only.",
+      "projectedScore": {
+        "away": 113.2,
+        "home": 115,
+        "total": 228.2
+      },
+      "lineHistory": [
+        {
+          "time": "19:03",
+          "prob": 22
+        }
+      ],
+      "drivers": null,
+      "inputNote": "QISO v11 uses scores, Elo, form and rest only. Injuries and lineups are not modelled.",
+      "settlement": null,
+      "quotedPT": "2026-11-27T19:03:47.916992-08:00"
+    },
+    {
+      "id": "KXNBAGAME-26NOV29ATLNYK",
+      "ticker": "KXNBAGAME-26NOV29ATLNYK-ATL",
+      "sport": "NBA",
+      "time": "Sun Nov 29 3:00 PM PT",
+      "startUtc": "2026-11-29T23:00:00+00:00",
+      "away": "Atlanta Hawks",
+      "home": "New York Knicks",
+      "pickSide": "Atlanta Hawks ML (Kalshi YES)",
+      "americanOdds": 208,
+      "askPrice": 0.31,
+      "effectivePrice": 0.325,
+      "feePerContract": 0.015,
+      "marketNoVigProb": 0.297,
+      "qisoWinProb": 0.4214,
+      "confidence": null,
+      "traded": true,
+      "edgePP": 9.643,
+      "contracts": 10,
+      "alertType": "value",
+      "alertText": "Paper trade: BUY 10 YES @ $0.31 (fee $0.15); edge +9.6pp after fee. Paper only.",
+      "projectedScore": {
+        "away": 109.9,
+        "home": 113.3,
+        "total": 223.2
+      },
+      "lineHistory": [
+        {
+          "time": "00:04",
+          "prob": 29.7
+        }
+      ],
+      "drivers": null,
+      "inputNote": "QISO v11 uses scores, Elo, form and rest only. Injuries and lineups are not modelled.",
+      "settlement": null,
+      "quotedPT": "2026-11-28T00:04:27.102723-08:00"
+    },
+    {
+      "id": "KXNBAGAME-26NOV29NOPPOR",
+      "ticker": "KXNBAGAME-26NOV29NOPPOR-POR",
+      "sport": "NBA",
+      "time": "Sun Nov 29 3:00 PM PT",
+      "startUtc": "2026-11-29T23:00:00+00:00",
+      "away": "New Orleans Pelicans",
+      "home": "Portland Trail Blazers",
+      "pickSide": "Portland Trail Blazers ML (Kalshi YES)",
+      "americanOdds": -459,
+      "askPrice": 0.81,
+      "effectivePrice": 0.821,
+      "feePerContract": 0.011,
+      "marketNoVigProb": 0.795,
+      "qisoWinProb": 0.81,
+      "confidence": null,
+      "traded": false,
+      "edgePP": -1.1,
+      "contracts": 10,
+      "alertType": "warning",
+      "alertText": "No trade: best side has -1.1pp edge after fee. Pass.",
+      "projectedScore": {
+        "away": 107.3,
+        "home": 120.9,
+        "total": 228.2
+      },
+      "lineHistory": [
+        {
+          "time": "00:04",
+          "prob": 79.5
+        }
+      ],
+      "drivers": null,
+      "inputNote": "QISO v11 uses scores, Elo, form and rest only. Injuries and lineups are not modelled.",
+      "settlement": null,
+      "quotedPT": "2026-11-28T00:04:27.103012-08:00"
+    },
+    {
+      "id": "KXNBAGAME-26NOV29DENTOR",
+      "ticker": "KXNBAGAME-26NOV29DENTOR-TOR",
+      "sport": "NBA",
+      "time": "Sun Nov 29 3:00 PM PT",
+      "startUtc": "2026-11-29T23:00:00+00:00",
+      "away": "Denver Nuggets",
+      "home": "Toronto Raptors",
+      "pickSide": "Toronto Raptors ML (Kalshi YES)",
+      "americanOdds": 123,
+      "askPrice": 0.43,
+      "effectivePrice": 0.448,
+      "feePerContract": 0.018,
+      "marketNoVigProb": 0.4146,
+      "qisoWinProb": 0.4271,
+      "confidence": null,
+      "traded": false,
+      "edgePP": -2.086,
+      "contracts": 10,
+      "alertType": "warning",
+      "alertText": "No trade: best side has -2.1pp edge after fee. Pass.",
+      "projectedScore": {
+        "away": 114.6,
+        "home": 112.3,
+        "total": 226.9
+      },
+      "lineHistory": [
+        {
+          "time": "00:04",
+          "prob": 41.5
+        }
+      ],
+      "drivers": null,
+      "inputNote": "QISO v11 uses scores, Elo, form and rest only. Injuries and lineups are not modelled.",
+      "settlement": null,
+      "quotedPT": "2026-11-28T00:04:27.103302-08:00"
+    },
+    {
+      "id": "KXNBAGAME-26NOV29ORLDET",
+      "ticker": "KXNBAGAME-26NOV29ORLDET-ORL",
+      "sport": "NBA",
+      "time": "Sun Nov 29 3:00 PM PT",
+      "startUtc": "2026-11-29T23:00:00+00:00",
+      "away": "Orlando Magic",
+      "home": "Detroit Pistons",
+      "pickSide": "Orlando Magic ML (Kalshi YES)",
+      "americanOdds": 198,
+      "askPrice": 0.32,
+      "effectivePrice": 0.336,
+      "feePerContract": 0.016,
+      "marketNoVigProb": 0.305,
+      "qisoWinProb": 0.3229,
+      "confidence": null,
+      "traded": false,
+      "edgePP": -1.314,
+      "contracts": 10,
+      "alertType": "warning",
+      "alertText": "No trade: best side has -1.3pp edge after fee. Pass.",
+      "projectedScore": {
+        "away": 109,
+        "home": 116.1,
+        "total": 225.1
+      },
+      "lineHistory": [
+        {
+          "time": "00:04",
+          "prob": 30.5
+        }
+      ],
+      "drivers": null,
+      "inputNote": "QISO v11 uses scores, Elo, form and rest only. Injuries and lineups are not modelled.",
+      "settlement": null,
+      "quotedPT": "2026-11-28T00:04:27.103585-08:00"
+    },
+    {
+      "id": "KXNBAGAME-26NOV29LACGSW",
+      "ticker": "KXNBAGAME-26NOV29LACGSW-LAC",
+      "sport": "NBA",
+      "time": "Sun Nov 29 5:30 PM PT",
+      "startUtc": "2026-11-30T01:30:00+00:00",
+      "away": "LA Clippers",
+      "home": "Golden State Warriors",
+      "pickSide": "LA Clippers ML (Kalshi YES)",
+      "americanOdds": 140,
+      "askPrice": 0.4,
+      "effectivePrice": 0.417,
+      "feePerContract": 0.017,
+      "marketNoVigProb": 0.3831,
+      "qisoWinProb": 0.3929,
+      "confidence": null,
+      "traded": false,
+      "edgePP": -2.414,
+      "contracts": 10,
+      "alertType": "warning",
+      "alertText": "No trade: best side has -2.4pp edge after fee. Pass.",
+      "projectedScore": {
+        "away": 114.5,
+        "home": 118.8,
+        "total": 233.3
+      },
+      "lineHistory": [
+        {
+          "time": "00:04",
+          "prob": 38.3
+        }
+      ],
+      "drivers": null,
+      "inputNote": "QISO v11 uses scores, Elo, form and rest only. Injuries and lineups are not modelled.",
+      "settlement": null,
+      "quotedPT": "2026-11-28T00:04:27.103810-08:00"
+    },
+    {
+      "id": "KXNBAGAME-26NOV29BOSSAS",
+      "ticker": "KXNBAGAME-26NOV29BOSSAS-SAS",
+      "sport": "NBA",
+      "time": "Sun Nov 29 1:00 PM PT",
+      "startUtc": "2026-11-29T21:00:00+00:00",
+      "away": "Boston Celtics",
+      "home": "San Antonio Spurs",
+      "pickSide": "San Antonio Spurs ML (Kalshi YES)",
+      "americanOdds": -168,
+      "askPrice": 0.61,
+      "effectivePrice": 0.627,
+      "feePerContract": 0.017,
+      "marketNoVigProb": 0.602,
+      "qisoWinProb": 0.6214,
+      "confidence": null,
+      "traded": false,
+      "edgePP": -0.557,
+      "contracts": 10,
+      "alertType": "warning",
+      "alertText": "No trade: best side has -0.6pp edge after fee. Pass.",
+      "projectedScore": {
+        "away": 111.5,
+        "home": 116.5,
+        "total": 228.1
+      },
+      "lineHistory": [
+        {
+          "time": "00:04",
+          "prob": 60.2
+        }
+      ],
+      "drivers": null,
+      "inputNote": "QISO v11 uses scores, Elo, form and rest only. Injuries and lineups are not modelled.",
+      "settlement": null,
+      "quotedPT": "2026-11-28T00:04:27.104057-08:00"
+    },
+    {
+      "id": "KXNBAGAME-26NOV29LALMEM",
+      "ticker": "KXNBAGAME-26NOV29LALMEM-MEM",
+      "sport": "NBA",
+      "time": "Sun Nov 29 1:00 PM PT",
+      "startUtc": "2026-11-29T21:00:00+00:00",
+      "away": "Los Angeles Lakers",
+      "home": "Memphis Grizzlies",
+      "pickSide": "Memphis Grizzlies ML (Kalshi YES)",
+      "americanOdds": 128,
+      "askPrice": 0.42,
+      "effectivePrice": 0.438,
+      "feePerContract": 0.018,
+      "marketNoVigProb": 0.4109,
+      "qisoWinProb": 0.4471,
+      "confidence": null,
+      "traded": true,
+      "edgePP": 0.914,
+      "contracts": 10,
+      "alertType": "value",
+      "alertText": "Paper trade: BUY 10 YES @ $0.42 (fee $0.18); edge +0.9pp after fee. Paper only.",
+      "projectedScore": {
+        "away": 114,
+        "home": 112.7,
+        "total": 226.7
+      },
+      "lineHistory": [
+        {
+          "time": "00:04",
+          "prob": 41.1
+        }
+      ],
+      "drivers": null,
+      "inputNote": "QISO v11 uses scores, Elo, form and rest only. Injuries and lineups are not modelled.",
+      "settlement": null,
+      "quotedPT": "2026-11-28T00:04:27.104292-08:00"
+    },
+    {
+      "id": "KXNBAGAME-26NOV29MIACLE",
+      "ticker": "KXNBAGAME-26NOV29MIACLE-MIA",
+      "sport": "NBA",
+      "time": "Sun Nov 29 12:30 PM PT",
+      "startUtc": "2026-11-29T20:30:00+00:00",
+      "away": "Miami Heat",
+      "home": "Cleveland Cavaliers",
+      "pickSide": "Miami Heat ML (Kalshi YES)",
+      "americanOdds": -103,
+      "askPrice": 0.49,
+      "effectivePrice": 0.508,
+      "feePerContract": 0.018,
+      "marketNoVigProb": 0.475,
+      "qisoWinProb": 0.5214,
+      "confidence": null,
+      "traded": true,
+      "edgePP": 1.343,
+      "contracts": 10,
+      "alertType": "value",
+      "alertText": "Paper trade: BUY 10 YES @ $0.49 (fee $0.18); edge +1.3pp after fee. Paper only.",
+      "projectedScore": {
+        "away": 114.9,
+        "home": 114.7,
+        "total": 229.6
+      },
+      "lineHistory": [
+        {
+          "time": "00:04",
+          "prob": 47.5
+        }
+      ],
+      "drivers": null,
+      "inputNote": "QISO v11 uses scores, Elo, form and rest only. Injuries and lineups are not modelled.",
+      "settlement": null,
+      "quotedPT": "2026-11-28T00:04:27.104518-08:00"
+    },
+    {
+      "id": "KXNBAGAME-26NOV29PHXUTA",
+      "ticker": "KXNBAGAME-26NOV29PHXUTA-PHX",
+      "sport": "NBA",
+      "time": "Sun Nov 29 2:00 PM PT",
+      "startUtc": "2026-11-29T22:00:00+00:00",
+      "away": "Phoenix Suns",
+      "home": "Utah Jazz",
+      "pickSide": "Phoenix Suns ML (Kalshi YES)",
+      "americanOdds": -209,
+      "askPrice": 0.66,
+      "effectivePrice": 0.676,
+      "feePerContract": 0.016,
+      "marketNoVigProb": 0.655,
+      "qisoWinProb": 0.6771,
+      "confidence": null,
+      "traded": true,
+      "edgePP": 0.114,
+      "contracts": 10,
+      "alertType": "value",
+      "alertText": "Paper trade: BUY 10 YES @ $0.66 (fee $0.16); edge +0.1pp after fee. Paper only.",
+      "projectedScore": {
+        "away": 117.7,
+        "home": 111.5,
+        "total": 229.2
+      },
+      "lineHistory": [
+        {
+          "time": "00:04",
+          "prob": 65.5
+        }
+      ],
+      "drivers": null,
+      "inputNote": "QISO v11 uses scores, Elo, form and rest only. Injuries and lineups are not modelled.",
+      "settlement": null,
+      "quotedPT": "2026-11-28T00:04:27.104737-08:00"
+    },
+    {
+      "id": "KXNBAGAME-26NOV29MINSAC",
+      "ticker": "KXNBAGAME-26NOV29MINSAC-MIN",
+      "sport": "NBA",
+      "time": "Sun Nov 29 6:00 PM PT",
+      "startUtc": "2026-11-30T02:00:00+00:00",
+      "away": "Minnesota Timberwolves",
+      "home": "Sacramento Kings",
+      "pickSide": "Minnesota Timberwolves ML (Kalshi YES)",
+      "americanOdds": -432,
+      "askPrice": 0.8,
+      "effectivePrice": 0.812,
+      "feePerContract": 0.012,
+      "marketNoVigProb": 0.794,
+      "qisoWinProb": 0.7957,
+      "confidence": null,
+      "traded": false,
+      "edgePP": -1.629,
+      "contracts": 10,
+      "alertType": "warning",
+      "alertText": "No trade: best side has -1.6pp edge after fee. Pass.",
+      "projectedScore": {
+        "away": 122.5,
+        "home": 110,
+        "total": 232.4
+      },
+      "lineHistory": [
+        {
+          "time": "00:04",
+          "prob": 79.4
+        }
+      ],
+      "drivers": null,
+      "inputNote": "QISO v11 uses scores, Elo, form and rest only. Injuries and lineups are not modelled.",
+      "settlement": null,
+      "quotedPT": "2026-11-28T00:04:27.104968-08:00"
+    }
+  ],
+  "calibration": {
+    "bins": [
+      {
+        "bin": "0-10%",
+        "predicted": 0.0646,
+        "observed": 0.125,
+        "sampleSize": 8
+      },
+      {
+        "bin": "10-20%",
+        "predicted": 0.1593,
+        "observed": 0.2174,
+        "sampleSize": 46
+      },
+      {
+        "bin": "20-30%",
+        "predicted": 0.2504,
+        "observed": 0.2885,
+        "sampleSize": 104
+      },
+      {
+        "bin": "30-40%",
+        "predicted": 0.3534,
+        "observed": 0.4685,
+        "sampleSize": 143
+      },
+      {
+        "bin": "40-50%",
+        "predicted": 0.4486,
+        "observed": 0.4345,
+        "sampleSize": 145
+      },
+      {
+        "bin": "50-60%",
+        "predicted": 0.5505,
+        "observed": 0.5,
+        "sampleSize": 180
+      },
+      {
+        "bin": "60-70%",
+        "predicted": 0.6503,
+        "observed": 0.6565,
+        "sampleSize": 131
+      },
+      {
+        "bin": "70-80%",
+        "predicted": 0.7474,
+        "observed": 0.7446,
+        "sampleSize": 184
+      },
+      {
+        "bin": "80-90%",
+        "predicted": 0.855,
+        "observed": 0.8014,
+        "sampleSize": 146
+      },
+      {
+        "bin": "90-100%",
+        "predicted": 0.9582,
+        "observed": 0.9119,
+        "sampleSize": 227
+      }
+    ],
+    "pooledSports": [
+      "NFL",
+      "NBA",
+      "NHL",
+      "CBB",
+      "CFB"
+    ],
+    "excludedSports": [
+      "SOCCER"
+    ],
+    "testGames": 1314,
+    "brier": 0.3889,
+    "logLoss": 0.5716,
+    "baselineLogLoss": 0.6745,
+    "accuracy": 0.6933,
+    "baselineAccuracy": 0.6149
+  },
+  "perSport": [
+    {
+      "sport": "NFL",
+      "status": "validated",
+      "lastHistory": "2026-11-22",
+      "forecasts": 10,
+      "testGames": 68,
+      "trainGames": 201,
+      "testFirst": "2026-10-25",
+      "testLast": "2026-11-22",
+      "testWindow": "2026-10-25 → 2026-11-22",
+      "accuracy": 0.6912,
+      "baselineAccuracy": 0.5,
+      "brier": 0.3797,
+      "logLoss": 0.605,
+      "baselineLogLoss": 0.7032,
+      "spreadMae": 10.11,
+      "totalMae": 10.74
+    },
+    {
+      "sport": "NBA",
+      "status": "validated",
+      "lastHistory": "2026-11-22",
+      "forecasts": 15,
+      "testGames": 78,
+      "trainGames": 237,
+      "testFirst": "2026-11-12",
+      "testLast": "2026-11-22",
+      "testWindow": "2026-11-12 → 2026-11-22",
+      "accuracy": 0.6282,
+      "baselineAccuracy": 0.5513,
+      "brier": 0.4406,
+      "logLoss": 0.6349,
+      "baselineLogLoss": 0.6942,
+      "spreadMae": 10.94,
+      "totalMae": 19
+    },
+    {
+      "sport": "NHL",
+      "status": "validated",
+      "lastHistory": "2026-11-22",
+      "forecasts": 15,
+      "testGames": 101,
+      "trainGames": 305,
+      "testFirst": "2026-11-08",
+      "testLast": "2026-11-22",
+      "testWindow": "2026-11-08 → 2026-11-22",
+      "accuracy": 0.495,
+      "baselineAccuracy": 0.4158,
+      "brier": 0.5212,
+      "logLoss": 0.7158,
+      "baselineLogLoss": 0.73,
+      "spreadMae": 2.18,
+      "totalMae": 1.92
+    },
+    {
+      "sport": "CBB",
+      "status": "validated",
+      "lastHistory": "2026-11-23",
+      "forecasts": 125,
+      "testGames": 350,
+      "trainGames": 893,
+      "testFirst": "2026-11-17",
+      "testLast": "2026-11-23",
+      "testWindow": "2026-11-17 → 2026-11-23",
+      "accuracy": 0.7457,
+      "baselineAccuracy": 0.6943,
+      "brier": 0.3413,
+      "logLoss": 0.505,
+      "baselineLogLoss": 0.6671,
+      "spreadMae": 13.41,
+      "totalMae": 14.09
+    },
+    {
+      "sport": "CFB",
+      "status": "validated",
+      "lastHistory": "2026-11-21",
+      "forecasts": 0,
+      "testGames": 717,
+      "trainGames": 1958,
+      "testFirst": "2026-09-12",
+      "testLast": "2026-11-21",
+      "testWindow": "2026-09-12 → 2026-11-21",
+      "accuracy": 0.7029,
+      "baselineAccuracy": 0.622,
+      "brier": 0.3887,
+      "logLoss": 0.5738,
+      "baselineLogLoss": 0.6655,
+      "spreadMae": 14.04,
+      "totalMae": 13.23
+    },
+    {
+      "sport": "SOCCER",
+      "status": "validated",
+      "lastHistory": "2026-05-24",
+      "forecasts": 0,
+      "testGames": 290,
+      "trainGames": 850,
+      "testFirst": "2025-11-01",
+      "testLast": "2026-05-24",
+      "testWindow": "2025-11-01 → 2026-05-24",
+      "accuracy": 0.4931,
+      "baselineAccuracy": 0.4034,
+      "brier": 0.6246,
+      "logLoss": 1.0358,
+      "baselineLogLoss": 1.0989,
+      "spreadMae": 1.2,
+      "totalMae": 1.26
+    }
+  ],
+  "v12Holdout": [
+    {
+      "league": "NBA",
+      "games": 1592,
+      "baseline": {
+        "logLoss": 0.6885,
+        "accuracy": 0.5489999999999999,
+        "brier": 0.2477
+      },
+      "v11": {
+        "logLoss": 0.6117,
+        "accuracy": 0.6759999999999999,
+        "brier": 0.2117
+      },
+      "v12": {
+        "logLoss": 0.6026,
+        "accuracy": 0.6759999999999999,
+        "brier": 0.2077
+      },
+      "delta": "-0.0091 (-0.0157 to -0.0029)"
+    },
+    {
+      "league": "NCAAB",
+      "games": 7749,
+      "baseline": {
+        "logLoss": 0.622,
+        "accuracy": 0.687,
+        "brier": 0.2153
+      },
+      "v11": {
+        "logLoss": 0.5227,
+        "accuracy": 0.726,
+        "brier": 0.1771
+      },
+      "v12": {
+        "logLoss": 0.4916,
+        "accuracy": 0.742,
+        "brier": 0.1659
+      },
+      "delta": "-0.0310 (-0.0371 to -0.0252)"
+    },
+    {
+      "league": "NFL",
+      "games": 450,
+      "baseline": {
+        "logLoss": 0.693,
+        "accuracy": 0.527,
+        "brier": 0.2499
+      },
+      "v11": {
+        "logLoss": 0.6432,
+        "accuracy": 0.627,
+        "brier": 0.2236
+      },
+      "v12": {
+        "logLoss": 0.6375,
+        "accuracy": 0.638,
+        "brier": 0.2235
+      },
+      "delta": "-0.0057 (-0.0309 to +0.0197)"
+    },
+    {
+      "league": "NCAAF",
+      "games": 3242,
+      "baseline": {
+        "logLoss": 0.663,
+        "accuracy": 0.623,
+        "brier": 0.235
+      },
+      "v11": {
+        "logLoss": 0.5731,
+        "accuracy": 0.698,
+        "brier": 0.1952
+      },
+      "v12": {
+        "logLoss": 0.5319,
+        "accuracy": 0.723,
+        "brier": 0.1792
+      },
+      "delta": "-0.0412 (-0.0519 to -0.0308)"
+    }
+  ],
+  "paper": {
+    "gamesRecorded": 15,
+    "trades": 8,
+    "noTrades": 7,
+    "settledGames": 0,
+    "settledTrades": 0,
+    "openTrades": 8,
+    "pnl": 0,
+    "openCost": 36.94,
+    "curve": []
+  },
+  "parlay": {
+    "file": "qiso-parlay-2026-11-28-29-teased-revised.csv",
+    "pulled": "Sat Nov 28, 03:21 AM PT",
+    "legs": [
+      {
+        "leg": 1,
+        "sport": "NCAAF",
+        "game": "Harvard Crimson @ Monmouth Hawks",
+        "time": "Sat Nov 28 09:00 AM PT",
+        "pick": "Harvard Crimson +2",
+        "betType": "6.5-point teaser spread",
+        "american": "est. -207",
+        "decimal": 1.484,
+        "estimated": true,
+        "oddsKind": "interpolated_kalshi",
+        "ticker": "KXNCAAFSPREAD-26NOV28HARVMONM-MONM2 + KXNCAAFSPREAD-26NOV28HARVMONM-MONM6",
+        "modelProb": 76.9,
+        "marketProb": 64.9,
+        "pushProb": 1.9,
+        "change": "repriced with live Kalshi; same teaser line as the original teased card"
+      },
+      {
+        "leg": 2,
+        "sport": "NCAAB",
+        "game": "Delaware State Hornets @ North Carolina A&T Aggies",
+        "time": "Sat Nov 28 11:00 AM PT",
+        "pick": "North Carolina A&T Aggies -4",
+        "betType": "6.5-point teaser spread",
+        "american": "est. -290",
+        "decimal": 1.345,
+        "estimated": true,
+        "oddsKind": "interpolated_kalshi",
+        "ticker": "KXNCAAMBSPREAD-26NOV28DSUNCAT-NCAT5 + KXNCAAMBGAME-26NOV28DSUNCAT-NCAT",
+        "modelProb": 77.8,
+        "marketProb": 72.5,
+        "pushProb": 2.7,
+        "change": "repriced with live Kalshi; same teaser line as the original teased card"
+      },
+      {
+        "leg": 3,
+        "sport": "NCAAB",
+        "game": "East Texas A&M Lions @ Marshall Thundering Herd",
+        "time": "Sat Nov 28 11:00 AM PT",
+        "pick": "Marshall Thundering Herd -2",
+        "betType": "6.5-point teaser spread",
+        "american": "est. -263",
+        "decimal": 1.381,
+        "estimated": true,
+        "oddsKind": "interpolated_kalshi",
+        "ticker": "KXNCAAMBSPREAD-26NOV28ETAMMRSH-MRSH4 + KXNCAAMBGAME-26NOV28ETAMMRSH-MRSH",
+        "modelProb": 77.4,
+        "marketProb": 71,
+        "pushProb": 2.8,
+        "change": "repriced with live Kalshi; same teaser line as the original teased card"
+      },
+      {
+        "leg": 4,
+        "sport": "NCAAB",
+        "game": "Liberty Flames @ UNC Wilmington Seahawks",
+        "time": "Sat Nov 28 12:00 PM PT",
+        "pick": "UNC Wilmington Seahawks +1",
+        "betType": "6.5-point teaser spread",
+        "american": "est. -249",
+        "decimal": 1.402,
+        "estimated": true,
+        "oddsKind": "interpolated_kalshi",
+        "ticker": "KXNCAAMBGAME-26NOV28LIBUNCW-UNCW + KXNCAAMBSPREAD-26NOV28LIBUNCW-LIB2",
+        "modelProb": 82.7,
+        "marketProb": 70.8,
+        "pushProb": 2.3,
+        "change": "repriced with live Kalshi; same teaser line as the original teased card"
+      },
+      {
+        "leg": 5,
+        "sport": "NCAAB",
+        "game": "Delaware Blue Hens @ Stony Brook Seawolves",
+        "time": "Sat Nov 28 01:00 PM PT",
+        "pick": "Stony Brook Seawolves +1",
+        "betType": "6.5-point teaser spread",
+        "american": "est. -249",
+        "decimal": 1.402,
+        "estimated": true,
+        "oddsKind": "interpolated_kalshi",
+        "ticker": "KXNCAAMBGAME-26NOV28DELSTON-STON + KXNCAAMBSPREAD-26NOV28DELSTON-DEL2",
+        "modelProb": 79.4,
+        "marketProb": 70.4,
+        "pushProb": 2.6,
+        "change": "repriced with live Kalshi; same teaser line as the original teased card"
+      },
+      {
+        "leg": 6,
+        "sport": "NCAAB",
+        "game": "Maine Black Bears @ Lafayette Leopards",
+        "time": "Sat Nov 28 01:30 PM PT",
+        "pick": "Lafayette Leopards PK",
+        "betType": "6.5-point teaser spread",
+        "american": "-245",
+        "decimal": 1.408,
+        "estimated": false,
+        "oddsKind": "quoted",
+        "ticker": "KXNCAAMBGAME-26NOV28MELAF-LAF",
+        "modelProb": 81.9,
+        "marketProb": 70.3,
+        "pushProb": 0,
+        "change": "repriced with live Kalshi; same teaser line as the original teased card"
+      },
+      {
+        "leg": 7,
+        "sport": "NCAAB",
+        "game": "Weber State Wildcats @ Cal State Fullerton Titans",
+        "time": "Sat Nov 28 02:00 PM PT",
+        "pick": "Cal State Fullerton Titans -5",
+        "betType": "6.5-point teaser spread",
+        "american": "est. -290",
+        "decimal": 1.345,
+        "estimated": true,
+        "oddsKind": "interpolated_kalshi",
+        "ticker": "KXNCAAMBSPREAD-26NOV28WEBCSF-CSF6 + KXNCAAMBSPREAD-26NOV28WEBCSF-CSF2",
+        "modelProb": 79.7,
+        "marketProb": 72.9,
+        "pushProb": 2.6,
+        "change": "repriced with live Kalshi; same teaser line as the original teased card"
+      },
+      {
+        "leg": 8,
+        "sport": "NCAAB",
+        "game": "Northern Arizona Lumberjacks @ Cal State Bakersfield Roadrunners",
+        "time": "Sat Nov 28 02:00 PM PT",
+        "pick": "Cal State Bakersfield Roadrunners +1",
+        "betType": "6.5-point teaser spread",
+        "american": "est. -253",
+        "decimal": 1.395,
+        "estimated": true,
+        "oddsKind": "interpolated_kalshi",
+        "ticker": "KXNCAAMBGAME-26NOV28NAUCSB-CSB + KXNCAAMBSPREAD-26NOV28NAUCSB-NAU2",
+        "modelProb": 80.4,
+        "marketProb": 70.4,
+        "pushProb": 2.5,
+        "change": "repriced with live Kalshi; same teaser line as the original teased card"
+      },
+      {
+        "leg": 9,
+        "sport": "NBA",
+        "game": "Brooklyn Nets @ Charlotte Hornets",
+        "time": "Sat Nov 28 03:00 PM PT",
+        "pick": "Charlotte Hornets +1",
+        "betType": "6.5-point teaser spread",
+        "american": "est. -249",
+        "decimal": 1.402,
+        "estimated": true,
+        "oddsKind": "interpolated_kalshi",
+        "ticker": "KXNBAGAME-26NOV28BKNCHA-CHA + KXNBASPREAD-26NOV28BKNCHA-BKN2",
+        "modelProb": 76.3,
+        "marketProb": 70.8,
+        "pushProb": 2.5,
+        "change": "repriced with live Kalshi; same teaser line as the original teased card"
+      },
+      {
+        "leg": 10,
+        "sport": "NCAAF",
+        "game": "San Diego State Aztecs @ Washington State Cougars",
+        "time": "Sat Nov 28 03:30 PM PT",
+        "pick": "San Diego State Aztecs +9.5",
+        "betType": "6.5-point teaser spread",
+        "american": "-223",
+        "decimal": 1.449,
+        "estimated": false,
+        "oddsKind": "quoted",
+        "ticker": "KXNCAAFSPREAD-26NOV28SDSUWSU-WSU10",
+        "modelProb": 78.7,
+        "marketProb": 68.3,
+        "pushProb": 0,
+        "change": "repriced with live Kalshi; same teaser line as the original teased card"
+      },
+      {
+        "leg": 11,
+        "sport": "NCAAF",
+        "game": "Purdue Boilermakers @ Indiana Hoosiers",
+        "time": "Sat Nov 28 04:00 PM PT",
+        "pick": "Indiana Hoosiers -17",
+        "betType": "6.5-point teaser spread",
+        "american": "est. -212",
+        "decimal": 1.471,
+        "estimated": true,
+        "oddsKind": "interpolated_kalshi",
+        "ticker": "KXNCAAFSPREAD-26NOV28PURIND-IND18 + KXNCAAFSPREAD-26NOV28PURIND-IND17",
+        "modelProb": 71.1,
+        "marketProb": 67.5,
+        "pushProb": 2.2,
+        "change": "repriced with live Kalshi; same teaser line as the original teased card"
+      },
+      {
+        "leg": 12,
+        "sport": "NBA",
+        "game": "Oklahoma City Thunder @ Milwaukee Bucks",
+        "time": "Sat Nov 28 05:00 PM PT",
+        "pick": "Oklahoma City Thunder -5",
+        "betType": "6.5-point teaser spread",
+        "american": "est. -274",
+        "decimal": 1.365,
+        "estimated": true,
+        "oddsKind": "interpolated_kalshi",
+        "ticker": "KXNBASPREAD-26NOV28OKCMIL-OKC6 + KXNBASPREAD-26NOV28OKCMIL-OKC4",
+        "modelProb": 72.9,
+        "marketProb": 72.2,
+        "pushProb": 2.7,
+        "change": "repriced with live Kalshi; same teaser line as the original teased card"
+      },
+      {
+        "leg": 13,
+        "sport": "NFL",
+        "game": "Tennessee Titans @ Jacksonville Jaguars",
+        "time": "Sun Nov 29 10:00 AM PT",
+        "pick": "Jacksonville Jaguars to win",
+        "betType": "moneyline",
+        "american": "-809",
+        "decimal": 1.124,
+        "estimated": false,
+        "oddsKind": "quoted",
+        "ticker": "KXNFLGAME-26NOV29TENJAC-JAC",
+        "modelProb": 81.7,
+        "marketProb": 88.1,
+        "pushProb": 0,
+        "change": "REPLACED Jaguars −7.5 teaser with Jaguars moneyline"
+      },
+      {
+        "leg": 14,
+        "sport": "NCAAB",
+        "game": "Quinnipiac Bobcats @ Yale Bulldogs",
+        "time": "Sun Nov 29 11:00 AM PT",
+        "pick": "Yale Bulldogs -1.5",
+        "betType": "6.5-point teaser spread",
+        "american": "est. -273",
+        "decimal": 1.366,
+        "estimated": true,
+        "oddsKind": "estimate",
+        "ticker": "KXNCAAMBGAME-26NOV29QUINYALE-YALE",
+        "modelProb": 88.7,
+        "marketProb": 73.2,
+        "pushProb": 0,
+        "change": "repriced with live Kalshi; same teaser line (Yale −1.5). Still no Kalshi spread market; price is a model estimate. The Yale moneyline is listed at 81¢."
+      },
+      {
+        "leg": 15,
+        "sport": "NCAAB",
+        "game": "IU Indianapolis Jaguars @ Tulsa Golden Hurricane",
+        "time": "Sun Nov 29 11:00 AM PT",
+        "pick": "Tulsa Golden Hurricane to win",
+        "betType": "moneyline",
+        "american": "-1011",
+        "decimal": 1.099,
+        "estimated": false,
+        "oddsKind": "quoted",
+        "ticker": "KXNCAAMBGAME-26NOV29IUINTLSA-TLSA",
+        "modelProb": 91.1,
+        "marketProb": 88.3,
+        "pushProb": 0,
+        "change": "REPLACED Arkansas State +1.5 with Tulsa moneyline"
+      },
+      {
+        "leg": 16,
+        "sport": "NCAAB",
+        "game": "Nicholls Colonels @ Texas State Bobcats",
+        "time": "Sun Nov 29 02:00 PM PT",
+        "pick": "Texas State Bobcats to win",
+        "betType": "moneyline",
+        "american": "-3233",
+        "decimal": 1.031,
+        "estimated": false,
+        "oddsKind": "quoted",
+        "ticker": "KXNCAAMBGAME-26NOV29NICHTXST-TXST",
+        "modelProb": 95.7,
+        "marketProb": 93.3,
+        "pushProb": 0,
+        "change": "REPLACED American University −1 with Texas State moneyline"
+      }
+    ]
+  },
+  "counts": {
+    "forecasts": 165,
+    "forecastExport": 421,
+    "ledgerEvents": 15
+  }
+}

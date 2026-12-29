@@ -1,0 +1,38 @@
+name: QISO pregame forecast archive
+on:
+  push:
+    branches: [repair/validation-gate-2026-12-03]
+    paths: ['scripts/archive-live-forecasts.mjs', '.github/workflows/qiso-forecast-archive.yml']
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: qiso-forecast-archive
+  cancel-in-progress: false
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: repair/validation-gate-2026-12-03
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/archive-live-forecasts.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pregame-forecast-evidence
+          path: qiso-inputs/forecast-archive/*.json
+          retention-days: 90
+      - name: Commit new archive without modifying existing evidence
+        run: |
+          git config user.name "qiso-archive[bot]"
+          git config user.email "qiso-archive[bot]@users.noreply.github.com"
+          git add -- qiso-inputs/forecast-archive/
+          git diff --cached --name-status | awk '$1 != "A" {bad=1} END {exit bad}'
+          git commit -m "Archive verified pregame forecast snapshot"
+          git push origin HEAD:repair/validation-gate-2026-12-03

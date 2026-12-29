@@ -1,0 +1,60 @@
+name: QISO live model validation
+on:
+  push:
+    branches: [repair/validation-gate-2026-12-03]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live-model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify live forecasts (not historical accuracy)
+        run: |
+          python3 - <<'PY'
+          import json, math, time, urllib.request, urllib.error
+          from datetime import datetime, timezone
+          base = 'https://rock-city-read-model-only.onrender.com'
+          origin = 'https://rock-city-read-gold-preview.onrender.com'
+          def require(ok, message):
+              if not ok:
+                  raise ValueError(message)
+          def read(path):
+              for attempt in range(3):
+                  try:
+                      req = urllib.request.Request(base + path, headers={'Origin': origin, 'User-Agent': 'QISO-live-validation/1.0'})
+                      with urllib.request.urlopen(req, timeout=45) as response:
+                          require(response.status == 200, 'HTTP status')
+                          require(response.headers.get('Access-Control-Allow-Origin') == origin, 'CORS mismatch')
+                          raw = response.read(4194305)
+                          require(len(raw) <= 4194304, 'Response exceeds limit')
+                          return json.loads(raw)
+                  except (urllib.error.URLError, TimeoutError, OSError) as exc:
+                      if attempt == 2 or (isinstance(exc, urllib.error.HTTPError) and exc.code not in (429, 500, 502, 503, 504)):
+                          raise
+                      time.sleep(5 * (attempt + 1))
+          def stamp(value):
+              result = datetime.fromisoformat(value.replace('Z', '+00:00'))
+              require(result.tzinfo is not None, 'Missing timezone')
+              return result
+          health = read('/health')
+          require(health.get('fresh') is True, 'Engine reports stale data')
+          data = read('/api/forecasts')
+          now = datetime.now(timezone.utc)
+          require(0 <= (now - stamp(data['generated_at_utc'])).total_seconds() <= 86400, 'Forecast export stale or future dated')
+          rows = data['forecasts']
+          require(isinstance(rows, list) and len(rows) > 0, 'No live forecasts; cannot certify')
+          seen = set()
+          for row in rows:
+              key = (row['sport'], row['event_id'])
+              require(all(isinstance(v, (str, int)) and not isinstance(v, bool) and str(v).strip() for v in key), 'Missing event identity')
+              require(key not in seen, 'Duplicate event')
+              seen.add(key)
+              require(row.get('pregame_verified') is True, 'Unverified pregame forecast')
+              require(stamp(row['start_utc']) > now, 'Event already started')
+              p = [row[k] for k in ('p_home', 'p_draw', 'p_away')]
+              require(all(type(v) in (int, float) and math.isfinite(v) and 0 <= v <= 1 for v in p), 'Invalid probability')
+              require(abs(sum(p) - 1) <= 0.001, 'Probabilities do not sum to one')
+          print(f'PASS: {len(rows)} live forecasts; historical accuracy, settlement and ledger NOT certified.')
+          PY
