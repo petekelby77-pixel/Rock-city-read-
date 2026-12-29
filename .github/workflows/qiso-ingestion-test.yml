@@ -1,0 +1,39 @@
+name: QISO ingestion test
+on:
+  push:
+    branches: ['repair/validation-gate-2026-12-03']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'pandas>=2.2,<3'
+      - name: Refresh actual scoreboard history
+        working-directory: qiso-engine
+        run: |
+          set -eu
+          day=$(TZ=America/Los_Angeles date +%F)
+          for sport in nfl nba nhl cbb cfb soccer; do
+            python refresh_qiso.py --sport "$sport" --as-of "$day" --history-days 7 --days 2 --output data/espn_cache
+          done
+          python - <<'PY'
+          import pandas as pd
+          from pathlib import Path
+          for f in sorted(Path('data/espn_cache').glob('*.csv')):
+              d=pd.read_csv(f)
+              assert not d.event_id.duplicated().any()
+              assert d.source.eq('espn').all()
+              print(f.stem, 'records',len(d),'final',d.home_score.notna().sum())
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qiso-ingestion-test
+          path: qiso-engine/data/espn_cache/
+          retention-days: 3

@@ -1,0 +1,71 @@
+name: QISO daily refresh validation
+on:
+  push:
+    branches: [experiment/daily-refresh-2026-12-13]
+  workflow_dispatch:
+  schedule:
+    - cron: '23 13 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: qiso-refresh-validation
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: experiment/daily-refresh-2026-12-13
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install model dependencies
+        run: python -m pip install 'pandas>=2.2,<3' 'numpy>=1.26,<3' 'scikit-learn>=1.4,<2'
+      - name: Refresh and generate paper forecasts
+        working-directory: qiso-engine
+        shell: bash
+        run: |
+          set -euo pipefail
+          day=$(TZ=America/Los_Angeles date +%F)
+          for sport in nfl nba nhl cbb cfb soccer; do
+            history=120
+            if [ "$sport" = soccer ] || [ "$sport" = cfb ]; then history=430; fi
+            python refresh_qiso.py --sport "$sport" --as-of "$day" --history-days "$history" --days 7 --output "$RUNNER_TEMP/qiso-history"
+          done
+          python run_model_only.py --history "$RUNNER_TEMP/qiso-history" --output "$RUNNER_TEMP/qiso-report"
+      - name: Validate fresh report
+        run: |
+          python - <<'PY'
+          import json, os, math
+          from pathlib import Path
+          from datetime import datetime, timezone
+          from zoneinfo import ZoneInfo
+          files=list((Path(os.environ['RUNNER_TEMP'])/'qiso-report').glob('*.json'))
+          assert len(files)==1
+          r=json.loads(files[0].read_text())
+          now=datetime.now(timezone.utc)
+          assert 0 <= (now-datetime.fromisoformat(r['generated_at_utc'])).total_seconds() <= 3600
+          assert r['as_of']==str(now.astimezone(ZoneInfo('America/Los_Angeles')).date())
+          assert set(r['sports'])=={'nfl','nba','nhl','cbb','cfb','soccer'}
+          assert all(v['status']=='validated' for v in r['sports'].values())
+          assert r['forecasts'] and not r['markets']
+          seen=set()
+          for f in r['forecasts']:
+              assert f['pregame_verified'] is True
+              assert datetime.fromisoformat(f['start_utc'].replace('Z','+00:00')) > now
+              k=(f['sport'],f['event_id'])
+              assert k not in seen
+              seen.add(k)
+              p=[f[k] for k in ('p_home','p_away','p_draw')]
+              assert all(math.isfinite(v) and 0<=v<=1 for v in p)
+              assert abs(sum(p)-1)<1e-8
+          print('Validated',len(seen),'upcoming paper forecasts')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qiso-validated-report
+          path: ${{ runner.temp }}/qiso-report/*.json
+          retention-days: 7
